@@ -1,0 +1,1027 @@
+[
+  {
+    "data": {
+      "anotacoes": "Conversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, cada post começava depois do ponto 'Aprovar a agenda'. Como esse ponto é o fim da Agenda, a ligação parte do término dela, com um post para cada item da agenda.\n\nMudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): cada post vai para a Avaliação do cliente; se pedir mudança, vai para a Alteração de arte e volta para a Avaliação; aprovado, vai para Publicar e registrar.",
+      "atualizado_em": "2026-12-23T22:50:00.000Z",
+      "comeca_em": "agenda",
+      "compartilhado": [],
+      "criado_em": "2026-12-23T03:00:00.000Z",
+      "descricao": "A agenda do mês e um post para cada item, no formato de cada um.",
+      "ligacoes": [
+        {
+          "de": "agenda",
+          "folga_dias": 0,
+          "para": "estatico",
+          "para_cada": "{{de.agenda}} (só os itens em formato estático)",
+          "passa": "item: {{item}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "agenda",
+          "folga_dias": 0,
+          "para": "carrossel",
+          "para_cada": "{{de.agenda}} (só os itens em formato carrossel)",
+          "passa": "item: {{item}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "agenda",
+          "folga_dias": 0,
+          "para": "story",
+          "para_cada": "{{de.agenda}} (só os itens em formato story)",
+          "passa": "item: {{item}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "estatico",
+          "folga_dias": 0,
+          "para": "avaliar_estatico",
+          "passa": "peca: {{de.arquivos_do_post}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_estatico",
+          "folga_dias": 0,
+          "para": "alterar_estatico",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_estatico",
+          "folga_dias": 0,
+          "para": "avaliar_estatico",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_estatico",
+          "folga_dias": 0,
+          "para": "publicar_estatico",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "carrossel",
+          "folga_dias": 0,
+          "para": "avaliar_carrossel",
+          "passa": "peca: {{de.arquivos_do_post}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_carrossel",
+          "folga_dias": 0,
+          "para": "alterar_carrossel",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_carrossel",
+          "folga_dias": 0,
+          "para": "avaliar_carrossel",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_carrossel",
+          "folga_dias": 0,
+          "para": "publicar_carrossel",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "story",
+          "folga_dias": 0,
+          "para": "avaliar_story",
+          "passa": "peca: {{de.arquivos_do_post}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_story",
+          "folga_dias": 0,
+          "para": "alterar_story",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_story",
+          "folga_dias": 0,
+          "para": "avaliar_story",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_story",
+          "folga_dias": 0,
+          "para": "publicar_story",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_estatico",
+          "folga_dias": 0,
+          "para": "alterar_estatico_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_estatico_pontual",
+          "folga_dias": 0,
+          "para": "publicar_estatico",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_carrossel",
+          "folga_dias": 0,
+          "para": "alterar_carrossel_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_carrossel_pontual",
+          "folga_dias": 0,
+          "para": "publicar_carrossel",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_story",
+          "folga_dias": 0,
+          "para": "alterar_story_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_story_pontual",
+          "folga_dias": 0,
+          "para": "publicar_story",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Conteúdo do mês",
+      "nos": [
+        {
+          "id": "agenda",
+          "processo_id": "sv_social"
+        },
+        {
+          "id": "estatico",
+          "processo_id": "op_post_estatico"
+        },
+        {
+          "id": "carrossel",
+          "processo_id": "op_post_carrossel"
+        },
+        {
+          "id": "story",
+          "processo_id": "op_story"
+        },
+        {
+          "id": "publicar_estatico",
+          "processo_id": "op_publicar"
+        },
+        {
+          "avalia": "estatico",
+          "id": "avaliar_estatico",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_estatico",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "estatico"
+        },
+        {
+          "id": "publicar_carrossel",
+          "processo_id": "op_publicar"
+        },
+        {
+          "avalia": "carrossel",
+          "id": "avaliar_carrossel",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_carrossel",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "carrossel"
+        },
+        {
+          "id": "publicar_story",
+          "processo_id": "op_publicar"
+        },
+        {
+          "avalia": "story",
+          "id": "avaliar_story",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_story",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "story"
+        },
+        {
+          "id": "alterar_estatico_pontual",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "estatico"
+        },
+        {
+          "id": "alterar_carrossel_pontual",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "carrossel"
+        },
+        {
+          "id": "alterar_story_pontual",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "story"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": false,
+          "tipo": "referencia"
+        }
+      ]
+    },
+    "id": "fx_conteudo_mes",
+    "updatedAt": "2026-12-23T22:25:26.177797Z",
+    "version": 3
+  },
+  {
+    "data": {
+      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Ainda não está ligado ao fluxo dos serviços nem ao pagamento confirmado: isso é o próximo passo. O Onboarding de cliente antigo continua lá, sem mudança, até decidirmos.",
+      "atualizado_em": "2026-12-23T23:20:00.000Z",
+      "comeca_em": "abrir",
+      "compartilhado": [
+        {
+          "chave": "marca",
+          "grava": [
+            "abrir"
+          ],
+          "le": [
+            "quest_sem",
+            "quest_com",
+            "entendimento",
+            "registrar"
+          ],
+          "tipo": "referencia"
+        },
+        {
+          "chave": "entendimento_da_marca",
+          "grava": [
+            "entendimento",
+            "ajustar"
+          ],
+          "le": [
+            "registrar"
+          ],
+          "tipo": "texto_longo"
+        }
+      ],
+      "criado_em": "2026-12-23T21:45:00.000Z",
+      "descricao": "Antes de qualquer trabalho: abrir o cliente, questionário da marca, entendimento, validação com o cliente e ficha da marca.",
+      "ligacoes": [
+        {
+          "de": "abrir",
+          "folga_dias": 0,
+          "para": "quest_sem",
+          "resultado": "sem_identidade",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "abrir",
+          "folga_dias": 0,
+          "para": "quest_com",
+          "resultado": "com_identidade",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "quest_sem",
+          "folga_dias": 0,
+          "para": "entendimento",
+          "passa": "respostas: {{de.respostas}}\nexemplos: {{de.exemplos}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "quest_com",
+          "folga_dias": 0,
+          "para": "entendimento",
+          "passa": "respostas: {{de.respostas}}\narquivos_da_identidade: {{de.arquivos_da_identidade}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "entendimento",
+          "folga_dias": 0,
+          "para": "validar",
+          "passa": "peca: {{de.apresentacao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "validar",
+          "folga_dias": 0,
+          "para": "ajustar",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "ajustar",
+          "folga_dias": 0,
+          "para": "validar",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "validar",
+          "folga_dias": 0,
+          "para": "registrar",
+          "passa": "mudancas: {{aprovada.entendimento.entendimento_da_marca}}\norigem: Entendimento da marca aprovado pelo cliente",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "validar",
+          "folga_dias": 0,
+          "para": "ajustar_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "ajustar_pontual",
+          "folga_dias": 0,
+          "para": "registrar",
+          "passa": "mudancas: {{de.entendimento_da_marca}}\norigem: Entendimento da marca aprovado, com alteração pontual",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Entrada do cliente",
+      "nos": [
+        {
+          "id": "abrir",
+          "processo_id": "ent_abrir"
+        },
+        {
+          "id": "quest_sem",
+          "processo_id": "ent_quest_sem"
+        },
+        {
+          "id": "quest_com",
+          "processo_id": "ent_quest_com"
+        },
+        {
+          "id": "entendimento",
+          "processo_id": "ent_entendimento"
+        },
+        {
+          "avalia": "entendimento",
+          "id": "validar",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "ajustar",
+          "processo_id": "ent_ajuste",
+          "versao_de": "entendimento"
+        },
+        {
+          "id": "registrar",
+          "processo_id": "ent_registrar"
+        },
+        {
+          "id": "ajustar_pontual",
+          "processo_id": "ent_ajuste",
+          "versao_de": "entendimento"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        },
+        {
+          "chave": "contrato",
+          "nome": "contrato",
+          "obrigatoria": false,
+          "tipo": "referencia"
+        }
+      ]
+    },
+    "id": "fx_entrada",
+    "updatedAt": "2026-12-23T22:51:22.467776Z",
+    "version": 3
+  },
+  {
+    "data": {
+      "anotacoes": "Mudado em 23/12/2026: fluxo criado. A estratégia aprovada pelo cliente é a que vai para a ficha.",
+      "atualizado_em": "2026-12-23T22:50:00.000Z",
+      "comeca_em": "estrategia",
+      "compartilhado": [],
+      "criado_em": "2026-12-23T21:30:00.000Z",
+      "descricao": "A estratégia da marca, a avaliação do cliente, as alterações e o registro na ficha.",
+      "ligacoes": [
+        {
+          "de": "estrategia",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.estrategia_de_conteudo}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "registrar",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_pontual",
+          "folga_dias": 0,
+          "para": "registrar",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Estratégia de conteúdo",
+      "nos": [
+        {
+          "id": "estrategia",
+          "processo_id": "est_estrategia_conteudo"
+        },
+        {
+          "avalia": "estrategia",
+          "id": "avaliar",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar",
+          "processo_id": "cl_alteracao_estrategia",
+          "versao_de": "estrategia"
+        },
+        {
+          "id": "registrar",
+          "processo_id": "est_registrar_estrategia"
+        },
+        {
+          "id": "alterar_pontual",
+          "processo_id": "cl_alteracao_estrategia",
+          "versao_de": "estrategia"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "marca",
+          "nome": "marca",
+          "obrigatoria": false,
+          "tipo": "referencia"
+        }
+      ]
+    },
+    "id": "fx_estrategia",
+    "updatedAt": "2026-12-23T22:25:26.188919Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "anotacoes": "Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): fluxo criado para ligar a peça à Avaliação do cliente.",
+      "atualizado_em": "2026-12-23T22:50:00.000Z",
+      "comeca_em": "peca",
+      "compartilhado": [],
+      "criado_em": "2026-12-23T07:40:00.000Z",
+      "descricao": "A peça, a avaliação do cliente e as alterações até aprovar.",
+      "ligacoes": [
+        {
+          "de": "peca",
+          "folga_dias": 0,
+          "para": "avaliar_peca",
+          "passa": "peca: {{de.arquivo_da_peca}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_peca",
+          "folga_dias": 0,
+          "para": "alterar_peca",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_peca",
+          "folga_dias": 0,
+          "para": "avaliar_peca",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_peca",
+          "folga_dias": 0,
+          "para": "alterar_peca_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Peça gráfica avulsa",
+      "nos": [
+        {
+          "id": "peca",
+          "processo_id": "op_peca_avulsa"
+        },
+        {
+          "avalia": "peca",
+          "id": "avaliar_peca",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_peca",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "peca"
+        },
+        {
+          "id": "alterar_peca_pontual",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "peca"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": false,
+          "tipo": "referencia"
+        }
+      ]
+    },
+    "id": "fx_peca_avulsa",
+    "updatedAt": "2026-12-23T22:25:26.194154Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "anotacoes": "Conversão para o formato do m-hbos 2.0 (23/12/2026): montado a partir das ligações que estavam gravadas em cada processo. Hoje, terminada a Preparação, começam todos os serviços; quem decide quais serviços entram é a etapa 'Conferir os processos de cada serviço' do Onboarding.\n\nMudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): a Identidade visual, a Landing page, o Site e o roteiro do vídeo passam pela Avaliação do cliente; mudança pedida vira a alteração de cada um e volta para a Avaliação. O que vinha depois deles agora vem depois do “aprovado”.",
+      "atualizado_em": "2026-12-23T22:50:00.000Z",
+      "comeca_em": "onboarding",
+      "compartilhado": [],
+      "criado_em": "2026-12-23T03:00:00.000Z",
+      "descricao": "Do pagamento confirmado aos serviços contratados.",
+      "ligacoes": [
+        {
+          "de": "onboarding",
+          "folga_dias": 0,
+          "para": "pastas",
+          "resultado": "",
+          "tipo": "inicio_inicio"
+        },
+        {
+          "de": "onboarding",
+          "folga_dias": 0,
+          "para": "preparacao",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "preparacao",
+          "folga_dias": 0,
+          "para": "iv",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "iv",
+          "folga_dias": 0,
+          "para": "iv_dev",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "preparacao",
+          "folga_dias": 0,
+          "para": "landing",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "preparacao",
+          "folga_dias": 0,
+          "para": "site",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "preparacao",
+          "folga_dias": 0,
+          "para": "video",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "captacao",
+          "folga_dias": 0,
+          "para": "video_a",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "iv_dev",
+          "folga_dias": 0,
+          "para": "avaliar_iv",
+          "passa": "peca: {{de.identidade_visual}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_iv",
+          "folga_dias": 0,
+          "para": "alterar_iv",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_iv",
+          "folga_dias": 0,
+          "para": "avaliar_iv",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_iv",
+          "folga_dias": 0,
+          "para": "extrair",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_iv",
+          "folga_dias": 0,
+          "para": "papelaria",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "landing",
+          "folga_dias": 0,
+          "para": "avaliar_landing",
+          "passa": "peca: (a página pronta)",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_landing",
+          "folga_dias": 0,
+          "para": "alterar_landing",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_landing",
+          "folga_dias": 0,
+          "para": "avaliar_landing",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_landing",
+          "folga_dias": 0,
+          "para": "publicar_landing",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "site",
+          "folga_dias": 0,
+          "para": "avaliar_site",
+          "passa": "peca: (a página pronta)",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_site",
+          "folga_dias": 0,
+          "para": "alterar_site",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_site",
+          "folga_dias": 0,
+          "para": "avaliar_site",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_site",
+          "folga_dias": 0,
+          "para": "publicar_site",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "video",
+          "folga_dias": 0,
+          "para": "avaliar_roteiro",
+          "passa": "peca: (o roteiro)",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_roteiro",
+          "folga_dias": 0,
+          "para": "alterar_roteiro",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_roteiro",
+          "folga_dias": 0,
+          "para": "avaliar_roteiro",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_roteiro",
+          "folga_dias": 0,
+          "para": "captacao",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_roteiro",
+          "folga_dias": 0,
+          "para": "video_b",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_iv",
+          "folga_dias": 0,
+          "para": "alterar_iv_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_iv_pontual",
+          "folga_dias": 0,
+          "para": "extrair",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_iv_pontual",
+          "folga_dias": 0,
+          "para": "papelaria",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_landing",
+          "folga_dias": 0,
+          "para": "alterar_landing_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_landing_pontual",
+          "folga_dias": 0,
+          "para": "publicar_landing",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_site",
+          "folga_dias": 0,
+          "para": "alterar_site_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_site_pontual",
+          "folga_dias": 0,
+          "para": "publicar_site",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_roteiro",
+          "folga_dias": 0,
+          "para": "alterar_roteiro_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_roteiro_pontual",
+          "folga_dias": 0,
+          "para": "captacao",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_roteiro_pontual",
+          "folga_dias": 0,
+          "para": "video_b",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Onboarding e serviços do cliente",
+      "nos": [
+        {
+          "id": "onboarding",
+          "processo_id": "op_onboarding"
+        },
+        {
+          "id": "pastas",
+          "processo_id": "adm_pastas_internas"
+        },
+        {
+          "id": "preparacao",
+          "processo_id": "sv_comum"
+        },
+        {
+          "id": "iv",
+          "processo_id": "sv_iv"
+        },
+        {
+          "id": "iv_dev",
+          "processo_id": "op_iv_desenvolvimento"
+        },
+        {
+          "id": "extrair",
+          "processo_id": "op_extrair_sistema"
+        },
+        {
+          "id": "papelaria",
+          "processo_id": "sv_papelaria"
+        },
+        {
+          "id": "landing",
+          "processo_id": "op_landing"
+        },
+        {
+          "id": "site",
+          "processo_id": "sv_sites"
+        },
+        {
+          "id": "video",
+          "processo_id": "sv_video"
+        },
+        {
+          "id": "captacao",
+          "processo_id": "op_captacao_video"
+        },
+        {
+          "id": "video_a",
+          "processo_id": "sv_video_a"
+        },
+        {
+          "id": "video_b",
+          "processo_id": "sv_video_b"
+        },
+        {
+          "avalia": "iv_dev",
+          "id": "avaliar_iv",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_iv",
+          "processo_id": "cl_alteracao_iv",
+          "versao_de": "iv_dev"
+        },
+        {
+          "id": "publicar_landing",
+          "processo_id": "cl_publicar_pagina"
+        },
+        {
+          "id": "publicar_site",
+          "processo_id": "cl_publicar_pagina"
+        },
+        {
+          "avalia": "landing",
+          "id": "avaliar_landing",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_landing",
+          "processo_id": "cl_alteracao_pagina",
+          "versao_de": "landing"
+        },
+        {
+          "avalia": "site",
+          "id": "avaliar_site",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_site",
+          "processo_id": "cl_alteracao_pagina",
+          "versao_de": "site"
+        },
+        {
+          "avalia": "video",
+          "id": "avaliar_roteiro",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_roteiro",
+          "processo_id": "cl_alteracao_roteiro",
+          "versao_de": "video"
+        },
+        {
+          "id": "alterar_iv_pontual",
+          "processo_id": "cl_alteracao_iv",
+          "versao_de": "iv_dev"
+        },
+        {
+          "id": "alterar_landing_pontual",
+          "processo_id": "cl_alteracao_pagina",
+          "versao_de": "landing"
+        },
+        {
+          "id": "alterar_site_pontual",
+          "processo_id": "cl_alteracao_pagina",
+          "versao_de": "site"
+        },
+        {
+          "id": "alterar_roteiro_pontual",
+          "processo_id": "cl_alteracao_roteiro",
+          "versao_de": "video"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ]
+    },
+    "id": "fx_servicos",
+    "updatedAt": "2026-12-23T22:25:26.199576Z",
+    "version": 3
+  }
+]

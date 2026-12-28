@@ -1,0 +1,669 @@
+[
+  {
+    "data": {
+      "assunto": "Serviços",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "ligado_a": [
+        "sv_social"
+      ],
+      "marca": "pendencia",
+      "origem": "Claude, migração de 23/12/2026",
+      "prioridade": "baixa",
+      "quem": "voce",
+      "situacao": "fila",
+      "texto": "Na primeira etapa da Agenda mensal de conteúdos, criei a entrega “agenda do mês” (uma lista), para o fluxo fazer cada post. Foi a única coisa que inventei na migração.",
+      "titulo": "Confirmar a entrega “agenda do mês”"
+    },
+    "id": "b_agenda_mes",
+    "updatedAt": "2026-12-23T21:51:53.367365Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Aprovação do cliente",
+      "como_ficou": "Aplicado: processos “Avaliação do cliente” e de alteração (arte, página, identidade visual, roteiro) criados; os processos de trabalho terminam na entrega.",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "cl_avaliacao"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "O processo de trabalho termina na entrega (ex.: o post). O envio ao cliente é o processo “Avaliação do cliente”. Se houver alteração, é outro processo (ex.: “Alteração de arte”), e depois volta para a avaliação.",
+      "titulo": "Toda aprovação do cliente é um processo próprio"
+    },
+    "id": "b_aprov_processo",
+    "updatedAt": "2026-12-23T21:54:26.295553Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Aprovação do cliente",
+      "como_ficou": "Aplicado: a Avaliação do cliente ganhou as etapas “Propor o que aprendemos com o cliente” (Claude) e “Aprovar os aprendizados” (você).",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "cl_avaliacao",
+        "ent_entendimento"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "A base de conhecimento do cliente nasce na fase inicial (questionário + Entendimento da marca). Em cada avaliação, o Claude propõe o que aprendemos com o retorno, e você aprova antes de gravar.",
+      "titulo": "O conhecimento do cliente melhora a cada retorno"
+    },
+    "id": "b_base_conhecimento",
+    "updatedAt": "2026-12-23T21:54:26.302745Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Textos e instruções para a IA",
+      "criado_em": "2026-12-23T22:00:00.000Z",
+      "ligado_a": [
+        "ent_entendimento",
+        "ges_reuniao"
+      ],
+      "marca": "ideia",
+      "origem": "Vídeo do curso (exemplo de análise com o ChatGPT), enviado em 23/12/2026",
+      "texto": "No exemplo do vídeo, o briefing tem partes separadas: limites de autonomia (o que a IA pode e não pode fazer), informações pendentes, próximos passos com responsável, e o que fica para decisão humana. Diferencia evidência, hipótese e limitação, e não atribui responsável por dedução.\nPode servir: para as instruções das etapas do agente, para o Entendimento da marca e para as atas de reunião.",
+      "titulo": "Formato de briefing para delegar trabalho à IA"
+    },
+    "id": "b_briefing_delegar",
+    "updatedAt": "2026-12-23T21:51:53.389705Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Textos e instruções para a IA",
+      "criado_em": "2026-12-23T22:00:00.000Z",
+      "ligado_a": [
+        "ent_entendimento",
+        "ent_registrar"
+      ],
+      "marca": "referencia",
+      "origem": "Material “ChatGPT no seu trabalho” (OpenAI e Human), enviado em 23/12/2026",
+      "texto": "1) Contexto da empresa ou do projeto: o que faz, para quem, posicionamento, tom de voz, objetivos.\n2) Arquivos e fontes: documentos, apresentações, planilhas, referências e exemplos aprovados.\n3) Instruções de trabalho: como analisar, escrever, organizar e apresentar.\n4) Preferências: idioma, nível de detalhe, formato das respostas, como sinalizar dúvidas.\n5) Limites e cuidados: o que pode ser usado, o que precisa de confirmação, que dados não compartilhar.\nPode servir: para organizar a ficha da marca e o Entendimento da marca, e as instruções das etapas feitas pelo agente.",
+      "titulo": "Cinco tipos de informação para orientar a IA"
+    },
+    "id": "b_cinco_tipos",
+    "updatedAt": "2026-12-23T21:51:53.396335Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Ferramenta de processos",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "marca": "tarefa",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "baixa",
+      "quem": "voce",
+      "situacao": "fila",
+      "texto": "225 etapas ainda não dizem o que entregam, e 19 conexões não dizem que ação fazem. A caixa “Falta…” de cada processo mostra onde.",
+      "titulo": "Completar entregas e ações das conexões"
+    },
+    "id": "b_conteudo_225",
+    "updatedAt": "2026-12-23T21:51:53.403052Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "m-hbos (para depois)",
+      "criado_em": "2026-12-23T23:59:00.000Z",
+      "detalhes": "brand-context (o primeiro): por marca, tem a memória da marca (o que a marca é e como trabalhar com ela; texto que o Claude lê para pensar) e o design-system (como a marca se mostra; o que o Claude Design usa para montar as peças), mais o registro de alterações dos dois.\nRegistro: a primeira entrada é o context inicial inteiro; cada entrada seguinte traz só as partes que mudaram, com o texto novo completo de cada parte, o porquê, a origem e quem aprovou. A versão de qualquer data se monta pegando, em cada parte, o último texto registrado até ela.\nOutros contexts podem surgir quando precisar (ex.: agency-context, o jeito de trabalhar da própria agência).",
+      "ligado_a": [
+        "ent_registrar",
+        "cl_avaliacao"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "Context é um conjunto de informações que fica num lugar só e que todos os processos leem direto, sem cópia e sem passar de etapa em etapa, como o Context do React. Regras de todo context: só existe a versão atual; as mudanças vão para um registro de alterações único, que só cresce (estilo Delta); só um processo muda o context, sempre com um ponto seu antes de gravar. Os processos não leem o registro.",
+      "titulo": "Contexts: dados que todo processo lê direto"
+    },
+    "id": "b_contexts",
+    "updatedAt": "2026-12-23T23:57:36.544124Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Ferramenta de processos",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "feito_em": "2026-12-22",
+      "historico": true,
+      "marca": "informacao",
+      "origem": "Claude, migração de 23/12/2026",
+      "texto": "Os 47 processos da versão 1 estão guardados intactos (cópia de 22/12/2026). Nada se perdeu na troca para o formato novo.",
+      "titulo": "Cópia dos processos antigos"
+    },
+    "id": "b_copia_antiga",
+    "updatedAt": "2026-12-23T21:54:26.310152Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Aprovação do cliente",
+      "como_ficou": "“Avaliação do cliente” agora tem três saídas: aprovado, alteração pontual e alteração maior. Nos 5 fluxos, a alteração pontual vai para o mesmo processo de alteração e, quando fica pronta, segue direto para o que vem depois da aprovação (publicar, registrar, próximos serviços). A maior volta para a avaliação, como antes.",
+      "criado_em": "2026-12-23T22:30:00.000Z",
+      "detalhes": "Finalizar depende do cliente: com uns a agência publica; com outros, só manda o trabalho final para ele publicar.",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "cl_avaliacao",
+        "cl_alteracao_arte",
+        "op_ajuste_pontual"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "Alteração pontual: faz e já finaliza, sem nova aprovação. Alteração maior: faz e volta para a Avaliação do cliente. Na Avaliação, a gente entende com o cliente qual é o tipo.",
+      "titulo": "Dois tipos de alteração pedida pelo cliente"
+    },
+    "id": "b_dois_tipos_alteracao",
+    "updatedAt": "2026-12-23T22:25:26.205731Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Estratégia",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "ligado_a": [
+        "est_estrategia_conteudo"
+      ],
+      "marca": "pendencia",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "baixa",
+      "quem": "voce",
+      "situacao": "fila",
+      "texto": "Falta dizer o que sai desse ponto (ex.: a estratégia aprovada).",
+      "titulo": "O ponto “Conferir a estratégia” não diz o que entrega"
+    },
+    "id": "b_estrategia_entrega",
+    "updatedAt": "2026-12-23T21:51:53.420497Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Estratégia",
+      "como_ficou": "Aplicado: processo “Estratégia de conteúdo da marca”, com o fluxo da estratégia e a alteração de estratégia.",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "est_estrategia_conteudo"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "Aprovar tipos e pilares com o cliente não faz sentido. O processo virou “Estratégia de conteúdo da marca”, com um ponto seu: “Conferir a estratégia”.",
+      "titulo": "Estratégia ajustada de forma geral"
+    },
+    "id": "b_estrategia_geral",
+    "updatedAt": "2026-12-23T21:54:26.317836Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "marca": "ideia",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "Fica fora por agora. Pode acabar entrando no questionário ou na validação com o cliente.",
+      "titulo": "Cliente escolher entre exemplos"
+    },
+    "id": "b_exemplos_escolha",
+    "updatedAt": "2026-12-23T21:51:53.433226Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "como_ficou": "Montados os 6 processos e o fluxo da entrada. Falta a sua revisão (está no Buffer).",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "ent_abrir",
+        "ent_quest_sem",
+        "ent_quest_com",
+        "ent_entendimento",
+        "ent_ajuste",
+        "ent_registrar"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "1. Abrir o cliente, terminando no seu ponto “Tem identidade visual?”\n2. Questionário: sem identidade (2a) ou com identidade (2b), separados\n3. Entendimento da marca, interno, feito com a IA\n4. Validação com o cliente, pela Avaliação do cliente\n5. Registrar na ficha da marca\n6. Depois, os serviços",
+      "titulo": "Como é a fase inicial do cliente"
+    },
+    "id": "b_fase_inicial",
+    "updatedAt": "2026-12-23T21:54:26.324779Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Ferramenta de processos",
+      "criado_em": "2026-12-23T23:20:00.000Z",
+      "marca": "pendencia",
+      "origem": "Claude, conversa de 23/12/2026",
+      "prioridade": "baixa",
+      "quem": "claude",
+      "situacao": "fila",
+      "texto": "Vários processos leem a marca pela função “ficha_da_marca” e citam a ficha nas instruções. Quando o m-hbos tiver a memória da marca, trocar para ela. Reuniões e conversas também devem propor mudanças para a memória.",
+      "titulo": "Outros processos ainda falam em “ficha da marca”"
+    },
+    "id": "b_ficha_para_memoria",
+    "updatedAt": "2026-12-23T22:51:22.497443Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Ferramenta de processos",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "marca": "informacao",
+      "origem": "Claude, migração de 23/12/2026",
+      "texto": "O gatilho que publicava quando um entregável ganhava data ficou desligado, porque agora a publicação vem depois da aprovação do cliente.",
+      "titulo": "Gatilho “Publicar” está desligado"
+    },
+    "id": "b_gatilho_publicar",
+    "updatedAt": "2026-12-23T21:54:26.332497Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T22:40:00.000Z",
+      "ligado_a": [
+        "ent_entendimento"
+      ],
+      "marca": "pendencia",
+      "origem": "Claude, conversa de 23/12/2026",
+      "prioridade": "normal",
+      "quem": "juntos",
+      "situacao": "fila",
+      "texto": "A etapa “Analisar o mercado e os concorrentes”, no “Entendimento da marca”, olha perfis e sites públicos. Falta definir por qual conexão o Claude faz isso.",
+      "titulo": "A análise do mercado precisa de acesso à internet"
+    },
+    "id": "b_internet_mercado",
+    "updatedAt": "2026-12-23T22:19:00.192364Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "ligado_a": [
+        "fx_entrada"
+      ],
+      "marca": "tarefa",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "normal",
+      "quem": "juntos",
+      "situacao": "fila",
+      "texto": "O fluxo da entrada ainda não começa pelo gatilho do pagamento nem leva aos serviços.",
+      "titulo": "Ligar a fase inicial ao pagamento e aos serviços"
+    },
+    "id": "b_ligar_entrada",
+    "updatedAt": "2026-12-23T21:51:53.453967Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Textos e instruções para a IA",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "ligado_a": [
+        "ent_entendimento"
+      ],
+      "marca": "pendencia",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "normal",
+      "quem": "voce",
+      "situacao": "fila",
+      "texto": "Já está no “Entendimento da marca” e no “Ajuste do entendimento”. Falta nos outros processos que geram texto de trabalho (atas, resumos, estratégia).",
+      "titulo": "Pôr a marcação nas instruções dos outros processos"
+    },
+    "id": "b_marcacao_processos",
+    "updatedAt": "2026-12-23T22:19:00.197593Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "m-hbos (para depois)",
+      "criado_em": "2026-12-23T23:20:00.000Z",
+      "marca": "tarefa",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "normal",
+      "quem": "juntos",
+      "situacao": "fila",
+      "texto": "Prompt completo entregue no chat de 23/12/2026 (substitui o prompt da memória da marca). Cobre: o conceito de context, o brand-context (memória + design-system + registro de alterações), e os problemas do pacote atual sobre dados de cliente.",
+      "titulo": "Levar os contexts (brand-context) para o m-hbos"
+    },
+    "id": "b_mhbos_memoria",
+    "updatedAt": "2026-12-23T23:57:36.551458Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "m-hbos (para depois)",
+      "como_ficou": "Regra em vigor: nada foi mexido no m-hbos.",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "Aqui mexemos só no artefato dos processos da agência. Juntar com o m-hbos só quando o m-hbos estiver pronto.",
+      "titulo": "m-hbos é outro projeto"
+    },
+    "id": "b_mhbos_separado",
+    "updatedAt": "2026-12-23T21:54:26.340234Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "ligado_a": [
+        "op_onboarding"
+      ],
+      "marca": "pendencia",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "normal",
+      "quem": "voce",
+      "situacao": "fila",
+      "texto": "Continua lá, sem mudança. Falta decidir: tirar ou dividir, agora que existe a fase inicial nova.",
+      "titulo": "O que fazer com o Onboarding antigo"
+    },
+    "id": "b_onboarding_antigo",
+    "updatedAt": "2026-12-23T21:51:53.475255Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Aprovação do cliente",
+      "como_ficou": "Aplicado nos processos: os pontos dentro dos processos são seus; a aprovação do cliente é o processo “Avaliação do cliente”.",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "cl_avaliacao"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "Quando é ponto de ancoragem dentro de um processo, quem decide é você. Quando é o cliente que aprova, é o processo “Avaliação do cliente”.",
+      "titulo": "Ponto de ancoragem é seu; aprovação do cliente é processo"
+    },
+    "id": "b_ponto_vs_aprov",
+    "updatedAt": "2026-12-23T21:54:26.348184Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Aprovação do cliente",
+      "criado_em": "2026-12-23T22:50:00.000Z",
+      "ligado_a": [
+        "op_publicar",
+        "cl_publicar_pagina"
+      ],
+      "marca": "pendencia",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "normal",
+      "quem": "juntos",
+      "situacao": "fila",
+      "texto": "Depois da aprovação (ou da alteração pontual), uns clientes têm o trabalho publicado pela agência; outros só recebem o arquivo final. Falta: um campo na ficha da marca dizendo quem publica, e o passo de entregar o arquivo final quando é o cliente.",
+      "titulo": "Quem publica: a agência ou o cliente"
+    },
+    "id": "b_quem_publica",
+    "updatedAt": "2026-12-23T22:25:26.21064Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "m-hbos (para depois)",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "marca": "tarefa",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "baixa",
+      "quem": "juntos",
+      "situacao": "fila",
+      "texto": "A ferramenta usa “recomeça a partir de”, mas o pacote 2.0 do m-hbos não tem. Registrar quando for mexer no m-hbos.",
+      "titulo": "Registrar “recomeça a partir de” no m-hbos"
+    },
+    "id": "b_recomeca",
+    "updatedAt": "2026-12-23T21:51:53.487451Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Textos e instruções para a IA",
+      "criado_em": "2026-12-23T22:00:00.000Z",
+      "ligado_a": [
+        "ent_entendimento",
+        "cl_avaliacao"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "Nos textos de trabalho (entendimentos, atas, resumos, instruções para a IA), cada coisa vem marcada: decisão, tarefa, pendência, informação do cliente, informação, hipótese (dedução nossa). Muito importante e vale para tudo.",
+      "titulo": "Marcar o tipo de cada informação"
+    },
+    "id": "b_regra_marcacao",
+    "updatedAt": "2026-12-23T21:51:53.49476Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Serviços",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "marca": "pendencia",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "normal",
+      "quem": "juntos",
+      "situacao": "fila",
+      "texto": "Definir, para cada um dos serviços, o que precisa estar pronto da fase inicial (ficha, estratégia, arquivos…).",
+      "titulo": "O que cada serviço precisa antes de começar"
+    },
+    "id": "b_servicos_precisam",
+    "updatedAt": "2026-12-23T21:51:53.500812Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T22:00:00.000Z",
+      "detalhes": "Rascunho do conteúdo:\n• Blocos comuns: o negócio; quem ele atende; concorrentes e referências; personalidade (três palavras, como quer e como não quer ser visto); como fala; objetivos com a agência.\n• Sem identidade: campos opcionais para exemplos de posts, perfis e marcas de que gosta, e o que gosta em cada um.\n• Com identidade: envio dos arquivos (logo, manual, fontes); do que mais gosta; do que não gosta tanto; o que mudaria ou melhoraria; onde ela aparece hoje.\n• Visual e leve: uma pergunta por tela, uns 15 minutos.",
+      "ligado_a": [
+        "ent_quest_sem",
+        "ent_quest_com"
+      ],
+      "marca": "tarefa",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "normal",
+      "quem": "voce",
+      "situacao": "fila",
+      "texto": "Dois sites, feitos por você: um para cliente com identidade visual, outro para cliente sem. Os processos 2a e 2b já só pedem o link.",
+      "titulo": "Criar os sites dos questionários da marca"
+    },
+    "id": "b_sites_questionarios",
+    "updatedAt": "2026-12-23T21:51:53.507694Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Ferramenta de processos",
+      "criado_em": "2026-12-23T23:00:00.000Z",
+      "marca": "tarefa",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "alta",
+      "quem": "claude",
+      "situacao": "fila",
+      "texto": "A fase inicial e a Avaliação do cliente já têm a descrição completa das skills nas etapas do Claude. Faltam as outras etapas do Claude (90 têm só uma linha curta). As 21 linhas curtas que estão em etapas suas saem.",
+      "titulo": "Descrever as skills de todas as outras etapas"
+    },
+    "id": "b_skills_resto",
+    "updatedAt": "2026-12-23T22:35:06.279828Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T22:10:00.000Z",
+      "ligado_a": [
+        "ent_abrir",
+        "ent_quest_sem",
+        "ent_quest_com",
+        "ent_entendimento",
+        "ent_ajuste",
+        "ent_registrar"
+      ],
+      "marca": "tarefa",
+      "origem": "Você, conversa de 23/12/2026",
+      "prioridade": "alta",
+      "quem": "voce",
+      "situacao": "fila",
+      "texto": "Abrir o cliente, questionários 2a e 2b, Entendimento da marca, Ajuste do entendimento e Registrar na ficha. Você disse que vai mexer e validar.",
+      "titulo": "Revisar e validar os processos da fase inicial"
+    },
+    "id": "b_validar_inicial",
+    "updatedAt": "2026-12-23T21:51:53.514529Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Ferramenta de processos",
+      "criado_em": "2026-12-23T22:20:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "marca": "feito",
+      "origem": "Claude, conversa de 23/12/2026",
+      "texto": "Buffer: só o que ainda vai ser usado, por assunto e com a lista do que falta fazer. Histórico: o que já foi feito, por data.",
+      "titulo": "Criados o Buffer e o Histórico"
+    },
+    "id": "h_buffer",
+    "updatedAt": "2026-12-23T21:54:26.356636Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T22:40:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "ent_entendimento"
+      ],
+      "marca": "feito",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "As etapas do “Entendimento da marca” foram reescritas para uma análise profunda, não um formulário: mapa do material com tensões e vazios, análise do mercado, e um documento com diagnóstico, posicionamento, voz com frases reais, direção visual e o que muda em cada serviço. Tudo marcado: informação do cliente, informação, hipótese, pendência.",
+      "titulo": "Entendimento da marca virou análise de verdade"
+    },
+    "id": "h_entendimento_analise",
+    "updatedAt": "2026-12-23T22:19:00.180994Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T22:50:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "ent_entendimento",
+        "ent_registrar"
+      ],
+      "marca": "feito",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "No “Entendimento da marca”, os pontos “Conferir se entendemos a marca” e “Conferir a apresentação” vêm juntos no fim, ainda separados. Em “Registrar o entendimento na ficha da marca”, cada campo separa [Informação do cliente] (dito explicitamente, com a origem) de [Hipótese] (inferido por nós ou pela IA).",
+      "titulo": "Entendimento: pontos no fim; ficha separa o que o cliente disse do que foi inferido"
+    },
+    "id": "h_entendimento_ordem",
+    "updatedAt": "2026-12-23T22:25:26.21634Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Aprovação do cliente",
+      "como_ficou": "“Avaliação do cliente”: a etapa “Propor o que aprendemos com o cliente” agora lê a ficha e os aprendizados ativos e propõe só o que é novo, ajuste ou confirmação; nunca mexe no que o retorno não contradisse. “Ajuste do entendimento”: muda só o que o cliente pediu e mostra o que mudou e o que foi confirmado.",
+      "criado_em": "2026-12-23T22:40:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "cl_avaliacao",
+        "ent_ajuste"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "Toda iteração contribui com o aprendizado: melhoria contínua. Não é para refazer o que já existe nem piorar o que já está bom.",
+      "titulo": "Toda avaliação melhora o conhecimento do cliente, sem desfazer o que está bom"
+    },
+    "id": "h_melhoria_continua",
+    "updatedAt": "2026-12-23T22:19:00.186739Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Aprovação do cliente",
+      "como_ficou": "“Registrar o entendimento na ficha da marca” virou “Atualizar a memória da marca”: o Claude prepara a nova versão e o registro das alterações, você aprova item por item, e só então grava. Na “Avaliação do cliente” saiu o ponto “Aprovar os aprendizados”: a etapa do Claude só propõe mudanças, e o gatilho novo começa o “Atualizar a memória da marca”.",
+      "criado_em": "2026-12-23T23:20:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "ent_registrar",
+        "cl_avaliacao"
+      ],
+      "marca": "decisao",
+      "origem": "Você, conversa de 23/12/2026",
+      "texto": "Cada marca tem só dois arquivos: a memória, sempre na versão mais atual, que todo processo lê; e o registro de alterações, um arquivo único que só cresce. A primeira entrada do registro é a memória inicial inteira; cada entrada seguinte traz o texto novo completo das partes que mudaram, com o porquê, a origem e quem aprovou. Não se guarda o “antes” nem versões antigas: a memória de qualquer data se reconstrói pegando, em cada parte, o último texto registrado até ela. As tarefas não leem o registro. Só um processo muda a memória, sempre com um ponto seu antes de gravar.",
+      "titulo": "Memória da marca: um lugar só, com controle de alterações à parte"
+    },
+    "id": "h_memoria",
+    "updatedAt": "2026-12-23T23:43:42.160259Z",
+    "version": 3
+  },
+  {
+    "data": {
+      "assunto": "Ferramenta de processos",
+      "criado_em": "2026-12-23T22:20:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "marca": "feito",
+      "origem": "Claude, conversa de 23/12/2026",
+      "texto": "47 processos, 2 fluxos e 19 rotinas e gatilhos convertidos. Nenhum texto de etapa se perdeu. A ferramenta foi refeita no formato novo.",
+      "titulo": "Processos passados para o formato do m-hbos 2.0"
+    },
+    "id": "h_migracao",
+    "updatedAt": "2026-12-23T21:54:26.363625Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T22:20:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "ligado_a": [
+        "ent_quest_sem",
+        "ent_quest_com"
+      ],
+      "marca": "feito",
+      "origem": "Claude, conversa de 23/12/2026",
+      "texto": "A primeira etapa virou “Separar o link do questionário”, e saiu o ponto “Conferir o questionário antes de enviar”, porque o questionário vai ser o seu site.",
+      "titulo": "Questionários 2a e 2b só pedem o link"
+    },
+    "id": "h_quest_link",
+    "updatedAt": "2026-12-23T21:54:26.370866Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "assunto": "Entrada do cliente",
+      "criado_em": "2026-12-23T23:00:00.000Z",
+      "feito_em": "2026-12-23",
+      "historico": true,
+      "marca": "feito",
+      "origem": "Claude, conversa de 23/12/2026",
+      "texto": "Cada etapa feita pelo Claude na fase inicial, no Ajuste, no Registrar na ficha e na Avaliação do cliente tem a descrição completa da skill a criar. As suas etapas e os pontos não têm skill: skill é para a IA.",
+      "titulo": "Skills descritas na fase inicial"
+    },
+    "id": "h_skills_inicial",
+    "updatedAt": "2026-12-23T22:35:06.272595Z",
+    "version": 2
+  }
+]

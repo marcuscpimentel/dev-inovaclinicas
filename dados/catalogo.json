@@ -1,0 +1,54 @@
+[
+  {
+    "data": {
+      "conexoes": [
+        {
+          "acoes": [],
+          "grupo": "arquivos",
+          "nome": "drive",
+          "servico": "Google Drive"
+        },
+        {
+          "acoes": [],
+          "grupo": "mcp",
+          "nome": "figma",
+          "servico": "Figma"
+        },
+        {
+          "acoes": [],
+          "grupo": "api",
+          "nome": "instagram",
+          "servico": "Instagram"
+        },
+        {
+          "acoes": [],
+          "grupo": "api",
+          "nome": "nano_banana",
+          "servico": "Nano Banana (imagens)"
+        },
+        {
+          "acoes": [],
+          "grupo": "api",
+          "nome": "gerenciador_de_anuncios",
+          "servico": "Gerenciador de anúncios"
+        }
+      ],
+      "eventos_antigos": "Briefing respondido e Contrato assinado estavam na lista antiga de acontecimentos, sem processo usando.",
+      "modelos": [
+        "claude_leve",
+        "claude_medio",
+        "claude_forte",
+        "codex"
+      ],
+      "setores": [
+        "Clientes",
+        "Marketing",
+        "Comercial",
+        "Administrativo"
+      ]
+    },
+    "id": "geral",
+    "updatedAt": "2026-12-23T03:48:52.78724Z",
+    "version": 1
+  }
+]

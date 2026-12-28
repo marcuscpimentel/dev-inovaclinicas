@@ -1,0 +1,40 @@
+[
+  {
+    "data": {
+      "lista": [
+        "Briefing respondido",
+        "Contrato assinado",
+        "Contrato perto do fim (30 dias)",
+        "Entregável ganhou data",
+        "Medição pronta para fechar",
+        "Novo lead chegou",
+        "Pagamento confirmado",
+        "Proposta aceita",
+        "Tarefa falhou",
+        "Todo dia, antes das 7h",
+        "Todo dia, de manhã",
+        "Todo dia, às 19h"
+      ]
+    },
+    "id": "acontecimentos",
+    "updatedAt": "2026-12-19T00:25:11.864203Z",
+    "version": 6
+  },
+  {
+    "data": {
+      "assuntos": [
+        "Entrada do cliente",
+        "Aprovação do cliente",
+        "Serviços",
+        "Estratégia",
+        "Textos e instruções para a IA",
+        "Ferramenta de processos",
+        "m-hbos (para depois)",
+        "Geral"
+      ]
+    },
+    "id": "buffer",
+    "updatedAt": "2026-12-23T21:51:53.523507Z",
+    "version": 1
+  }
+]

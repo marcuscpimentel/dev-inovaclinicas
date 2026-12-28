@@ -1,0 +1,280 @@
+[
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "adm_medicao_entrega",
+      "anotacoes": "Na versão anterior: 'Medição pronta para fechar'.",
+      "ativa": true,
+      "evento": "registro_alterado",
+      "filtro": "situação = pronta para fechar",
+      "tabela": "medicao",
+      "tipo": "gatilho"
+    },
+    "id": "au_01",
+    "updatedAt": "2026-12-23T03:48:52.642982Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "adm_medicao_pacote",
+      "ativa": true,
+      "quando": "",
+      "recorrencia": "mes",
+      "tipo": "rotina"
+    },
+    "id": "au_02",
+    "updatedAt": "2026-12-23T03:48:52.651149Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "adm_parcelas",
+      "ativa": true,
+      "quando": "",
+      "recorrencia": "mes",
+      "tipo": "rotina"
+    },
+    "id": "au_03",
+    "updatedAt": "2026-12-23T03:48:52.658743Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "adm_renovacao",
+      "anotacoes": "Na versão anterior era o acontecimento 'Contrato perto do fim (30 dias)'. No m-hbos, data que chega não é acontecimento: esta rotina roda todo dia e usa a consulta 'contratos_perto_do_fim' (esquema Contratos) para achar os que terminam em 30 dias.",
+      "ativa": true,
+      "quando": "de manhã",
+      "recorrencia": "dia",
+      "tipo": "rotina"
+    },
+    "id": "au_04",
+    "updatedAt": "2026-12-23T03:48:52.664817Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "com_contrato",
+      "anotacoes": "Na versão anterior: 'Proposta aceita'.",
+      "ativa": true,
+      "evento": "registro_alterado",
+      "filtro": "situação = aceita",
+      "tabela": "proposta",
+      "tipo": "gatilho"
+    },
+    "id": "au_05",
+    "updatedAt": "2026-12-23T03:48:52.670843Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "com_lead",
+      "anotacoes": "Na versão anterior: 'Novo lead chegou'.",
+      "ativa": true,
+      "evento": "registro_criado",
+      "filtro": "",
+      "tabela": "lead",
+      "tipo": "gatilho"
+    },
+    "id": "au_06",
+    "updatedAt": "2026-12-23T03:48:52.679133Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "com_prospeccao",
+      "ativa": true,
+      "quando": "",
+      "recorrencia": "semana",
+      "tipo": "rotina"
+    },
+    "id": "au_07",
+    "updatedAt": "2026-12-23T03:48:52.686082Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "est_oportunidades",
+      "ativa": true,
+      "quando": "",
+      "recorrencia": "semana",
+      "tipo": "rotina"
+    },
+    "id": "au_08",
+    "updatedAt": "2026-12-23T03:48:52.69316Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "est_planejamento",
+      "ativa": true,
+      "quando": "",
+      "recorrencia": "semana",
+      "tipo": "rotina"
+    },
+    "id": "au_09",
+    "updatedAt": "2026-12-23T03:48:52.702619Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "ges_fechamento",
+      "anotacoes": "Na versão anterior era o acontecimento 'Todo dia, às 19h'.",
+      "ativa": true,
+      "quando": "às 19h",
+      "recorrencia": "dia",
+      "tipo": "rotina"
+    },
+    "id": "au_10",
+    "updatedAt": "2026-12-23T03:48:52.710492Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "ges_scrum",
+      "anotacoes": "Na versão anterior era o acontecimento 'Todo dia, antes das 7h'.",
+      "ativa": true,
+      "quando": "antes das 7h",
+      "recorrencia": "dia",
+      "tipo": "rotina"
+    },
+    "id": "au_11",
+    "updatedAt": "2026-12-23T03:48:52.718232Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "mel_correcao_falha",
+      "anotacoes": "Na versão anterior: 'Tarefa falhou'.",
+      "ativa": true,
+      "evento": "etapa_falhou",
+      "filtro": "",
+      "tabela": "",
+      "tipo": "gatilho"
+    },
+    "id": "au_12",
+    "updatedAt": "2026-12-23T03:48:52.724946Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "mel_retrospectiva",
+      "ativa": true,
+      "quando": "",
+      "recorrencia": "mes",
+      "tipo": "rotina"
+    },
+    "id": "au_13",
+    "updatedAt": "2026-12-23T03:48:52.732353Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "mkt_instagram",
+      "anotacoes": "Na versão anterior era o acontecimento 'Todo dia, de manhã'.",
+      "ativa": true,
+      "quando": "de manhã",
+      "recorrencia": "dia",
+      "tipo": "rotina"
+    },
+    "id": "au_14",
+    "updatedAt": "2026-12-23T03:48:52.738874Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "mkt_posts_agencia",
+      "ativa": true,
+      "quando": "",
+      "recorrencia": "semana",
+      "tipo": "rotina"
+    },
+    "id": "au_15",
+    "updatedAt": "2026-12-23T03:48:52.746078Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "op_metricas_mes",
+      "ativa": true,
+      "quando": "",
+      "recorrencia": "mes",
+      "tipo": "rotina"
+    },
+    "id": "au_16",
+    "updatedAt": "2026-12-23T03:48:52.755001Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "fluxo",
+      "alvo_id": "fx_servicos",
+      "anotacoes": "Na versão anterior: 'Pagamento confirmado'.",
+      "ativa": true,
+      "evento": "registro_alterado",
+      "filtro": "situação = recebido",
+      "tabela": "recebimento",
+      "tipo": "gatilho"
+    },
+    "id": "au_17",
+    "updatedAt": "2026-12-23T03:48:52.760879Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "op_publicar",
+      "anotacoes": "Na versão anterior: 'Entregável ganhou data'. Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): desligado, porque agora o Publicar começa pelo fluxo Conteúdo do mês, depois do “aprovado”. Ligue de novo se quiser os dois.",
+      "ativa": false,
+      "evento": "registro_alterado",
+      "filtro": "data prevista preenchida",
+      "tabela": "entregavel",
+      "tipo": "gatilho"
+    },
+    "id": "au_18",
+    "updatedAt": "2026-12-23T07:28:06.898236Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "alvo": "fluxo",
+      "alvo_id": "fx_conteudo_mes",
+      "ativa": true,
+      "quando": "",
+      "recorrencia": "mes",
+      "tipo": "rotina"
+    },
+    "id": "au_19",
+    "updatedAt": "2026-12-23T03:48:52.78081Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "alvo": "processo",
+      "alvo_id": "ent_registrar",
+      "anotacoes": "Criado em 23/12/2026. Passa: marca = a marca do trabalho avaliado; mudanças = as mudanças propostas pela etapa “Propor mudanças na memória da marca”; origem = Avaliação do cliente, com o nome da peça e a data.",
+      "ativa": true,
+      "evento": "processo_concluido",
+      "filtro": "processo = Avaliação do cliente, com mudanças propostas",
+      "tabela": "",
+      "tipo": "gatilho"
+    },
+    "id": "au_20",
+    "updatedAt": "2026-12-23T22:51:22.473912Z",
+    "version": 1
+  }
+]
