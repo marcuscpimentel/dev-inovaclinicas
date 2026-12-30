@@ -1,0 +1,164 @@
+[
+  {
+    "data": {
+      "anotacoes": "",
+      "aplicada_por": "Você, à mão, no assunto Acervo",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "A revisão periódica do acervo.",
+      "linhas": [
+        {
+          "bloco_id": "fx_revisao_acervo",
+          "frequencia": "por_periodo",
+          "periodo": "trimestral"
+        }
+      ],
+      "nome": "Acervo",
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "rc_acervo",
+    "updatedAt": "2026-12-30T01:54:53.939999Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "No segundo contrato, o Abrir o cliente já está atendido.",
+      "aplicada_por": "Gatilho do pagamento confirmado (au_17)",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Começo de cada contrato do cliente real.",
+      "linhas": [
+        {
+          "bloco_id": "fx_abrir",
+          "frequencia": "uma_vez"
+        },
+        {
+          "bloco_id": "fx_onboarding",
+          "frequencia": "uma_vez"
+        }
+      ],
+      "nome": "Contrato",
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "rc_contrato",
+    "updatedAt": "2026-12-30T01:54:53.894752Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "",
+      "aplicada_por": "Onboarding (cliente real), Ficha de cliente fictício (caso) ou você (InovaClínicas)",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Serviço de identidade visual.",
+      "linhas": [
+        {
+          "bloco_id": "fx_preparacao",
+          "frequencia": "uma_vez",
+          "refazer": true
+        },
+        {
+          "bloco_id": "fx_identidade",
+          "frequencia": "uma_vez"
+        }
+      ],
+      "nome": "Identidade visual",
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "rc_identidade",
+    "updatedAt": "2026-12-30T01:54:53.902073Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "",
+      "aplicada_por": "Você, à mão, junto com “Publicação” e, no começo, com “Identidade visual”, no mesmo pedido",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "O marketing da própria agência.",
+      "linhas": [
+        {
+          "bloco_id": "fx_estrategia_agencia",
+          "frequencia": "por_periodo",
+          "periodo": "trimestral"
+        },
+        {
+          "bloco_id": "fx_calendario",
+          "frequencia": "por_periodo",
+          "periodo": "mensal",
+          "prazo": "começo do mês"
+        }
+      ],
+      "nome": "Marketing da InovaClínicas",
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "rc_marketing",
+    "updatedAt": "2026-12-30T01:54:53.931675Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "O caso fictício não recebe esta receita: depois da produção, os posts dele vão para os blocos de marketing da InovaClínicas (decisão de 29/12 22h02).",
+      "aplicada_por": "Onboarding (cliente real, junto com Social media) ou você (InovaClínicas)",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "A publicação dos posts, só na combinação do cliente real e da InovaClínicas.",
+      "linhas": [
+        {
+          "bloco_id": "fx_publicacao",
+          "frequencia": "por_periodo",
+          "periodo": "mensal",
+          "prazo": "último post do mês"
+        }
+      ],
+      "nome": "Publicação",
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "rc_publicacao",
+    "updatedAt": "2026-12-30T01:54:53.919229Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Sem métricas no MVP (decisão de 29/12 21h19).",
+      "aplicada_por": "Onboarding (cliente real) ou Ficha de cliente fictício (caso)",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "A produção do social media, igual para real, fictício e InovaClínicas.",
+      "linhas": [
+        {
+          "bloco_id": "fx_preparacao",
+          "frequencia": "uma_vez",
+          "refazer": true
+        },
+        {
+          "bloco_id": "fx_estrategia",
+          "frequencia": "uma_vez"
+        },
+        {
+          "bloco_id": "fx_conteudo_mes",
+          "frequencia": "por_periodo",
+          "periodo": "mensal",
+          "prazo": "3 dias antes do mês"
+        }
+      ],
+      "nome": "Social media",
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "rc_social",
+    "updatedAt": "2026-12-30T01:54:53.910093Z",
+    "version": 1
+  }
+]

@@ -6,7 +6,7 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** nenhuma
 - **Origem:** Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio)
 - **Criado em:** 2026-12-23T07:40:00.000Z · **Atualizado em:** 2026-12-23T07:40:00.000Z
 
@@ -16,6 +16,7 @@
   - pedido de mudança (chave: pedido, obrigatoria: sim, tipo: texto_longo)
   - versão anterior (chave: versao_anterior, obrigatoria: não, tipo: link)
 - **Resultados possíveis:** pronto
+- **Blocos:** Serviços do cliente (antigo)
 
 ## Etapas (1)
 

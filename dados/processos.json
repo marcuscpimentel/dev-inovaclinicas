@@ -1,6 +1,511 @@
 [
   {
     "data": {
+      "anotacoes": "Ata 72, 77.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Escreve a ficha de uso da peça pronta, uma vez só. O mesmo processo na Reprodução e nas Peças do caso.",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "ficha_de_uso",
+              "nome": "ficha de uso",
+              "tipo": "texto_longo"
+            },
+            {
+              "chave": "previa",
+              "nome": "prévia",
+              "tipo": "arquivo"
+            }
+          ],
+          "instrucoes": "Olhe a peça pronta uma vez e escreva a ficha de uso: estilo e clima, cores e tipos, para que clínicas e situações serve, o que dá para adaptar, a prévia e o uso começando em zero.",
+          "nome": "Escrever a ficha de uso",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "peca",
+              "de": "recebe",
+              "nome": "peça",
+              "valor": "peca"
+            }
+          ]
+        }
+      ],
+      "nome": "Entrar no Acervo de uso",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [
+        {
+          "chave": "peca",
+          "nome": "peça pronta",
+          "obrigatoria": true,
+          "tipo": "arquivo"
+        },
+        {
+          "chave": "origem",
+          "nome": "origem (comprado, gratuito, feito pelo Marcus, feito pela InovaClínicas, caso)",
+          "obrigatoria": false,
+          "tipo": "texto"
+        }
+      ],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Acervo",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "ac_entrar_uso",
+    "updatedAt": "2026-12-30T01:54:25.825337Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Ata 75, 131. Resultado no campo “Fidelidade ao original”.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Compara original e reprodução, corrige e testa de novo; depois de três voltas sem chegar lá, vai para você.",
+      "entrega_de": "t1",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "fidelidade",
+              "nome": "fidelidade ao original",
+              "tipo": "texto"
+            },
+            {
+              "chave": "voltas",
+              "nome": "voltas feitas",
+              "tipo": "numero"
+            }
+          ],
+          "instrucoes": "Compare original e reprodução nas mesmas medidas (sites no celular e no computador), com a comparação automática dos pixels e a sua leitura. Corrija e teste de novo, até três voltas.",
+          "nome": "Comparar e corrigir",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "reproducao",
+              "de": "recebe",
+              "nome": "reprodução",
+              "valor": "reproducao"
+            }
+          ],
+          "tentativas": 3
+        },
+        {
+          "apelido": "pA",
+          "entrega": [
+            {
+              "chave": "decisao",
+              "nome": "decisão",
+              "tipo": "opcao"
+            }
+          ],
+          "foco": [
+            "t1"
+          ],
+          "instrucoes": "Só quando três voltas não chegaram lá: decida se aceita, corrige à mão ou descarta.",
+          "nome": "Conferir a fidelidade",
+          "ponto": true,
+          "quem": "pessoa"
+        }
+      ],
+      "nome": "Teste de fidelidade",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [
+        {
+          "chave": "asset",
+          "nome": "original",
+          "obrigatoria": true,
+          "tipo": "json"
+        },
+        {
+          "chave": "reproducao",
+          "nome": "reprodução",
+          "obrigatoria": true,
+          "tipo": "arquivo"
+        }
+      ],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Acervo",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "ac_fidelidade",
+    "updatedAt": "2026-12-30T01:54:25.818535Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Ata 76.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Aponta as peças do caso fictício que valem virar asset; você aprova.",
+      "entrega_de": "pA",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "pecas",
+              "nome": "peças apontadas",
+              "tipo": "lista"
+            }
+          ],
+          "instrucoes": "Olhe as peças aprovadas do caso e aponte as que valem virar asset, e por quê. Só casos fictícios: os de clientes reais têm dados das clínicas.",
+          "nome": "Apontar as peças",
+          "quem": "agente"
+        },
+        {
+          "apelido": "pA",
+          "entrega": [
+            {
+              "chave": "pecas_aprovadas",
+              "nome": "peças aprovadas",
+              "tipo": "lista"
+            }
+          ],
+          "foco": [
+            "t1"
+          ],
+          "instrucoes": "Aprove as peças que entram no Acervo de uso.",
+          "nome": "Aprovar as peças",
+          "ponto": true,
+          "quem": "pessoa"
+        }
+      ],
+      "nome": "Apontar as peças do caso",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "caso",
+          "nome": "caso fictício",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Acervo",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "ac_pecas_caso",
+    "updatedAt": "2026-12-30T01:54:25.831734Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Ata 74, 78, 80. A aprovação fica no Registro, antes da priorização (ata 74).\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Põe o asset na fila da sua categoria, pela variedade.",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "prioridade",
+              "nome": "prioridade na fila",
+              "tipo": "numero"
+            },
+            {
+              "chave": "motivo",
+              "nome": "motivo da prioridade",
+              "tipo": "texto"
+            }
+          ],
+          "instrucoes": "Ponha o asset na fila da sua categoria: um site não compete com um carrossel. Sobe o que traz algo que o Acervo de uso ainda não tem. O uso da produção não puxa a fila, para o acervo não ficar todo parecido.",
+          "nome": "Priorizar pela variedade",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "ficha_de_registro",
+              "de": "recebe",
+              "nome": "ficha de registro",
+              "valor": "ficha_de_registro"
+            }
+          ]
+        }
+      ],
+      "nome": "Priorizar a fila",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [
+        {
+          "chave": "ficha_de_registro",
+          "nome": "ficha de registro",
+          "obrigatoria": true,
+          "tipo": "texto_longo"
+        },
+        {
+          "chave": "categoria",
+          "nome": "categoria",
+          "obrigatoria": true,
+          "tipo": "opcao"
+        }
+      ],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Acervo",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "ac_priorizar",
+    "updatedAt": "2026-12-30T01:54:25.806843Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Ata 34, 72, 79, 127, 128.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Registra um asset que chegou: a IA analisa, avalia se casa com a InovaClínicas e escreve a ficha de registro; você aprova.",
+      "entrega_de": "t2",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "asset",
+              "nome": "asset recebido",
+              "tipo": "json"
+            }
+          ],
+          "instrucoes": "O arquivo ou link, no formato em que chegou: Figma, Canva, HTML, imagem, PDF, vídeo ou link de site.",
+          "nome": "Receber o asset",
+          "quem": "pessoa"
+        },
+        {
+          "apelido": "t2",
+          "entrega": [
+            {
+              "chave": "ficha_de_registro",
+              "nome": "ficha de registro",
+              "tipo": "texto_longo"
+            },
+            {
+              "chave": "categoria",
+              "nome": "categoria",
+              "tipo": "opcao"
+            },
+            {
+              "chave": "casa",
+              "nome": "casa com a InovaClínicas",
+              "tipo": "sim_nao"
+            }
+          ],
+          "instrucoes": "Olhe o asset com cuidado e diga a categoria (site, landing page, post, carrossel, story, papelaria, identidade visual, elementos, vídeo), o papel na empresa (base de serviço, marketing próprio, biblioteca interna, referência de padrão), como reproduzir e o esforço. Avalie se casa com o estilo e o público da InovaClínicas; o que não casa fica fora, com o motivo.",
+          "nome": "Analisar e escrever a ficha de registro",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "asset",
+              "de": "etapa",
+              "nome": "asset",
+              "valor": "t1.asset"
+            }
+          ]
+        },
+        {
+          "apelido": "pA",
+          "entrega": [
+            {
+              "chave": "registro_aprovado",
+              "nome": "registro aprovado",
+              "tipo": "sim_nao"
+            }
+          ],
+          "foco": [
+            "t2"
+          ],
+          "instrucoes": "Aprove a ficha de registro, ou deixe o asset fora com o motivo.",
+          "nome": "Aprovar o registro",
+          "ponto": true,
+          "quem": "pessoa"
+        }
+      ],
+      "nome": "Registrar o asset",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [
+        {
+          "chave": "asset",
+          "nome": "asset (arquivo ou link)",
+          "obrigatoria": true,
+          "tipo": "json"
+        }
+      ],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Acervo",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "ac_registrar",
+    "updatedAt": "2026-12-30T01:54:25.800923Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Ata 75, 127, 129.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Refaz o asset igual ao original, sem adaptar.",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "reproducao",
+              "nome": "reprodução",
+              "tipo": "arquivo"
+            }
+          ],
+          "instrucoes": "Refaça igual ao original, sem adaptar, no Figma; sites e landing pages também em HTML. A adaptação para clientes fica na produção.",
+          "nome": "Reproduzir",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "asset",
+              "de": "recebe",
+              "nome": "asset",
+              "valor": "asset"
+            },
+            {
+              "chave": "ficha_de_registro",
+              "de": "recebe",
+              "nome": "ficha",
+              "valor": "ficha_de_registro"
+            }
+          ]
+        }
+      ],
+      "nome": "Reproduzir o asset",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [
+        {
+          "chave": "asset",
+          "nome": "asset",
+          "obrigatoria": true,
+          "tipo": "json"
+        },
+        {
+          "chave": "ficha_de_registro",
+          "nome": "ficha de registro",
+          "obrigatoria": true,
+          "tipo": "texto_longo"
+        }
+      ],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Acervo",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "ac_reproduzir",
+    "updatedAt": "2026-12-30T01:54:25.812404Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Ata 82.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "A cada 3 meses, junto com a estratégia da agência, propõe aposentar o que não é usado. Aposentado não é apagado e pode voltar.",
+      "entrega_de": "pA",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "propostas",
+              "nome": "propostas de aposentar",
+              "tipo": "lista"
+            }
+          ],
+          "instrucoes": "Proponha aposentar o que nunca é escolhido, sempre fica de fora ou não casa mais com a estratégia ou a identidade. Cada asset do Acervo de uso fica ativo, em observação ou aposentado.",
+          "nome": "Propor o que aposentar",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "estrategia_de_marketing",
+              "de": "context",
+              "nome": "estratégia de marketing",
+              "valor": "estrategia_de_marketing"
+            }
+          ]
+        },
+        {
+          "apelido": "pA",
+          "entrega": [
+            {
+              "chave": "aposentados",
+              "nome": "aposentados",
+              "tipo": "lista"
+            }
+          ],
+          "foco": [
+            "t1"
+          ],
+          "instrucoes": "Aprove o que se aposenta.",
+          "nome": "Aprovar",
+          "ponto": true,
+          "quem": "pessoa"
+        }
+      ],
+      "nome": "Revisão do acervo",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Acervo",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "ac_revisao",
+    "updatedAt": "2026-12-30T01:54:25.837167Z",
+    "version": 1
+  },
+  {
+    "data": {
       "anotacoes": "Começa quando o sistema avisa que as entregas esperadas aconteceram. Antes: as entregas do serviço (ex.: logo entregue). Depois: Conferência mensal das parcelas. Specs: D-043, especificação §5.2.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava quando acontecia: Medição pronta para fechar. Agora isso está em Fluxos ou em Rotinas e gatilhos.",
       "atualizado_em": "2026-12-23T03:00:00.000Z",
       "criado_em": "2026-12-19T01:00:00.000Z",
@@ -185,45 +690,6 @@
   },
   {
     "data": {
-      "anotacoes": "Começa junto com o Onboarding de cliente (início → início). Sem ponto: não há decisão aqui. Specs: ARQUITETURA §4.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Onboarding de cliente [II]. Agora isso está em Fluxos ou em Rotinas e gatilhos.",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
-      "criado_em": "2026-12-19T01:00:00.000Z",
-      "descricao": "Organização do lado da agência quando um cliente entra. O Onboarding de cliente cuida do lado do cliente.",
-      "etapas": [
-        {
-          "apelido": "t1",
-          "instrucoes": "O sistema cria pelo modelo de pastas; aqui você confere.",
-          "nome": "Conferir as pastas internas do cliente",
-          "quem": "pessoa"
-        },
-        {
-          "apelido": "t2",
-          "instrucoes": "Figma, Drive, redes do cliente. Sem guardar senha no sistema.",
-          "nome": "Registrar quais acessos existem e onde ficam",
-          "quem": "pessoa"
-        },
-        {
-          "apelido": "t3",
-          "nome": "Cadastrar o cliente nas ferramentas internas",
-          "quem": "pessoa"
-        }
-      ],
-      "nome": "Preparar pastas e acessos internos",
-      "origem": "Lista classificada do InovaClínicas (18/12/2026)",
-      "recebe": [],
-      "resultados": [
-        "pronto"
-      ],
-      "setor": "Administrativo",
-      "situacao": "rascunhando",
-      "versao": 1
-    },
-    "id": "adm_pastas_internas",
-    "updatedAt": "2026-12-23T03:48:52.828935Z",
-    "version": 1
-  },
-  {
-    "data": {
       "anotacoes": "O sistema avisa 30 dias antes do fim da vigência. Reajuste e renovação são manuais (D-041). Na renovação, 'Encerrar pacote antigo' só termina depois que o pacote novo começa (início → término, ARQUITETURA §4).\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava quando acontecia: Contrato perto do fim (30 dias). Agora isso está em Fluxos ou em Rotinas e gatilhos.",
       "atualizado_em": "2026-12-23T03:00:00.000Z",
       "criado_em": "2026-12-19T01:00:00.000Z",
@@ -290,7 +756,7 @@
   {
     "data": {
       "anotacoes": "Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): processo criado para seguir a regra. Rascunho mínimo, para você completar.",
-      "atualizado_em": "2026-12-23T07:40:00.000Z",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-23T07:40:00.000Z",
       "descricao": "Faz as mudanças pedidas pelo cliente num post ou numa peça gráfica e gera a versão nova.",
       "etapas": [
@@ -343,78 +809,19 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "cl_alteracao_arte",
-    "updatedAt": "2026-12-23T07:28:06.764818Z",
-    "version": 1
-  },
-  {
-    "data": {
-      "anotacoes": "Mudado em 23/12/2026: processo criado. Rascunho mínimo, para você completar.",
-      "atualizado_em": "2026-12-23T21:30:00.000Z",
-      "criado_em": "2026-12-23T21:30:00.000Z",
-      "descricao": "Faz as mudanças pedidas pelo cliente na estratégia de conteúdo.",
-      "etapas": [
-        {
-          "apelido": "t1",
-          "entrega": [
-            {
-              "chave": "nova_versao",
-              "nome": "nova versão",
-              "tipo": "texto_longo"
-            }
-          ],
-          "instrucoes": "Ajusta a estratégia conforme o pedido do cliente.",
-          "nome": "Fazer as mudanças pedidas",
-          "quem": "pessoa",
-          "recebe": [
-            {
-              "chave": "pedido_de_mudanca",
-              "de": "recebe",
-              "nome": "pedido de mudança",
-              "valor": "pedido"
-            },
-            {
-              "chave": "versao_anterior",
-              "de": "recebe",
-              "nome": "versão anterior",
-              "valor": "versao_anterior"
-            }
-          ]
-        }
-      ],
-      "nome": "Alteração da estratégia",
-      "origem": "Mudado em 23/12/2026",
-      "recebe": [
-        {
-          "chave": "pedido",
-          "nome": "pedido de mudança",
-          "obrigatoria": true,
-          "tipo": "texto_longo"
-        },
-        {
-          "chave": "versao_anterior",
-          "nome": "versão anterior",
-          "obrigatoria": false,
-          "tipo": "texto_longo"
-        }
-      ],
-      "resultados": [
-        "pronto"
-      ],
-      "setor": "Administrativo",
-      "situacao": "rascunhando",
-      "versao": 1
-    },
-    "id": "cl_alteracao_estrategia",
-    "updatedAt": "2026-12-23T21:16:19.163043Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:54:25.685185Z",
+    "version": 2
   },
   {
     "data": {
       "anotacoes": "Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): processo criado para seguir a regra. Rascunho mínimo, para você completar.",
-      "atualizado_em": "2026-12-23T07:40:00.000Z",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-23T07:40:00.000Z",
       "descricao": "Faz as mudanças pedidas pelo cliente na identidade visual e no manual.",
       "etapas": [
@@ -467,11 +874,14 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "cl_alteracao_iv",
-    "updatedAt": "2026-12-23T07:28:06.781451Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:54:25.679415Z",
+    "version": 2
   },
   {
     "data": {
@@ -599,8 +1009,8 @@
   },
   {
     "data": {
-      "anotacoes": "Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): processo criado para seguir a regra. Rascunho mínimo, para você completar.\n\nMudado em 23/12/2026: acrescentados o feedback do cliente e os aprendizados, que você aprova. Eles ficam ligados à marca, para os próximos trabalhos dela.\n\n23/12/2026: saiu o ponto “Aprovar os aprendizados”. As propostas vão para “Atualizar a memória da marca”, que tem o seu ponto de aprovação (gatilho au_20).",
-      "atualizado_em": "2026-12-23T23:20:00.000Z",
+      "anotacoes": "Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): processo criado para seguir a regra. Rascunho mínimo, para você completar.\n\nMudado em 23/12/2026: acrescentados o feedback do cliente e os aprendizados, que você aprova. Eles ficam ligados à marca, para os próximos trabalhos dela.\n\n23/12/2026: saiu o ponto “Aprovar os aprendizados”. As propostas vão para “Atualizar a memória da marca”, que tem o seu ponto de aprovação (gatilho au_20).\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): recebe arquivo ou link (teste 3); uma avaliação por post, posts do mês enviados juntos (decisão de 29/12 23h14); no fictício e na InovaClínicas quem aprova é você (ata 50); a estratégia não passa mais por aqui (decisão de 29/12 22h07); lê a memória da marca no lugar da ficha.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "avalia": [
         "aprovado"
       ],
@@ -618,7 +1028,7 @@
               "tipo": "data"
             }
           ],
-          "instrucoes": "Manda a peça para aprovação. Posts do mês vão em lote, junto com os outros posts, não post a post.",
+          "instrucoes": "Manda a peça para aprovação: posts e peças como arquivo; a apresentação do entendimento e as páginas como link. Uma avaliação por post: os posts do mês vão juntos ao cliente, num envio só, e a resposta de cada um é registrada na avaliação do seu post. A aprovação do cliente é para a peça visual; a estratégia não passa por aqui.",
           "nome": "Enviar ao cliente",
           "quem": "pessoa",
           "recebe": [
@@ -645,14 +1055,15 @@
               "tipo": "texto_longo"
             }
           ],
-          "instrucoes": "Registre a resposta do cliente em uma de três:\n- Aprovado.\n- Alteração pontual: pequena e objetiva, que não precisa voltar para o cliente ver (ex.: trocar uma palavra, um preço, uma foto por outra que ele indicou). Depois de feita, o trabalho já é finalizado.\n- Alteração maior: muda algo que o cliente precisa conferir de novo. Depois de feita, volta para esta avaliação.\nNa dúvida, pergunte ao cliente que tipo de alteração é.",
+          "instrucoes": "Registre a resposta do cliente em uma de três:\n- Aprovado.\n- Alteração pontual: pequena e objetiva, que não precisa voltar para o cliente ver (ex.: trocar uma palavra, um preço, uma foto por outra que ele indicou). Depois de feita, o trabalho já é finalizado.\n- Alteração maior: muda algo que o cliente precisa conferir de novo. Depois de feita, volta para esta avaliação.\nNa dúvida, pergunte ao cliente que tipo de alteração é.\n\nQuem aprova vem do cliente: no real, o cliente; no caso fictício e na InovaClínicas, você.",
           "itens_validacao": [
             "Resposta registrada: aprovado, alteração pontual ou alteração maior",
             "Feedback do cliente anotado com as palavras dele"
           ],
           "nome": "Registrar a resposta e o feedback do cliente",
           "ponto": true,
-          "quem": "pessoa"
+          "quem": "pessoa",
+          "quem_vem_de": "quem_aprova"
         },
         {
           "apelido": "t2",
@@ -678,22 +1089,7 @@
               "tipo": "lista"
             }
           ],
-          "funcoes": [
-            {
-              "funcao": "ficha_da_marca",
-              "momento": "antes",
-              "obrigatoria": false,
-              "parametros": [
-                {
-                  "nome": "cliente",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.cliente}}"
-                }
-              ],
-              "se_vazio": "seguir",
-              "traz": "a memória atual da marca"
-            }
-          ],
+          "funcoes": [],
           "instrucoes": "Objetivo: cada avaliação deixa o conhecimento do cliente um pouco melhor. É melhoria contínua: soma ao que já existe, não refaz e não estraga o que está funcionando.\n\nAntes, leia o que já sabemos: a memória da marca. Depois compare com o retorno desta avaliação: a resposta, o feedback com as palavras do cliente e a peça avaliada.\n\nProponha só o que muda alguma coisa, em três tipos:\n1. Novo: algo que ainda não sabíamos. Ex.: \"prefere fotos reais da equipe a imagens de banco\".\n2. Ajuste: um trecho da memória que o retorno mostrou estar incompleto ou errado. Diga qual é, o texto novo e o trecho do retorno que justifica.\n3. Confirmação: o retorno reforça algo que já está lá. Não vira item novo; só registre que foi confirmado, para sabermos o que é sólido.\n\nRegras:\n- Aprovação sem comentário também ensina: o que deu certo e por quê.\n- Só o que vale para os próximos trabalhos deste cliente. Preferência de uma peça só não vira regra.\n- Nunca proponha mudar ou desligar o que o retorno não contradisse.\n- Cada item diz onde vale: a marca toda, um serviço ou um tipo de peça.\n\nAs mudanças não são gravadas aqui: vão para o processo “Atualizar a memória da marca”, onde você aprova antes de gravar.\nQuando o que foi avaliado é o próprio Entendimento da marca, o retorno sobre a marca já entra pelo entendimento. Aqui, proponha só o que é sobre o jeito de trabalhar com o cliente (como ele aprova, prazos, comunicação).",
           "modelo": {
             "lista": [
@@ -721,6 +1117,12 @@
               "de": "recebe",
               "nome": "peça avaliada",
               "valor": "peca"
+            },
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
             }
           ],
           "skills": [
@@ -736,9 +1138,9 @@
       "recebe": [
         {
           "chave": "peca",
-          "nome": "peça",
+          "nome": "peça (arquivo ou link)",
           "obrigatoria": true,
-          "tipo": "arquivo"
+          "tipo": "json"
         },
         {
           "assunto": true,
@@ -746,6 +1148,12 @@
           "nome": "cliente",
           "obrigatoria": false,
           "tipo": "referencia"
+        },
+        {
+          "chave": "quem_aprova",
+          "nome": "quem aprova",
+          "obrigatoria": false,
+          "tipo": "opcao"
         }
       ],
       "resultado_de": {
@@ -759,11 +1167,15 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "cl_avaliacao",
-    "updatedAt": "2026-12-23T22:51:22.460622Z",
-    "version": 8
+    "updatedAt": "2026-12-30T01:54:25.691355Z",
+    "version": 9
   },
   {
     "data": {
@@ -1263,10 +1675,10 @@
   },
   {
     "data": {
-      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.",
-      "atualizado_em": "2026-12-23T23:00:00.000Z",
+      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): roda só no primeiro contrato, antes do Onboarding; saíram “Registrar os acessos do cliente” e “Cadastrar o cliente nas ferramentas internas” (decisão de 29/12 21h41); a subpasta do contrato agora é do Onboarding.\n\nFase 1 concluída em 23/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-23T21:45:00.000Z",
-      "descricao": "Prepara a casa para um cliente novo: pastas, ficha da marca, acessos e cadastro. Termina com você dizendo se ele já tem identidade visual, para o sistema mandar o questionário certo.",
+      "descricao": "Prepara a casa de um cliente novo, só no primeiro contrato: a pasta do cliente e a memória da marca em branco. Termina com você dizendo se ele já tem identidade visual, o que decide o bloco de entrada.",
       "entrega_de": "t2",
       "etapas": [
         {
@@ -1347,8 +1759,8 @@
             }
           ],
           "funcao": "gravar",
-          "instrucoes": "Cria a ficha da marca em branco, ligada ao cliente, com o nome e o link da pasta. O resto é preenchido depois do entendimento da marca.",
-          "nome": "Criar a ficha da marca",
+          "instrucoes": "Cria a memória da marca em branco, ligada ao cliente, com o nome e o link da pasta. Quem preenche é o Atualizar a memória da marca, depois do Entendimento.",
+          "nome": "Abrir a memória da marca",
           "quem": "funcao",
           "recebe": [
             {
@@ -1366,32 +1778,6 @@
           ]
         },
         {
-          "apelido": "t3",
-          "entrega": [
-            {
-              "chave": "acessos",
-              "nome": "acessos e onde ficam",
-              "tipo": "lista"
-            }
-          ],
-          "instrucoes": "Que acessos existem e onde ficam: redes sociais, Drive, Figma, site, domínio. Só onde estão e com quem falar; nunca a senha.",
-          "nome": "Registrar os acessos do cliente",
-          "quem": "pessoa"
-        },
-        {
-          "apelido": "t4",
-          "entrega": [
-            {
-              "chave": "cadastro_feito",
-              "nome": "cadastro feito",
-              "tipo": "sim_nao"
-            }
-          ],
-          "instrucoes": "Figma, gerenciador de redes e o que mais a agência usar para este cliente.",
-          "nome": "Cadastrar o cliente nas ferramentas internas",
-          "quem": "pessoa"
-        },
-        {
           "apelido": "pA",
           "entrega": [
             {
@@ -1401,14 +1787,12 @@
             }
           ],
           "foco": [
-            "t1",
-            "t3"
+            "t1"
           ],
-          "instrucoes": "Olhe o que o cliente já tem. Se ele já tem logo, cores e fontes, escolha “com identidade”, mesmo que vá contratar uma identidade nova: o questionário com identidade pergunta o que ele quer manter e o que quer mudar.",
+          "instrucoes": "Olhe o que o cliente já tem. Se ele já tem logo, cores e fontes, escolha “com identidade”, mesmo que vá contratar uma identidade nova: o questionário com identidade pergunta o que ele quer manter e o que quer mudar. A resposta decide o bloco de entrada (Entrada com identidade ou Entrada sem identidade). No caso fictício, a resposta é sempre “sem identidade”.",
           "itens_validacao": [
-            "Pastas criadas e link guardado",
-            "Acessos registrados, sem senha",
-            "Ficha da marca criada"
+            "Pasta do cliente criada e link guardado",
+            "Memória da marca aberta"
           ],
           "nome": "Tem identidade visual?",
           "ponto": true,
@@ -1424,12 +1808,6 @@
           "nome": "cliente",
           "obrigatoria": true,
           "tipo": "referencia"
-        },
-        {
-          "chave": "contrato",
-          "nome": "contrato",
-          "obrigatoria": false,
-          "tipo": "referencia"
         }
       ],
       "resultado_de": {
@@ -1440,21 +1818,22 @@
         "com_identidade",
         "sem_identidade"
       ],
-      "revisao": {
-        "alinhamento": "2026-12-23"
-      },
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "ent_abrir",
-    "updatedAt": "2026-12-23T22:39:55.968725Z",
-    "version": 4
+    "updatedAt": "2026-12-30T01:54:25.635217Z",
+    "version": 5
   },
   {
     "data": {
-      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.",
-      "atualizado_em": "2026-12-23T23:00:00.000Z",
+      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.\n\nFase 1 concluída em 23/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-23T21:45:00.000Z",
       "descricao": "Faz as correções que o cliente pediu na validação do entendimento.",
       "entrega_de": "t1",
@@ -1550,21 +1929,22 @@
       "resultados": [
         "pronto"
       ],
-      "revisao": {
-        "alinhamento": "2026-12-23"
-      },
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "ent_ajuste",
-    "updatedAt": "2026-12-23T22:39:55.974069Z",
-    "version": 5
+    "updatedAt": "2026-12-30T01:54:25.672534Z",
+    "version": 6
   },
   {
     "data": {
-      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.",
-      "atualizado_em": "2026-12-23T23:00:00.000Z",
+      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.\n\nFase 1 concluída em 23/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-23T21:45:00.000Z",
       "descricao": "Você com a IA transforma as respostas num entendimento claro da marca e prepara a apresentação para o cliente validar.",
       "entrega_de": "t4",
@@ -1847,21 +2227,22 @@
       "resultados": [
         "pronto"
       ],
-      "revisao": {
-        "alinhamento": "2026-12-23"
-      },
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "ent_entendimento",
-    "updatedAt": "2026-12-23T22:39:55.980526Z",
-    "version": 6
+    "updatedAt": "2026-12-30T01:54:25.6658Z",
+    "version": 7
   },
   {
     "data": {
-      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.\n\nMudado em 23/12/2026: o questionário vira um site fixo, criado por você; saiu o ponto “Conferir o questionário antes de enviar”, porque a conferência acontece uma vez, quando o site for criado.",
-      "atualizado_em": "2026-12-23T23:00:00.000Z",
+      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.\n\nMudado em 23/12/2026: o questionário vira um site fixo, criado por você; saiu o ponto “Conferir o questionário antes de enviar”, porque a conferência acontece uma vez, quando o site for criado.\n\nFase 1 concluída em 23/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-23T21:45:00.000Z",
       "descricao": "Para quem já tem identidade: as perguntas da marca e o que o cliente gosta, não gosta e mudaria na identidade atual.",
       "entrega_de": "t3",
@@ -1980,21 +2361,22 @@
       "resultados": [
         "pronto"
       ],
-      "revisao": {
-        "alinhamento": "2026-12-23"
-      },
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "ent_quest_com",
-    "updatedAt": "2026-12-23T22:39:55.986162Z",
-    "version": 5
+    "updatedAt": "2026-12-30T01:54:25.653633Z",
+    "version": 6
   },
   {
     "data": {
-      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.\n\nMudado em 23/12/2026: o questionário vira um site fixo, criado por você; saiu o ponto “Conferir o questionário antes de enviar”, porque a conferência acontece uma vez, quando o site for criado.",
-      "atualizado_em": "2026-12-23T23:00:00.000Z",
+      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.\n\nMudado em 23/12/2026: o questionário vira um site fixo, criado por você; saiu o ponto “Conferir o questionário antes de enviar”, porque a conferência acontece uma vez, quando o site for criado.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): quem responde vem do cliente; no fictício, a IA responde como a clínica (decisão de 29/12 21h21).\n\nFase 1 concluída em 23/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-23T21:45:00.000Z",
       "descricao": "Para quem ainda não tem identidade: as perguntas da marca e, se quiser, exemplos de coisas de que gosta.",
       "entrega_de": "t3",
@@ -2009,7 +2391,7 @@
               "tipo": "link"
             }
           ],
-          "instrucoes": "O questionário é um site da agência, feito por você (pendência no Buffer: “Criar os sites dos questionários da marca”). Aqui você só separa o link certo para este cliente.",
+          "instrucoes": "O questionário é um site da agência, feito por você (pendência no Buffer: “Criar os sites dos questionários da marca”). Aqui você só separa o link certo para este cliente. Só no cliente real; no fictício esta etapa é dispensada.",
           "nome": "Separar o link do questionário",
           "quem": "pessoa"
         },
@@ -2022,7 +2404,7 @@
               "tipo": "data"
             }
           ],
-          "instrucoes": "Manda o link com uma mensagem curta: por que isso importa para o trabalho dele e quanto tempo leva.",
+          "instrucoes": "Manda o link com uma mensagem curta: por que isso importa para o trabalho dele e quanto tempo leva. Só no cliente real; no fictício esta etapa é dispensada.",
           "nome": "Enviar ao cliente",
           "quem": "pessoa",
           "recebe": [
@@ -2073,9 +2455,10 @@
               "se_vazio": "esperar"
             }
           ],
-          "instrucoes": "Acompanha até o cliente responder. Sem resposta em 3 dias, manda um lembrete gentil.",
+          "instrucoes": "Acompanha até o cliente responder. Sem resposta em 3 dias, manda um lembrete gentil. Quem responde vem do cliente. No real, o cliente, como hoje. No caso fictício, a IA responde como a dona da clínica, a partir da Ficha de cliente fictício, com respostas coerentes com a persona e com a mesma profundidade de um cliente real. Na InovaClínicas, quem responde é você.",
           "nome": "Receber as respostas",
-          "quem": "pessoa"
+          "quem": "pessoa",
+          "quem_vem_de": "quem_responde"
         }
       ],
       "nome": "Questionário da marca (sem identidade visual)",
@@ -2093,28 +2476,35 @@
           "nome": "marca",
           "obrigatoria": true,
           "tipo": "referencia"
+        },
+        {
+          "chave": "quem_responde",
+          "nome": "quem responde",
+          "obrigatoria": false,
+          "tipo": "opcao"
         }
       ],
       "resultados": [
         "pronto"
       ],
-      "revisao": {
-        "alinhamento": "2026-12-23"
-      },
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "ent_quest_sem",
-    "updatedAt": "2026-12-23T22:39:55.991034Z",
-    "version": 5
+    "updatedAt": "2026-12-30T01:54:25.647542Z",
+    "version": 6
   },
   {
     "data": {
-      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.\n\n23/12/2026: virou “Atualizar a memória da marca” (antes “Registrar o entendimento na ficha da marca”). A memória é única por marca; as mudanças ficam num controle de alterações separado, que as tarefas não leem.\n\n23/12/2026: modelo de arquivos no estilo Delta: só a memória atual (sem versões guardadas) e um registro de alterações único por marca, que só cresce. Ajuste: o registro não guarda o “antes”. A primeira entrada é a memória inicial inteira; cada entrada seguinte traz o texto novo completo das partes que mudaram.",
-      "atualizado_em": "2026-12-23T23:45:00.000Z",
+      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.\n\n23/12/2026: virou “Atualizar a memória da marca” (antes “Registrar o entendimento na ficha da marca”). A memória é única por marca; as mudanças ficam num controle de alterações separado, que as tarefas não leem.\n\n23/12/2026: modelo de arquivos no estilo Delta: só a memória atual (sem versões guardadas) e um registro de alterações único por marca, que só cresce. Ajuste: o registro não guarda o “antes”. A primeira entrada é a memória inicial inteira; cada entrada seguinte traz o texto novo completo das partes que mudaram.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): dono da parte “memória da marca” do context; recebe mudanças de várias origens, cada uma com a origem; grava pelo context, depois do ponto “Aprovar as mudanças na memória”.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-23T21:45:00.000Z",
-      "descricao": "O único processo que muda a memória da marca. Cada marca tem só dois arquivos: a memória, sempre na versão mais atual, que todo processo lê; e o registro de alterações, um arquivo único que só cresce. A primeira entrada do registro é a memória inicial inteira; cada entrada seguinte traz o texto novo completo das partes que mudaram. As tarefas não leem o registro.",
+      "descricao": "O único processo que grava a memória da marca (a fixa: nome, logo, cores, fontes, tom de voz, posicionamento e o resto do entendimento). Não grava a estratégia de conteúdo, que é da memória estratégica. Cada marca tem a memória, sempre na versão mais atual, que todo processo lê, e o registro de alterações, que só cresce. A primeira entrada do registro é a memória inicial inteira; cada entrada seguinte traz o texto novo completo das partes que mudaram.",
       "entrega_de": "t2",
       "etapas": [
         {
@@ -2141,22 +2531,7 @@
               "tipo": "lista"
             }
           ],
-          "funcoes": [
-            {
-              "funcao": "ficha_da_marca",
-              "momento": "antes",
-              "obrigatoria": false,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "se_vazio": "seguir",
-              "traz": "a memória atual da marca"
-            }
-          ],
+          "funcoes": [],
           "instrucoes": "Aplica as mudanças propostas na memória da marca, reescrevendo a parte certa, sem acumular no fim e sem mexer nas partes que não mudaram. Mantém a marcação de cada informação: o que o cliente disse explicitamente e o que foi inferido. Lista as alterações propostas: uma por parte que muda, com o texto novo completo da parte, o porquê e a origem. Na primeira vez, a alteração é a memória inteira, com todas as partes. Conflito sem base clara fica marcado para você decidir.",
           "modelo": {
             "lista": [
@@ -2178,6 +2553,12 @@
               "de": "recebe",
               "nome": "de onde vêm",
               "valor": "origem"
+            },
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
             }
           ],
           "skills": [
@@ -2235,17 +2616,9 @@
           "contexto": "continua",
           "efeitos": [
             {
-              "campo": "memoria",
-              "faz": "gravar",
-              "tabela": "marca",
+              "faz": "gravar_context",
+              "parte": "memoria_da_marca",
               "valor": "memoria"
-            },
-            {
-              "campo": "registro_de_alteracoes",
-              "faz": "gravar",
-              "modo": "acrescentar no fim",
-              "tabela": "marca",
-              "valor": "alteracoes_aprovadas"
             }
           ],
           "entrega": [
@@ -2315,7 +2688,7 @@
         },
         {
           "chave": "origem",
-          "nome": "de onde vêm as mudanças",
+          "nome": "de onde vêm as mudanças (Entendimento, Preparação, Identidade, Sistema digital, Extrair, Avaliação)",
           "obrigatoria": true,
           "tipo": "texto"
         }
@@ -2325,19 +2698,148 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "ent_registrar",
-    "updatedAt": "2026-12-23T23:43:42.151314Z",
-    "version": 8
+    "updatedAt": "2026-12-30T01:54:25.698205Z",
+    "version": 9
   },
   {
     "data": {
-      "anotacoes": "Antes: Preparação do serviço (cliente de social media) ou a marca da própria agência. Depois: Agenda mensal de conteúdos, que aponta para este processo quando falta a estratégia. O dono pode ser um cliente ou a agência; ficou na área Administrativo porque a página não tem área Estratégico (ok do Marcus, 19/12).\n\nMudado em 23/12/2026: o processo termina na estratégia conferida por você. Depois vem a Avaliação do cliente; aprovada, a estratégia é registrada na ficha da marca (processo “Registrar a estratégia na ficha da marca”).",
-      "atualizado_em": "2026-12-23T21:30:00.000Z",
+      "anotacoes": "Ata 32, 34, 35, 36, 72, 81. [Pendência] Ata 115: onde fica o Acervo de uso é da frente 4.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Antes de criar uma peça, procura no Acervo de uso um template que sirva. Criar do zero é exceção, com motivo. Até o primeiro asset reproduzido (previsto para março), quase sempre termina em “criar do zero”.",
+      "entrega_de": "pA",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "template_enviado",
+              "nome": "template enviado",
+              "tipo": "link"
+            }
+          ],
+          "instrucoes": "Se você já tem um template em mente, manda; o processo pula para o registro do uso. Se não, deixe em branco.",
+          "nome": "Template enviado por você?",
+          "quem": "pessoa"
+        },
+        {
+          "apelido": "t2",
+          "entrega": [
+            {
+              "chave": "candidatos",
+              "nome": "candidatos com prévia e motivo",
+              "tipo": "lista"
+            },
+            {
+              "chave": "recomendacao",
+              "nome": "qual escolheria e por quê",
+              "tipo": "texto_longo"
+            }
+          ],
+          "instrucoes": "Leia só o texto das fichas de uso do Acervo de uso e escolha 3 ou 4 que servem para esta clínica e esta peça, pensando em estilo, clima, cores, nicho e no que dá para adaptar. Evite o que foi usado em posts próximos e prefira o pouco usado (rodízio). Só então olhe as prévias dos candidatos. Diga qual escolheria e por quê, comparando com os outros. Quando nenhum serve, diga por que vale criar do zero.",
+          "nome": "Pré-selecionar candidatos",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "peca_a_criar",
+              "de": "recebe",
+              "nome": "peça a criar",
+              "valor": "peca_a_criar"
+            },
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            }
+          ]
+        },
+        {
+          "apelido": "pA",
+          "entrega": [
+            {
+              "chave": "template",
+              "nome": "template escolhido ou criar do zero",
+              "tipo": "json"
+            }
+          ],
+          "foco": [
+            "t2"
+          ],
+          "instrucoes": "Escolha um dos candidatos ou “criar do zero”, com o motivo.",
+          "nome": "Escolher",
+          "ponto": true,
+          "quem": "pessoa"
+        },
+        {
+          "apelido": "t3",
+          "entrega": [
+            {
+              "chave": "uso_registrado",
+              "nome": "uso registrado",
+              "tipo": "sim_nao"
+            }
+          ],
+          "funcao": "gravar",
+          "instrucoes": "Anota no asset escolhido que ele foi usado, quando e em qual peça. É o único lugar que registra uso, para a contagem não ficar errada.",
+          "nome": "Registrar o uso",
+          "quem": "funcao",
+          "recebe": [
+            {
+              "chave": "template",
+              "de": "etapa",
+              "nome": "template",
+              "valor": "pA.template"
+            }
+          ]
+        }
+      ],
+      "nome": "Escolher template no acervo",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": false,
+          "tipo": "referencia"
+        },
+        {
+          "chave": "peca_a_criar",
+          "nome": "peça a criar (item da agenda ou do calendário)",
+          "obrigatoria": true,
+          "tipo": "json"
+        }
+      ],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Clientes",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "esc_template",
+    "updatedAt": "2026-12-30T01:54:25.765467Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Antes: Preparação do serviço (cliente de social media) ou a marca da própria agência. Depois: Agenda mensal de conteúdos, que aponta para este processo quando falta a estratégia. O dono pode ser um cliente ou a agência; ficou na área Administrativo porque a página não tem área Estratégico (ok do Marcus, 19/12).\n\nMudado em 23/12/2026: o processo termina na estratégia conferida por você. Depois vem a Avaliação do cliente; aprovada, a estratégia é registrada na ficha da marca (processo “Registrar a estratégia na ficha da marca”).\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): a estratégia não passa pela aprovação do cliente; termina no ponto “Conferir a estratégia” e grava na memória estratégica no próprio processo (decisão de 29/12 22h07); quem responde a conversa vem do cliente (decisão de 29/12 21h21).\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-19T00:20:00.000Z",
-      "descricao": "Define sobre o que a marca vai falar nas redes, em que formatos e como revezar ao longo do mês. Roda uma vez por marca e é revista quando precisa. Não produz posts.",
-      "entrega_de": "t3",
+      "descricao": "Define sobre o que a marca vai falar nas redes, em que formatos e como revezar ao longo do mês. É trabalho interno: o cliente só dá informação na conversa consultiva e não aprova a estratégia. Grava a estratégia aprovada na memória estratégica. Não produz posts.",
+      "entrega_de": "pA",
       "etapas": [
         {
           "anotacoes": "— Skill desta etapa (rascunho de 19/12/2026, para criar depois) —\nSKILL Resumo de marca (a criar)\nObjetivo: Resumir a marca e o que já foi postado para a estratégia de conteúdo.\nPapel: Analista de marca.\nLê do banco: Ficha da marca, publicações recentes.\nPode: Resumir.\nNão pode: Propor estratégia (é a próxima etapa).\nRoteiro: 1) Ler a ficha. 2) Ver o que já foi postado. 3) Resumir em uma página.\nPara quando: Ficha vazia: para (o sistema indica o Onboarding).\nPronto se: Resumo de uma página.\nGrava no banco: Resumo da marca.\nContexto: novo",
@@ -2360,26 +2862,18 @@
               "tipo": "texto"
             }
           ],
-          "funcoes": [
-            {
-              "funcao": "ficha_da_marca",
-              "momento": "antes",
-              "obrigatoria": true,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "quem_produz": "op_onboarding",
-              "se_vazio": "esperar",
-              "traz": "posicionamento, público"
-            }
-          ],
-          "instrucoes": "Posicionamento, público e tom de voz da ficha, mais as publicações recentes, se houver.",
+          "funcoes": [],
+          "instrucoes": "Posicionamento, público e tom de voz, lidos na memória da marca, mais as publicações recentes, se houver.",
           "nome": "Levantar a marca e o que já foi feito",
           "quem": "agente",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            }
+          ],
           "skills": [
             "Resumo de marca · a criar: Resumir a marca e o que já foi postado para a estratégia de conteúdo."
           ]
@@ -2394,9 +2888,10 @@
               "tipo": "texto"
             }
           ],
-          "instrucoes": "O que a marca quer passar, objetivos nas redes, temas que quer e que não quer.",
+          "instrucoes": "O que a marca quer passar, objetivos nas redes, temas que quer e que não quer. Quem responde vem do cliente: no real, o cliente; no caso fictício, a IA, como a clínica, a partir da Ficha de cliente fictício.",
           "nome": "Conversa consultiva com o cliente",
-          "quem": "pessoa"
+          "quem": "pessoa",
+          "quem_vem_de": "quem_responde"
         },
         {
           "anotacoes": "Mudado em 23/12/2026: junta as antigas “Propor tipos de conteúdo e pilares” e “Definir as regras de alternância”, em linguagem simples.\n\nRascunhos de Skill que estavam nelas:\n\n— Skill desta etapa (rascunho de 19/12/2026, para criar depois) —\nSKILL Tipos e pilares de conteúdo (a criar)\nObjetivo: Propor tipos de conteúdo e pilares de uma marca.\nPapel: Estrategista de conteúdo.\nLê do banco: Resumo da marca e notas da conversa.\nPode: Propor poucos tipos e pilares com exemplo.\nNão pode: Definir regras de alternância.\nRoteiro: 1) Ler resumo e conversa. 2) Propor 3 a 5 pilares. 3) Propor tipos com um exemplo cada.\nPara quando: Para no ponto 'Aprovar tipos e pilares'.\nPronto se: Cada pilar com um exemplo.\nGrava no banco: Tipos e pilares.\nContexto: novo\n\n— Skill desta etapa (rascunho de 19/12/2026, para criar depois) —\nSKILL Regras de alternância (a criar)\nObjetivo: Definir as regras de alternância e a proporção por pilar.\nPapel: Estrategista de conteúdo.\nLê do banco: Tipos e pilares aprovados.\nPode: Propor regras simples.\nNão pode: Mudar os pilares aprovados.\nRoteiro: 1) Ler os pilares. 2) Propor regras e proporções.\nPara quando: Para no ponto 'Aprovar as regras'.\nPronto se: Regras simples de seguir.\nGrava no banco: Regras.\nContexto: continua",
@@ -2439,9 +2934,17 @@
         {
           "anotacoes": "Mudado em 23/12/2026: era “Aprovar tipos e pilares” e “Aprovar as regras”. A aprovação do cliente saiu daqui: agora é a Avaliação do cliente, no fluxo Estratégia de conteúdo.",
           "apelido": "pA",
+          "entrega": [
+            {
+              "chave": "estrategia_aprovada",
+              "nome": "estratégia aprovada",
+              "tipo": "texto_longo"
+            }
+          ],
           "foco": [
             "t3"
           ],
+          "instrucoes": "Confira a estratégia. Se reprovar, escolha de onde recomeça.",
           "itens_validacao": [
             "Tem a cara da marca",
             "Está clara e fácil de seguir na agenda do mês"
@@ -2449,6 +2952,35 @@
           "nome": "Conferir a estratégia",
           "ponto": true,
           "quem": "pessoa"
+        },
+        {
+          "apelido": "t4",
+          "efeitos": [
+            {
+              "faz": "gravar_context",
+              "parte": "estrategia_de_conteudo",
+              "valor": "estrategia_aprovada"
+            }
+          ],
+          "entrega": [
+            {
+              "chave": "estrategia_de_conteudo",
+              "nome": "estratégia gravada",
+              "tipo": "texto_longo"
+            }
+          ],
+          "funcao": "gravar",
+          "instrucoes": "Grava a estratégia aprovada na parte “estratégia de conteúdo” da memória estratégica, logo depois do ponto.",
+          "nome": "Gravar na memória estratégica",
+          "quem": "funcao",
+          "recebe": [
+            {
+              "chave": "estrategia_aprovada",
+              "de": "etapa",
+              "nome": "estratégia aprovada",
+              "valor": "pA.estrategia_aprovada"
+            }
+          ]
         }
       ],
       "nome": "Estratégia de conteúdo da marca",
@@ -2459,6 +2991,12 @@
           "nome": "marca",
           "obrigatoria": false,
           "tipo": "referencia"
+        },
+        {
+          "chave": "quem_responde",
+          "nome": "quem responde",
+          "obrigatoria": false,
+          "tipo": "opcao"
         }
       ],
       "resultados": [
@@ -2466,11 +3004,15 @@
       ],
       "setor": "Administrativo",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "est_estrategia_conteudo",
-    "updatedAt": "2026-12-23T21:16:19.141212Z",
-    "version": 2
+    "updatedAt": "2026-12-30T01:54:25.739286Z",
+    "version": 3
   },
   {
     "data": {
@@ -2671,72 +3213,6 @@
     },
     "id": "est_planejamento",
     "updatedAt": "2026-12-23T03:48:52.891125Z",
-    "version": 1
-  },
-  {
-    "data": {
-      "anotacoes": "Mudado em 23/12/2026: era a última etapa da Estratégia de conteúdo; virou processo próprio porque só acontece depois da aprovação do cliente.",
-      "atualizado_em": "2026-12-23T21:30:00.000Z",
-      "criado_em": "2026-12-23T21:30:00.000Z",
-      "descricao": "Guarda na ficha da marca a estratégia de conteúdo aprovada pelo cliente.",
-      "etapas": [
-        {
-          "apelido": "t5",
-          "conexoes": [
-            {
-              "acoes": [
-                "gravar"
-              ],
-              "conexao": "pilar",
-              "grupo": "tabelas"
-            }
-          ],
-          "efeitos": [
-            {
-              "campo": "(tipos, pilares e regras)",
-              "faz": "gravar",
-              "tabela": "pilar",
-              "valor": "estrategia_de_conteudo"
-            }
-          ],
-          "entrega": [
-            {
-              "chave": "estrategia_de_conteudo",
-              "nome": "estratégia de conteúdo",
-              "tipo": "texto"
-            }
-          ],
-          "nome": "Registrar a estratégia na ficha da marca",
-          "quem": "pessoa",
-          "recebe": [
-            {
-              "chave": "estrategia_de_conteudo",
-              "de": "recebe",
-              "nome": "estratégia de conteúdo",
-              "valor": "estrategia_de_conteudo"
-            }
-          ]
-        }
-      ],
-      "nome": "Registrar a estratégia na ficha da marca",
-      "origem": "Mudado em 23/12/2026",
-      "recebe": [
-        {
-          "chave": "estrategia_de_conteudo",
-          "nome": "estratégia de conteúdo",
-          "obrigatoria": true,
-          "tipo": "texto_longo"
-        }
-      ],
-      "resultados": [
-        "pronto"
-      ],
-      "setor": "Administrativo",
-      "situacao": "rascunhando",
-      "versao": 1
-    },
-    "id": "est_registrar_estrategia",
-    "updatedAt": "2026-12-23T21:16:19.155703Z",
     "version": 1
   },
   {
@@ -3450,22 +3926,277 @@
   },
   {
     "data": {
-      "anotacoes": "Depois: testes de processos novos (Estruturar processo novo, na Melhoria contínua). Specs: D-017.",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
-      "criado_em": "2026-12-19T00:50:00.000Z",
-      "descricao": "Uma persona de cliente para testar processos novos e produzir conteúdo de exemplo para o portfólio.",
+      "anotacoes": "Ata 26, 27, 31, 89, 90; decisão de 29/12 21h19 (sem métricas). Lê a memória da marca e a estratégia de marketing da InovaClínicas, os padrões, o histórico de posts, os casos, as clínicas fictícias, as datas do mês e o acervo. [Pendência] Ata 30 (detalhar) e ata 15 (padrões), para mais à frente.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Roda no começo de cada mês, para o mês seguinte, para dar tempo de produzir os casos.",
+      "entrega_de": "pA",
       "etapas": [
         {
           "apelido": "t1",
-          "instrucoes": "Que especialidade, que porte e qual processo você quer testar.",
-          "nome": "Definir o tipo de clínica e o objetivo do teste",
+          "entrega": [
+            {
+              "chave": "analise",
+              "nome": "análise do mês",
+              "tipo": "texto_longo"
+            }
+          ],
+          "instrucoes": "Conclusões, não tabela: o que foi postado, de quais casos e nichos, o equilíbrio entre serviços e o que ficou repetido. Proponha mudar padrões quando fizer sentido. Sem resultados de métricas no MVP; eles entram quando as métricas voltarem.",
+          "nome": "Analisar o mês que passou",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            },
+            {
+              "chave": "estrategia_de_marketing",
+              "de": "context",
+              "nome": "estratégia de marketing",
+              "valor": "estrategia_de_marketing"
+            }
+          ]
+        },
+        {
+          "apelido": "t2",
+          "entrega": [
+            {
+              "chave": "calendario",
+              "nome": "calendário do mês",
+              "tipo": "lista"
+            }
+          ],
+          "instrucoes": "Distribua os padrões pelas semanas, alternando serviços e nichos, encaixando as datas do mês (feriados e datas da saúde, como Outubro Rosa) e dizendo de onde vem cada post (caso que já existe ou caso novo). Puxe do acervo o pouco ou nunca usado. Cada post leva o assunto, o objetivo e o padrão: é daqui que o post tira a direção estratégica.",
+          "nome": "Montar o calendário",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "analise",
+              "de": "etapa",
+              "nome": "análise",
+              "valor": "t1.analise"
+            },
+            {
+              "chave": "estrategia_de_marketing",
+              "de": "context",
+              "nome": "estratégia de marketing",
+              "valor": "estrategia_de_marketing"
+            }
+          ]
+        },
+        {
+          "apelido": "t3",
+          "entrega": [
+            {
+              "chave": "casos_novos",
+              "nome": "casos novos (perfil e serviços)",
+              "tipo": "lista"
+            }
+          ],
+          "instrucoes": "Para cada caso novo: o perfil da clínica fictícia, variado pelo histórico (nicho, cidade, estilo), e quais serviços, em que ordem, conferindo se dá tempo até a data dos posts.",
+          "nome": "Definir os casos novos",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "calendario",
+              "de": "etapa",
+              "nome": "calendário",
+              "valor": "t2.calendario"
+            }
+          ]
+        },
+        {
+          "apelido": "pA",
+          "entrega": [
+            {
+              "chave": "calendario_aprovado",
+              "nome": "calendário aprovado",
+              "tipo": "lista"
+            }
+          ],
+          "foco": [
+            "t2",
+            "t3"
+          ],
+          "instrucoes": "Aprove o calendário, os casos novos e as mudanças de padrão (ata 14).",
+          "nome": "Aprovar o calendário",
+          "ponto": true,
+          "quem": "pessoa"
+        }
+      ],
+      "nome": "Calendário de marketing do mês seguinte",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Marketing",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "mkt_calendario",
+    "updatedAt": "2026-12-30T01:54:25.778928Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Ata 20, 21, 23, 87, 9, 25. [Pendência] Ata 15: a primeira definição dos padrões é sua e fica para mais à frente.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "O que a InovaClínicas vende, para quem, por quais canais, quais padrões de post e a mistura entre portfólio, dicas, bastidores e depoimentos. Revista a cada 3 meses no começo; o Calendário avisa quando precisa antes. Sem entrevista com cliente.",
+      "entrega_de": "pA",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "quadro_do_negocio",
+              "nome": "quadro do negócio",
+              "tipo": "texto_longo"
+            }
+          ],
+          "instrucoes": "Leia a memória da marca da InovaClínicas, a estratégia anterior, o histórico de posts e de casos e o que mudou nos serviços. Público de partida: donos de clínica e profissionais de saúde que atendem sozinhos, de todas as especialidades.",
+          "nome": "Levantar o negócio",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            },
+            {
+              "chave": "estrategia_de_marketing",
+              "de": "context",
+              "nome": "estratégia de marketing",
+              "valor": "estrategia_de_marketing"
+            }
+          ]
+        },
+        {
+          "apelido": "t2",
+          "entrega": [
+            {
+              "chave": "estrategia_proposta",
+              "nome": "estratégia proposta",
+              "tipo": "texto_longo"
+            }
+          ],
+          "instrucoes": "Uma estratégia de verdade, com decisões e o porquê de cada uma, não um formulário: o que vender, para quem, por quais canais, quais padrões de post e a mistura entre portfólio, dicas, bastidores e depoimentos. Quando é revisão, diga o que muda e por quê. Marque cada informação como decisão, hipótese ou pendência.",
+          "nome": "Propor a estratégia",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "quadro_do_negocio",
+              "de": "etapa",
+              "nome": "quadro do negócio",
+              "valor": "t1.quadro_do_negocio"
+            }
+          ]
+        },
+        {
+          "apelido": "t3",
+          "entrega": [
+            {
+              "chave": "notas",
+              "nome": "notas da conversa",
+              "tipo": "texto_longo"
+            }
+          ],
+          "instrucoes": "Só quando precisa, para fechar o que é seu.",
+          "nome": "Conversar e decidir",
           "quem": "pessoa"
         },
+        {
+          "apelido": "pA",
+          "entrega": [
+            {
+              "chave": "estrategia_aprovada",
+              "nome": "estratégia aprovada",
+              "tipo": "texto_longo"
+            }
+          ],
+          "foco": [
+            "t2"
+          ],
+          "instrucoes": "Aprove a estratégia. Se reprovar, escolha de onde recomeça.",
+          "nome": "Aprovar a estratégia",
+          "ponto": true,
+          "quem": "pessoa"
+        },
+        {
+          "apelido": "t4",
+          "efeitos": [
+            {
+              "faz": "gravar_context",
+              "parte": "estrategia_de_marketing",
+              "valor": "estrategia_aprovada"
+            }
+          ],
+          "entrega": [
+            {
+              "chave": "estrategia_de_marketing",
+              "nome": "estratégia gravada",
+              "tipo": "texto_longo"
+            }
+          ],
+          "funcao": "gravar",
+          "instrucoes": "Grava a estratégia aprovada na parte “estratégia de marketing” da memória estratégica da InovaClínicas, logo depois do ponto.",
+          "nome": "Gravar na memória estratégica",
+          "quem": "funcao",
+          "recebe": [
+            {
+              "chave": "estrategia_aprovada",
+              "de": "etapa",
+              "nome": "estratégia aprovada",
+              "valor": "pA.estrategia_aprovada"
+            }
+          ]
+        }
+      ],
+      "nome": "Estratégia de marketing da agência",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Marketing",
+      "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
+      "versao": 1
+    },
+    "id": "mkt_estrategia_agencia",
+    "updatedAt": "2026-12-30T01:54:25.773288Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Depois: testes de processos novos (Estruturar processo novo, na Melhoria contínua). Specs: D-017.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): o perfil vem do Calendário (ata 26, 89); saiu “Definir o tipo de clínica”; a persona é usada pela IA para responder como a clínica (decisão de 29/12 21h21); “Cadastrar” virou automático e abre o caso.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-19T00:50:00.000Z",
+      "descricao": "Cria a clínica inventada de um caso novo, a partir do perfil que o Calendário de marketing pediu, e abre o caso.",
+      "etapas": [
         {
           "anotacoes": "— Skill desta etapa (rascunho de 19/12/2026, para criar depois) —\nSKILL Persona de cliente fictício (a criar)\nObjetivo: Criar uma clínica fictícia para testes.\nPapel: Criador de persona.\nLê do banco: Tipo de clínica e objetivo do teste.\nPode: Criar persona e ficha.\nNão pode: Usar nome de clínica real.\nRoteiro: 1) Ler o pedido. 2) Criar a persona. 3) Montar a ficha.\nPara quando: Para no ponto 'Aprovar a ficha'.\nPronto se: Claramente fictícia.\nGrava no banco: Ficha fictícia.\nContexto: novo",
           "apelido": "t2",
           "contexto": "novo",
-          "instrucoes": "Nome fictício, especialidade, público, tom de voz e uma identidade básica.",
+          "entrega": [
+            {
+              "chave": "ficha_da_persona",
+              "nome": "ficha da persona",
+              "tipo": "texto_longo"
+            }
+          ],
+          "instrucoes": "Construa a clínica como uma pessoa de verdade: quem é a dona, a história, o público, como fala, o que quer da marca, do que gosta e do que não gosta, os concorrentes da cidade e um problema real de comunicação. Precisa ser rica e coerente, porque a IA vai responder como essa clínica no Questionário da marca, no Questionário do serviço e na Conversa consultiva da estratégia. Varie de verdade em relação aos casos anteriores (nicho, cidade, estilo). Não crie identidade visual: o caso começa sem identidade.",
           "modelo": {
             "lista": [
               "claude_medio"
@@ -3474,6 +4205,14 @@
           },
           "nome": "Criar a persona e a ficha",
           "quem": "agente",
+          "recebe": [
+            {
+              "chave": "perfil_do_caso",
+              "de": "recebe",
+              "nome": "perfil do caso",
+              "valor": "perfil_do_caso"
+            }
+          ],
           "skills": [
             "Persona de cliente fictício · a criar: Criar uma clínica fictícia para testes."
           ]
@@ -3484,8 +4223,9 @@
             "t2"
           ],
           "itens_validacao": [
-            "Claramente fictícia, sem parecer uma clínica real",
-            "Serve para o teste que você quer"
+            "Clínica coerente e rica o bastante para responder como cliente",
+            "Diferente dos casos anteriores",
+            "Sem identidade visual"
           ],
           "nome": "Aprovar a ficha",
           "ponto": true,
@@ -3493,23 +4233,106 @@
         },
         {
           "apelido": "t3",
-          "instrucoes": "Com uma etiqueta que deixe claro que é fictício.",
+          "efeitos": [
+            {
+              "campo": "ficticio_ou_real = fictício",
+              "faz": "abrir_centralizador",
+              "tabela": "cliente",
+              "valor": "ficha_da_persona"
+            },
+            {
+              "campo": "serviços do perfil",
+              "faz": "aplicar_receita",
+              "tabela": "receita",
+              "valor": "perfil_do_caso"
+            }
+          ],
+          "entrega": [
+            {
+              "chave": "caso",
+              "nome": "caso aberto",
+              "tipo": "referencia"
+            }
+          ],
+          "funcao": "abrir_caso",
+          "instrucoes": "Abre o caso com o campo “fictício”, põe na lista o Abrir o cliente, a Entrada sem identidade, a receita de cada serviço pedido (sem a receita “Publicação”: os posts do caso não são publicados) e, no fim, as Peças do caso; liga o caso ao item do Calendário que o pediu. A ficha da persona fica no caso e só a IA a usa para responder.",
           "nome": "Cadastrar como cliente fictício",
-          "quem": "pessoa"
+          "quem": "funcao"
         }
       ],
       "nome": "Ficha de cliente fictício",
       "origem": "Lista classificada do InovaClínicas (18/12/2026)",
-      "recebe": [],
+      "recebe": [
+        {
+          "chave": "perfil_do_caso",
+          "nome": "perfil do caso (do Calendário)",
+          "obrigatoria": true,
+          "tipo": "json"
+        }
+      ],
       "resultados": [
         "pronto"
       ],
       "setor": "Marketing",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "mkt_ficticio",
-    "updatedAt": "2026-12-23T03:49:15.10573Z",
+    "updatedAt": "2026-12-30T01:54:25.704514Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "anotacoes": "Ata 54 e 55.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Recebe os posts aprovados de um caso e cria a peça da grade, para o Instagram da InovaClínicas. Só rascunho: o miolo vem depois das imagens de exemplo do Marcus (ata 55).",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "arquivo_da_peca",
+              "nome": "peça da grade",
+              "tipo": "arquivo"
+            }
+          ],
+          "instrucoes": "A definir (ata 55).",
+          "nome": "Criar a peça da grade",
+          "quem": "pessoa",
+          "recebe": [
+            {
+              "chave": "posts_do_caso",
+              "de": "recebe",
+              "nome": "posts do caso",
+              "valor": "posts_do_caso"
+            }
+          ]
+        }
+      ],
+      "nome": "Criar a grade de social media",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [
+        {
+          "chave": "posts_do_caso",
+          "nome": "posts aprovados do caso",
+          "obrigatoria": true,
+          "tipo": "lista"
+        }
+      ],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Marketing",
+      "situacao": "ideia",
+      "versao": 1
+    },
+    "id": "mkt_grade",
+    "updatedAt": "2026-12-30T01:54:25.78459Z",
     "version": 1
   },
   {
@@ -3682,88 +4505,52 @@
   },
   {
     "data": {
-      "anotacoes": "Toda semana, na rotina das 7h de segunda (sugestão). Os formatos e dias fixos (ex.: carrossel toda segunda, estático toda quinta, um formato mensal) vêm da Estratégia de conteúdo da marca da agência. Depois: Post carrossel, Post estático e Story, e então Publicar e registrar. Specs: conversa de 18/12, ARQUITETURA §12 e Exemplo A.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo repetia toda semana. Agora isso está em Fluxos ou em Rotinas e gatilhos.",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
-      "criado_em": "2026-12-19T00:50:00.000Z",
-      "descricao": "A agenda da própria marca: escolhe os temas da semana e aplica os mesmos Post carrossel, Post estático e Story, com dono a agência. Não cria modelo novo de post.",
+      "anotacoes": "Ata 54 e 55.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Recebe a identidade aprovada de um caso e cria a peça do mockup, para o Instagram da InovaClínicas. Só rascunho: o miolo vem depois (ata 55).",
       "etapas": [
         {
-          "anotacoes": "— Skill desta etapa (rascunho de 19/12/2026, para criar depois) —\nSKILL Agenda de conteúdo (a criar)\nObjetivo: Distribuir os conteúdos do período por data, tipo e pilar.\nPapel: Planejador editorial.\nLê do banco: Estratégia de conteúdo da marca, entregáveis previstos, publicações recentes.\nPode: Propor datas, tipo, pilar e tema de cada item.\nNão pode: Repetir tema recente; pôr dois posts no mesmo dia.\nRoteiro: 1) Ler a estratégia e o histórico. 2) Distribuir alternando pilares e tipos. 3) Propor um tema por item.\nPara quando: Para no ponto de aprovação da agenda ou dos temas.\nPronto se: Pilares alternados; Nenhum dia com dois posts.\nGrava no banco: Agenda (lista de itens).\nContexto: novo",
           "apelido": "t1",
-          "conexoes": [
+          "entrega": [
             {
-              "acoes": [
-                "ler"
-              ],
-              "conexao": "pilar",
-              "grupo": "tabelas"
+              "chave": "arquivo_da_peca",
+              "nome": "peça do mockup",
+              "tipo": "arquivo"
             }
           ],
-          "contexto": "novo",
-          "funcoes": [
+          "instrucoes": "A definir (ata 55).",
+          "nome": "Criar a peça do mockup",
+          "quem": "pessoa",
+          "recebe": [
             {
-              "funcao": "estrategia_da_marca",
-              "momento": "antes",
-              "obrigatoria": true,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "quem_produz": "est_estrategia_conteudo",
-              "se_vazio": "esperar",
-              "traz": "estratégia de conteúdo"
+              "chave": "identidade_do_caso",
+              "de": "recebe",
+              "nome": "identidade do caso",
+              "valor": "identidade_do_caso"
             }
-          ],
-          "instrucoes": "Um tema por formato fixo da semana (ex.: carrossel na segunda, estático na quinta), sem repetir o que foi postado há pouco.",
-          "modelo": {
-            "lista": [
-              "claude_medio"
-            ],
-            "se_acabar": "esperar"
-          },
-          "nome": "Definir os temas dos posts da semana",
-          "quem": "agente",
-          "skills": [
-            "Agenda de conteúdo · a criar: Distribuir os conteúdos do período por data, tipo e pilar."
           ]
-        },
-        {
-          "anotacoes": "Depois deste ponto, o sistema aplica o post de cada formato, com dono a agência.",
-          "apelido": "pA",
-          "foco": [
-            "t1"
-          ],
-          "itens_validacao": [
-            "Temas dentro dos pilares da agência",
-            "Formato certo para cada dia"
-          ],
-          "nome": "Aprovar os temas da semana",
-          "ponto": true,
-          "quem": "pessoa"
         }
       ],
-      "nome": "Posts da agência em formatos fixos",
-      "origem": "Lista classificada do InovaClínicas (18/12/2026)",
+      "nome": "Criar o mockup de identidade",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
       "recebe": [
         {
-          "chave": "marca",
-          "nome": "marca",
-          "obrigatoria": false,
-          "tipo": "referencia"
+          "chave": "identidade_do_caso",
+          "nome": "identidade aprovada do caso",
+          "obrigatoria": true,
+          "tipo": "arquivo"
         }
       ],
       "resultados": [
         "pronto"
       ],
       "setor": "Marketing",
-      "situacao": "rascunhando",
+      "situacao": "ideia",
       "versao": 1
     },
-    "id": "mkt_posts_agencia",
-    "updatedAt": "2026-12-23T03:49:15.124133Z",
+    "id": "mkt_mockup",
+    "updatedAt": "2026-12-30T01:54:25.790047Z",
     "version": 1
   },
   {
@@ -3870,10 +4657,10 @@
   },
   {
     "data": {
-      "anotacoes": "Cliente que já tem identidade: aplicar à mão depois da Preparação do serviço. Quem precisa do sistema visual aponta para este processo quando ele falta.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Identidade visual: desenvolvimento e manual [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
+      "anotacoes": "Cliente que já tem identidade: aplicar à mão depois da Preparação do serviço. Quem precisa do sistema visual aponta para este processo quando ele falta.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Identidade visual: desenvolvimento e manual [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): parte dos arquivos do questionário com identidade; manda para a memória pelo Atualizar a memória da marca (decisão de 29/12 21h14 e 21h41).\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-19T00:30:00.000Z",
-      "descricao": "Lê as peças aprovadas do cliente no Figma e registra fonte, cores, logo, grid e efeitos na ficha. Só lê o que existe; não cria. Uma vez por cliente.",
+      "descricao": "Lê os arquivos da identidade que o cliente mandou no Questionário da marca (com identidade visual) e manda fonte, cores, logo, grid e efeitos para a memória da marca. Só lê o que existe; não cria.",
       "etapas": [
         {
           "apelido": "t1",
@@ -3886,26 +4673,18 @@
               "grupo": "tabelas"
             }
           ],
-          "funcoes": [
+          "funcoes": [],
+          "instrucoes": "Parte dos arquivos que vieram no Questionário da marca (com identidade visual). Peça mais ao cliente só se faltar. Os Figmas são da agência, não do cliente.",
+          "nome": "Reunir os arquivos da identidade",
+          "quem": "pessoa",
+          "recebe": [
             {
-              "funcao": "ficha_da_marca",
-              "momento": "antes",
-              "obrigatoria": true,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "quem_produz": "sv_iv",
-              "se_vazio": "esperar",
-              "traz": "identidade visual"
+              "chave": "arquivos_da_identidade",
+              "de": "recebe",
+              "nome": "arquivos da identidade",
+              "valor": "arquivos_da_identidade"
             }
-          ],
-          "instrucoes": "Links do Figma ou arquivos das peças que o cliente já usa e aprovou.",
-          "nome": "Reunir as peças aprovadas do cliente",
-          "quem": "pessoa"
+          ]
         },
         {
           "anotacoes": "— Skill desta etapa (rascunho de 19/12/2026, para criar depois) —\nSKILL Sistema do cliente (Skill Lab, a comprar)\nObjetivo: Extrair do Figma o sistema visual que o cliente já usa.\nPapel: Leitor do sistema visual existente: só registra o que já existe. Conferir com a skill comprada e ajustar para ler e gravar no banco.\nLê do banco: Links do Figma das peças aprovadas do cliente.\nPode: Ler arquivos do Figma pelo MCP; registrar fontes, cores, logo, grid e efeitos.\nNão pode: Criar ou 'melhorar' cores e fontes; preencher lacuna inventando.\nRoteiro: 1) Abrir as peças. 2) Listar fontes, cores (com código), logo, grid e efeitos. 3) Marcar o que se repete em todas. 4) Gravar na ficha.\nPara quando: Peças contraditórias (duas paletas diferentes): para e pergunta.\nPronto se: Cada item com a peça de onde saiu; Nada inventado.\nGrava no banco: Sistema visual na ficha da marca (não só na pasta da skill).\nContexto: novo\nFerramentas: Figma (MCP)\n\nFerramenta na versão anterior: Figma (MCP)",
@@ -3925,14 +4704,6 @@
             }
           ],
           "contexto": "novo",
-          "efeitos": [
-            {
-              "campo": "(uso: base)",
-              "faz": "gravar",
-              "tabela": "sistema_visual",
-              "valor": "sistema_visual"
-            }
-          ],
           "entrega": [
             {
               "chave": "sistema_visual",
@@ -3940,7 +4711,7 @@
               "tipo": "texto"
             }
           ],
-          "instrucoes": "Fonte, cores, logo, grid e efeitos, a partir das peças. Grava na ficha, não só na pasta da skill.",
+          "instrucoes": "Fonte, cores, logo, grid e efeitos, a partir dos arquivos. Não grava na ficha: entrega para o Atualizar a memória da marca.",
           "nome": "Extrair o sistema visual",
           "quem": "agente",
           "skills": [
@@ -3969,6 +4740,12 @@
           "nome": "marca",
           "obrigatoria": false,
           "tipo": "referencia"
+        },
+        {
+          "chave": "arquivos_da_identidade",
+          "nome": "arquivos da identidade",
+          "obrigatoria": false,
+          "tipo": "arquivo"
         }
       ],
       "resultados": [
@@ -3976,16 +4753,71 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "op_extrair_sistema",
-    "updatedAt": "2026-12-23T03:49:15.148506Z",
+    "updatedAt": "2026-12-30T01:54:25.733214Z",
+    "version": 2
+  },
+  {
+    "data": {
+      "anotacoes": "Ata 18.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Imagens de uma clínica sem pessoas reais, com a skill de vídeo do Marcus, para o vídeo B (organizacional) de casos fictícios. Só rascunho; paralelo, para depois.",
+      "etapas": [
+        {
+          "apelido": "t1",
+          "entrega": [
+            {
+              "chave": "imagens",
+              "nome": "imagens da clínica",
+              "tipo": "arquivo"
+            }
+          ],
+          "instrucoes": "A definir, com a skill do Marcus.",
+          "nome": "Gerar as imagens",
+          "quem": "agente",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            }
+          ]
+        }
+      ],
+      "nome": "Gerar imagens da clínica",
+      "origem": "Criado em 30/12/2026 (frente 2, rascunho aprovado pelo Marcus em 30/12 01h47)",
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": false,
+          "tipo": "referencia"
+        }
+      ],
+      "resultados": [
+        "pronto"
+      ],
+      "setor": "Clientes",
+      "situacao": "ideia",
+      "versao": 1
+    },
+    "id": "op_gerar_imagens",
+    "updatedAt": "2026-12-30T01:54:25.795489Z",
     "version": 1
   },
   {
     "data": {
-      "anotacoes": "Parte 2 da Identidade visual, separada em 18/12. Depois: Extrair o sistema visual e Papelaria.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Identidade visual: pesquisa e direções [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nMudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): saíram daqui “Aprovação final” [itens: Cliente aprovou o manual e os arquivos, Arquivos finais na pasta de entregas]. A aprovação do cliente agora é a “Avaliação do cliente”; mudança pedida vira “Alteração da identidade visual”. O item “Arquivos finais na pasta de entregas” foi para a etapa “Entrega dos arquivos”.",
-      "atualizado_em": "2026-12-23T07:40:00.000Z",
+      "anotacoes": "Parte 2 da Identidade visual, separada em 18/12. Depois: Extrair o sistema visual e Papelaria.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Identidade visual: pesquisa e direções [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nMudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): saíram daqui “Aprovação final” [itens: Cliente aprovou o manual e os arquivos, Arquivos finais na pasta de entregas]. A aprovação do cliente agora é a “Avaliação do cliente”; mudança pedida vira “Alteração da identidade visual”. O item “Arquivos finais na pasta de entregas” foi para a etapa “Entrega dos arquivos”.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): entrega a identidade como arquivo (teste 4); não grava mais a ficha direto.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-19T00:30:00.000Z",
       "descricao": "Logo base, variações, templates, mini manual e entrega, a partir da direção já escolhida. Cria a marca.",
       "etapas": [
@@ -4061,21 +4893,14 @@
           "criterios": [
             "Arquivos finais na pasta de entregas"
           ],
-          "efeitos": [
-            {
-              "campo": "identidade_visual_link",
-              "faz": "gravar",
-              "tabela": "marca",
-              "valor": "identidade_visual"
-            }
-          ],
           "entrega": [
             {
               "chave": "identidade_visual",
               "nome": "identidade visual",
-              "tipo": "texto"
+              "tipo": "arquivo"
             }
           ],
+          "instrucoes": "Entrega os arquivos da identidade (logo, variações, templates e mini manual). A identidade aprovada vai para a memória da marca pelo Atualizar a memória da marca, no fim do bloco Identidade visual.",
           "nome": "Entrega dos arquivos",
           "quem": "pessoa"
         }
@@ -4088,11 +4913,15 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "op_iv_desenvolvimento",
-    "updatedAt": "2026-12-23T07:28:06.807903Z",
-    "version": 2
+    "updatedAt": "2026-12-30T01:54:25.722144Z",
+    "version": 3
   },
   {
     "data": {
@@ -4296,154 +5125,171 @@
   },
   {
     "data": {
-      "anotacoes": "Começa quando a 1ª parcela é paga (acontecimento 'Pagamento confirmado'). Antes: Revisar e ativar o contrato. O lado interno é 'Preparar pastas e acessos internos' (categoria Administrativo, início → início). Na Proposta de parceria não há pagamento: aplicar à mão.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava quando acontecia: Pagamento confirmado. Agora isso está em Fluxos ou em Rotinas e gatilhos.",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
+      "anotacoes": "Começa quando a 1ª parcela é paga (acontecimento 'Pagamento confirmado'). Antes: Revisar e ativar o contrato. O lado interno é 'Preparar pastas e acessos internos' (categoria Administrativo, início → início). Na Proposta de parceria não há pagamento: aplicar à mão.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava quando acontecia: Pagamento confirmado. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): roda a cada contrato, depois do pagamento; NOVO “Criar a subpasta do contrato”; saíram conferir pastas, briefing, resumo na ficha e o ponto da ficha (decisão de 29/12 21h01); “Conferir os processos de cada serviço” virou o ponto “Conferir os serviços do contrato”; NOVO “Pôr os serviços na lista”.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-19T00:30:00.000Z",
-      "descricao": "Entrada de um cliente novo: pastas, briefing geral da clínica, projetos do contrato e os processos de cada serviço. Organiza outros processos (nível 1).",
+      "descricao": "Roda a cada contrato, depois do pagamento. Cria a subpasta do contrato, confere o contrato e põe os serviços contratados na lista do cliente. Pastas gerais, briefing e ficha saíram: o Abrir o cliente e o bloco de entrada fazem isso.",
+      "entrega_de": "t5",
       "etapas": [
         {
-          "anotacoes": "Ferramenta na versão anterior: Google Drive",
           "apelido": "t1",
           "conexoes": [
             {
-              "acoes": [],
+              "acoes": [
+                "criar_pasta"
+              ],
               "conexao": "drive",
               "grupo": "arquivos"
             }
           ],
           "entrega": [
             {
-              "chave": "pasta_do_cliente",
-              "nome": "pasta do cliente",
+              "chave": "pasta_do_contrato",
+              "nome": "pasta do contrato",
               "tipo": "link"
             }
           ],
-          "instrucoes": "O sistema cria a estrutura de pastas pelo modelo; aqui você confere e guarda o link.",
-          "nome": "Conferir as pastas do cliente no Drive",
-          "quem": "pessoa"
-        },
-        {
-          "anotacoes": "— Skill desta etapa (rascunho de 19/12/2026, para criar depois) —\nSKILL Briefing e ficha (a criar)\nObjetivo: Montar o questionário e resumir as respostas nos campos da ficha.\nPapel: Entrevistador: transforma respostas soltas em ficha organizada.\nLê do banco: Respostas do cliente; ficha atual.\nPode: Montar perguntas; resumir respostas.\nNão pode: Inventar dado que o cliente não disse.\nRoteiro: 1) Montar o questionário (só o que falta na ficha). 2) Ler as respostas. 3) Resumir em público, posicionamento, tom de voz e objetivos.\nPara quando: Resposta ambígua: anota a dúvida para o ponto.\nPronto se: Cada campo com a resposta de onde saiu.\nGrava no banco: Campos da ficha.\nContexto: novo",
-          "apelido": "t2",
-          "entrega": [
+          "funcao": "criar_pastas",
+          "funcoes": [
             {
-              "acrescentado": true,
-              "chave": "respostas_do_briefing",
-              "nome": "respostas do briefing",
-              "tipo": "texto"
-            }
-          ],
-          "instrucoes": "Sobre a clínica como um todo: objetivos, público, concorrentes, o que gosta e o que não gosta. O questionário de cada serviço fica na Preparação do serviço.",
-          "nome": "Enviar o briefing geral e receber as respostas",
-          "quem": "pessoa",
-          "skills": [
-            "Briefing e ficha · a criar: Montar o questionário e resumir as respostas nos campos da ficha."
-          ]
-        },
-        {
-          "anotacoes": "— Skill desta etapa (rascunho de 19/12/2026, para criar depois) —\nSKILL Briefing e ficha (a criar)\nObjetivo: Montar o questionário e resumir as respostas nos campos da ficha.\nPapel: Entrevistador: transforma respostas soltas em ficha organizada.\nLê do banco: Respostas do cliente; ficha atual.\nPode: Montar perguntas; resumir respostas.\nNão pode: Inventar dado que o cliente não disse.\nRoteiro: 1) Montar o questionário (só o que falta na ficha). 2) Ler as respostas. 3) Resumir em público, posicionamento, tom de voz e objetivos.\nPara quando: Resposta ambígua: anota a dúvida para o ponto.\nPronto se: Cada campo com a resposta de onde saiu.\nGrava no banco: Campos da ficha.\nContexto: novo",
-          "apelido": "t3",
-          "conexoes": [
-            {
-              "acoes": [
-                "gravar"
+              "funcao": "criar_pastas",
+              "momento": "durante",
+              "obrigatoria": true,
+              "parametros": [
+                {
+                  "nome": "modelo",
+                  "origem": "fixo",
+                  "valor": "pasta do contrato"
+                },
+                {
+                  "nome": "dentro_de",
+                  "origem": "do_processo",
+                  "valor": "{{recebe.cliente}}"
+                },
+                {
+                  "nome": "contrato",
+                  "origem": "do_processo",
+                  "valor": "{{recebe.contrato}}"
+                }
               ],
-              "conexao": "marca",
-              "grupo": "tabelas"
+              "se_vazio": "avisar"
             }
           ],
-          "contexto": "novo",
-          "efeitos": [
-            {
-              "campo": "publico",
-              "faz": "gravar",
-              "tabela": "marca",
-              "valor": "publico"
-            },
-            {
-              "campo": "posicionamento",
-              "faz": "gravar",
-              "tabela": "marca",
-              "valor": "posicionamento"
-            },
-            {
-              "campo": "tom_de_voz",
-              "faz": "gravar",
-              "tabela": "marca",
-              "valor": "tom_de_voz"
-            }
-          ],
-          "entrega": [
-            {
-              "chave": "publico",
-              "nome": "público",
-              "tipo": "texto"
-            },
-            {
-              "chave": "posicionamento",
-              "nome": "posicionamento",
-              "tipo": "texto"
-            },
-            {
-              "chave": "tom_de_voz",
-              "nome": "tom de voz",
-              "tipo": "texto"
-            }
-          ],
-          "instrucoes": "Resume as respostas nos campos da ficha.",
-          "nome": "Resumir o briefing na ficha do cliente",
-          "quem": "agente",
+          "instrucoes": "Cria a subpasta do contrato dentro da pasta do cliente. Ex.: “Dra. Ana / Contrato 2 - Site”.",
+          "nome": "Criar a subpasta do contrato",
+          "quem": "funcao",
           "recebe": [
             {
-              "chave": "respostas_do_briefing",
-              "de": "etapa",
-              "nome": "respostas do briefing",
-              "valor": "t2.respostas_do_briefing"
+              "chave": "cliente",
+              "de": "recebe",
+              "nome": "cliente",
+              "valor": "cliente"
+            },
+            {
+              "chave": "contrato",
+              "de": "recebe",
+              "nome": "contrato",
+              "valor": "contrato"
             }
-          ],
-          "skills": [
-            "Briefing e ficha · a criar: Montar o questionário e resumir as respostas nos campos da ficha."
           ]
-        },
-        {
-          "apelido": "pA",
-          "foco": [
-            "t3"
-          ],
-          "itens_validacao": [
-            "O resumo bate com as respostas do cliente",
-            "Público, posicionamento e tom de voz preenchidos"
-          ],
-          "nome": "Ficha do cliente conferida",
-          "ponto": true,
-          "quem": "pessoa"
         },
         {
           "apelido": "t4",
-          "instrucoes": "O sistema cria um projeto por item do contrato; aqui você confere.",
+          "entrega": [
+            {
+              "chave": "servicos_do_contrato",
+              "nome": "serviços do contrato",
+              "tipo": "lista"
+            }
+          ],
+          "instrucoes": "Confira que cada item do contrato corresponde a um serviço com receita (Identidade visual, Social media e os outros). O que não tiver receita fica anotado para você decidir.",
           "nome": "Conferir os projetos do contrato",
           "quem": "pessoa"
         },
         {
-          "apelido": "t5",
-          "instrucoes": "O sistema aplica o processo de cada serviço do contrato; aqui você confere se faltou algum.",
-          "nome": "Conferir os processos de cada serviço",
+          "apelido": "pA",
+          "entrega": [
+            {
+              "chave": "servicos_confirmados",
+              "nome": "serviços confirmados",
+              "tipo": "lista"
+            }
+          ],
+          "foco": [
+            "t4"
+          ],
+          "instrucoes": "Confirme a lista de serviços que vão entrar neste contrato. No primeiro contrato, confira também qual bloco de entrada vai começar, pela resposta do Abrir o cliente.",
+          "itens_validacao": [
+            "Subpasta do contrato criada",
+            "Cada item do contrato tem o seu serviço",
+            "Nada contratado ficou de fora"
+          ],
+          "nome": "Conferir os serviços do contrato",
+          "ponto": true,
           "quem": "pessoa"
+        },
+        {
+          "apelido": "t5",
+          "efeitos": [
+            {
+              "campo": "um por serviço confirmado",
+              "faz": "aplicar_receita",
+              "tabela": "receita",
+              "valor": "servicos_confirmados"
+            }
+          ],
+          "entrega": [
+            {
+              "chave": "itens_na_lista",
+              "nome": "itens postos na lista",
+              "tipo": "lista"
+            }
+          ],
+          "funcao": "aplicar_receita",
+          "instrucoes": "Aplica a receita de cada serviço confirmado neste contrato, com a Preparação do serviço refeita neste contrato. Com Social media, aplica também a receita “Publicação”, porque é cliente real. No primeiro contrato, põe também na lista o bloco de entrada que a resposta do Abrir o cliente escolheu.",
+          "nome": "Pôr os serviços na lista",
+          "quem": "funcao",
+          "recebe": [
+            {
+              "chave": "servicos_confirmados",
+              "de": "etapa",
+              "nome": "serviços confirmados",
+              "valor": "pA.servicos_confirmados"
+            }
+          ]
         }
       ],
       "nome": "Onboarding de cliente",
       "origem": "Lista classificada do InovaClínicas (18/12/2026)",
-      "recebe": [],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        },
+        {
+          "chave": "contrato",
+          "nome": "contrato",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
       "resultados": [
         "pronto"
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "op_onboarding",
-    "updatedAt": "2026-12-23T03:49:15.178181Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:54:25.641449Z",
+    "version": 2
   },
   {
     "data": {
@@ -4992,8 +5838,8 @@
   },
   {
     "data": {
-      "anotacoes": "A Agenda mensal aplica um destes para cada entregável do mês nesse formato, depois do ponto 'Aprovar a agenda'. Também pode rodar à mão ou por rotina, como nos posts da agência. Depois: Publicar e registrar, quando o entregável ganha data.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Agenda mensal de conteúdos (depois de pA) [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nMudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): saíram daqui “Enviar ao cliente em lote” (Junto com os outros posts do mês, não post a post.); “Aprovação do cliente” [itens: Aprovado pelo cliente, Enviado em lote, não post a post]. O envio e a resposta do cliente agora são o processo “Avaliação do cliente”; mudança pedida vira “Alteração de arte”. O processo termina no post pronto.",
-      "atualizado_em": "2026-12-23T07:40:00.000Z",
+      "anotacoes": "A Agenda mensal aplica um destes para cada entregável do mês nesse formato, depois do ponto 'Aprovar a agenda'. Também pode rodar à mão ou por rotina, como nos posts da agência. Depois: Publicar e registrar, quando o entregável ganha data.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Agenda mensal de conteúdos (depois de pA) [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nMudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): saíram daqui “Enviar ao cliente em lote” (Junto com os outros posts do mês, não post a post.); “Aprovação do cliente” [itens: Aprovado pelo cliente, Enviado em lote, não post a post]. O envio e a resposta do cliente agora são o processo “Avaliação do cliente”; mudança pedida vira “Alteração de arte”. O processo termina no post pronto.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): recebe o item da agenda (teste 6) e o template; lê a memória da marca e tira a direção estratégica do item (decisão de 29/12 22h46); entrega o arquivo e a legenda.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-19T00:30:00.000Z",
       "descricao": "Post de uma imagem só: a mesma trilha do carrossel, sem roteiro; o texto vai quase todo para a legenda.",
       "entrega_de": "t12",
@@ -5010,26 +5856,24 @@
               "grupo": "tabelas"
             }
           ],
-          "funcoes": [
-            {
-              "funcao": "ficha_da_marca",
-              "momento": "antes",
-              "obrigatoria": true,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "quem_produz": "op_onboarding",
-              "se_vazio": "esperar",
-              "traz": "tom de voz"
-            }
-          ],
-          "instrucoes": "Objetivo, público e mensagem do post de uma imagem, a partir do item da agenda e da ficha da marca.",
+          "funcoes": [],
+          "instrucoes": "Objetivo, público e mensagem do post de uma imagem, a partir do item da agenda ou do calendário (assunto, pilar e objetivo, que já vêm da estratégia) e da memória da marca.",
           "nome": "Briefing da peça",
           "quem": "agente",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            },
+            {
+              "chave": "item",
+              "de": "recebe",
+              "nome": "item",
+              "valor": "item"
+            }
+          ],
           "skills": [
             "Arte (/arte) · Skill Lab, a comprar: Transformar o item da agenda num briefing de peça claro."
           ]
@@ -5047,26 +5891,24 @@
             }
           ],
           "contexto": "continua",
-          "funcoes": [
-            {
-              "funcao": "sistema_visual_da_marca",
-              "momento": "antes",
-              "obrigatoria": true,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "quem_produz": "op_sistema_digital",
-              "se_vazio": "esperar",
-              "traz": "sistema visual digital"
-            }
-          ],
-          "instrucoes": "Ficha da peça: composição, hierarquia, cores e imagens, dentro do sistema visual da marca.",
+          "funcoes": [],
+          "instrucoes": "Ficha da peça: composição, hierarquia, cores e imagens, dentro do sistema visual da memória da marca. Parte do template escolhido, quando houver.",
           "nome": "Direção de arte",
           "quem": "agente",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            },
+            {
+              "chave": "template",
+              "de": "recebe",
+              "nome": "template",
+              "valor": "template"
+            }
+          ],
           "skills": [
             "Direção de arte · Skill Lab, a comprar: Escrever a ficha da peça: composição, hierarquia, cores e imagens."
           ]
@@ -5161,26 +6003,18 @@
               "grupo": "tabelas"
             }
           ],
-          "funcoes": [
-            {
-              "funcao": "sistema_visual_da_marca",
-              "momento": "antes",
-              "obrigatoria": true,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "quem_produz": "op_sistema_digital",
-              "se_vazio": "esperar",
-              "traz": "sistema visual digital"
-            }
-          ],
+          "funcoes": [],
           "instrucoes": "Monta a peça com o texto e as imagens, no sistema visual da marca.",
           "nome": "Montar no Figma",
           "quem": "agente",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            }
+          ],
           "skills": [
             "Montagem no Figma · Skill Lab, a comprar: Montar a peça no Figma com texto, imagens e sistema visual."
           ]
@@ -5226,8 +6060,13 @@
           "entrega": [
             {
               "chave": "arquivos_do_post",
-              "nome": "arquivos do post",
+              "nome": "arquivo do post",
               "tipo": "arquivo"
+            },
+            {
+              "chave": "legenda",
+              "nome": "legenda",
+              "tipo": "texto_longo"
             }
           ],
           "instrucoes": "O entregável fica pronto; sem data, ele espera na reserva.",
@@ -5239,10 +6078,23 @@
       "origem": "Lista classificada do InovaClínicas (18/12/2026)",
       "recebe": [
         {
-          "chave": "marca",
-          "nome": "marca",
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
           "obrigatoria": false,
           "tipo": "referencia"
+        },
+        {
+          "chave": "item",
+          "nome": "item da agenda ou do calendário",
+          "obrigatoria": true,
+          "tipo": "json"
+        },
+        {
+          "chave": "template",
+          "nome": "template escolhido",
+          "obrigatoria": false,
+          "tipo": "json"
         }
       ],
       "resultados": [
@@ -5250,44 +6102,47 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "op_post_estatico",
-    "updatedAt": "2026-12-23T07:28:06.842324Z",
-    "version": 2
+    "updatedAt": "2026-12-30T01:54:25.752794Z",
+    "version": 3
   },
   {
     "data": {
-      "anotacoes": "Antes: Post carrossel, Post estático ou Story (o post fica pronto e pode esperar na reserva até ganhar data). Depois: Resumo mensal de métricas.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava quando acontecia: Entregável ganhou data. Agora isso está em Fluxos ou em Rotinas e gatilhos.",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
+      "anotacoes": "Antes: Post carrossel, Post estático ou Story (o post fica pronto e pode esperar na reserva até ganhar data). Depois: Resumo mensal de métricas.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava quando acontecia: Entregável ganhou data. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): postagem sempre manual no MVP, um processo só, sem “quem publica” (decisão de 29/12 21h16–21h19); entra pela receita “Publicação”, só para cliente real e InovaClínicas (decisão de 29/12 22h02).\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-19T00:30:00.000Z",
-      "descricao": "Publica no dia, registra o link e marca o entregável como entregue. Separado da produção porque um post pronto pode esperar na reserva.",
+      "descricao": "No dia do post, entrega o arquivo final e a legenda prontos; você posta à mão ou manda ao cliente, e marca o que aconteceu. A postagem é sempre manual no MVP. Só existe na combinação do cliente real e da InovaClínicas, nunca no caso fictício.",
       "etapas": [
         {
-          "anotacoes": "Ferramenta na versão anterior: Instagram",
           "apelido": "t1",
-          "conexoes": [
+          "entrega": [
             {
-              "acoes": [],
-              "conexao": "instagram",
-              "grupo": "api"
-            }
-          ],
-          "instrucoes": "Se a aprovação do cliente estiver antiga, o sistema pede confirmação antes.",
-          "nome": "Publicar no dia marcado",
-          "quem": "pessoa",
-          "recebe": [
-            {
-              "chave": "arquivos_do_post",
-              "de": "recebe",
-              "nome": "arquivos do post",
-              "valor": "arquivos_do_post"
+              "chave": "arquivo_final",
+              "nome": "arquivo final",
+              "tipo": "arquivo"
             },
             {
               "chave": "legenda",
-              "de": "recebe",
               "nome": "legenda",
-              "valor": "legenda"
+              "tipo": "texto_longo"
+            }
+          ],
+          "funcao": "baixar_arquivos",
+          "instrucoes": "Junta a versão aprovada do post e a legenda.",
+          "nome": "Separar o arquivo final e a legenda",
+          "quem": "funcao",
+          "recebe": [
+            {
+              "chave": "post",
+              "de": "recebe",
+              "nome": "post",
+              "valor": "post"
             }
           ]
         },
@@ -5295,13 +6150,45 @@
           "apelido": "t2",
           "entrega": [
             {
+              "chave": "feito_em",
+              "nome": "feito em",
+              "tipo": "data"
+            }
+          ],
+          "instrucoes": "No dia do post, você posta à mão ou manda o arquivo e a legenda ao cliente. Se a aprovação estiver antiga, confirme antes.",
+          "nome": "Postar ou mandar ao cliente",
+          "quem": "pessoa",
+          "recebe": [
+            {
+              "chave": "arquivo_final",
+              "de": "etapa",
+              "nome": "arquivo final",
+              "valor": "t1.arquivo_final"
+            },
+            {
+              "chave": "legenda",
+              "de": "etapa",
+              "nome": "legenda",
+              "valor": "t1.legenda"
+            }
+          ]
+        },
+        {
+          "apelido": "t3",
+          "entrega": [
+            {
+              "chave": "situacao",
+              "nome": "entregue, postado ou os dois",
+              "tipo": "opcao"
+            },
+            {
               "chave": "link_da_publicacao",
-              "nome": "link da publicação",
+              "nome": "link (quando postado)",
               "tipo": "link"
             }
           ],
-          "instrucoes": "O link, a legenda e o que a imagem mostra, para o histórico de conteúdo. Ao concluir, o sistema marca o entregável como entregue.",
-          "nome": "Registrar o link e a descrição do visual",
+          "instrucoes": "Marque o que aconteceu: entregue, postado ou os dois. Quando postado, guarde o link e a descrição do visual para o histórico.",
+          "nome": "Marcar entregue, postado ou os dois",
           "quem": "pessoa"
         }
       ],
@@ -5309,33 +6196,43 @@
       "origem": "Lista classificada do InovaClínicas (18/12/2026)",
       "recebe": [
         {
-          "chave": "arquivos_do_post",
-          "nome": "arquivos do post",
+          "chave": "post",
+          "nome": "post aprovado (arquivo e legenda)",
           "obrigatoria": true,
-          "tipo": "arquivo"
+          "tipo": "json"
         },
         {
-          "chave": "legenda",
-          "nome": "legenda",
+          "chave": "data_do_post",
+          "nome": "data do post",
           "obrigatoria": true,
-          "tipo": "texto"
+          "tipo": "data"
         }
       ],
+      "resultado_de": {
+        "etapa": "t3",
+        "item": "situacao"
+      },
       "resultados": [
-        "pronto"
+        "entregue",
+        "postado",
+        "entregue_e_postado"
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "op_publicar",
-    "updatedAt": "2026-12-23T03:49:15.210282Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:54:25.758898Z",
+    "version": 2
   },
   {
     "data": {
-      "anotacoes": "Começa quando um site, landing page ou post precisa e a ficha não tem o sistema visual digital: o sistema indica este processo. Veio do artefato (Sites t3 e Social media t4).",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
+      "anotacoes": "Começa quando um site, landing page ou post precisa e a ficha não tem o sistema visual digital: o sistema indica este processo. Veio do artefato (Sites t3 e Social media t4).\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): “Registrar na ficha” virou “Mandar para a memória” (teste 7; decisão de 29/12 21h14).\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-19T00:30:00.000Z",
       "descricao": "Completa a identidade para telas e redes: mais cores, tipos e componentes. Diferente da Extração, que só lê, e da Identidade visual, que cria a marca.",
       "etapas": [
@@ -5352,26 +6249,18 @@
             }
           ],
           "contexto": "novo",
-          "funcoes": [
-            {
-              "funcao": "sistema_visual_da_marca",
-              "momento": "antes",
-              "obrigatoria": true,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "quem_produz": "op_extrair_sistema",
-              "se_vazio": "esperar",
-              "traz": "sistema visual"
-            }
-          ],
+          "funcoes": [],
           "instrucoes": "Compara o sistema visual com o que um site e as redes pedem: duas ou três cores não bastam para um site.",
           "nome": "Levantar o que falta para o digital",
           "quem": "agente",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            }
+          ],
           "skills": [
             "Lacunas do sistema visual · a criar: Comparar o sistema visual com o que site e redes pedem."
           ]
@@ -5425,14 +6314,6 @@
               "grupo": "tabelas"
             }
           ],
-          "efeitos": [
-            {
-              "campo": "(uso: digital)",
-              "faz": "gravar",
-              "tabela": "sistema_visual",
-              "valor": "sistema_visual_digital"
-            }
-          ],
           "entrega": [
             {
               "chave": "sistema_visual_digital",
@@ -5440,7 +6321,8 @@
               "tipo": "texto"
             }
           ],
-          "nome": "Registrar na ficha",
+          "instrucoes": "Manda o sistema visual digital aprovado para o Atualizar a memória da marca, sem gravar direto.",
+          "nome": "Mandar para a memória",
           "quem": "pessoa"
         }
       ],
@@ -5459,11 +6341,15 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "op_sistema_digital",
-    "updatedAt": "2026-12-23T03:49:15.217467Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:54:25.727769Z",
+    "version": 2
   },
   {
     "data": {
@@ -5733,10 +6619,11 @@
   },
   {
     "data": {
-      "anotacoes": "Mudado pelo Claude em 18/12/2026 (montagem da lista classificada): ciclo corrigido: antes começava depois da Papelaria (t1), que depende deste processo; agora começa depois do Onboarding de cliente. Cliente que já existe e contrata outro serviço: aplicar à mão. Questionário do serviço no lugar do briefing geral. Ponto novo 'Briefing e escopo conferidos'.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Onboarding de cliente [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
+      "anotacoes": "Mudado pelo Claude em 18/12/2026 (montagem da lista classificada): ciclo corrigido: antes começava depois da Papelaria (t1), que depende deste processo; agora começa depois do Onboarding de cliente. Cliente que já existe e contrata outro serviço: aplicar à mão. Questionário do serviço no lugar do briefing geral. Ponto novo 'Briefing e escopo conferidos'.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Onboarding de cliente [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): quem responde vem do cliente (ata 59; decisão de 29/12 21h21); entrega o questionário do serviço (teste 5); não grava mais a ficha, manda a mudança para o Atualizar a memória da marca.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-17T17:50:00.000Z",
       "descricao": "Etapa comum aos 5 serviços: briefing, escopo e checagem da identidade visual.",
+      "entrega_de": "t1",
       "etapas": [
         {
           "anotacoes": "Ideia acrescentada pelo Claude no rascunho.\nMudado pelo Claude em 18/12/2026 (montagem da lista classificada): antes 'Briefing e questionário completo com o cliente'; o briefing geral da clínica (público, tom de voz, concorrentes) passou para o Onboarding de cliente.\n\n— Skill desta etapa (rascunho de 19/12/2026, para criar depois) —\nSKILL Briefing e ficha (a criar)\nObjetivo: Montar o questionário e resumir as respostas nos campos da ficha.\nPapel: Entrevistador: transforma respostas soltas em ficha organizada.\nLê do banco: Respostas do cliente; ficha atual.\nPode: Montar perguntas; resumir respostas.\nNão pode: Inventar dado que o cliente não disse.\nRoteiro: 1) Montar o questionário (só o que falta na ficha). 2) Ler as respostas. 3) Resumir em público, posicionamento, tom de voz e objetivos.\nPara quando: Resposta ambígua: anota a dúvida para o ponto.\nPronto se: Cada campo com a resposta de onde saiu.\nGrava no banco: Campos da ficha.\nContexto: novo",
@@ -5750,26 +6637,26 @@
               "grupo": "tabelas"
             }
           ],
-          "funcoes": [
+          "entrega": [
             {
-              "funcao": "ficha_da_marca",
-              "momento": "antes",
-              "obrigatoria": false,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "quem_produz": "op_onboarding",
-              "se_vazio": "seguir",
-              "traz": "posicionamento"
+              "chave": "questionario_do_servico",
+              "nome": "questionário do serviço respondido",
+              "tipo": "texto_longo"
             }
           ],
-          "instrucoes": "O que o serviço contratado precisa: objetivo, referências que ele gosta e não gosta, prazos. Parte da ficha do cliente, sem repetir o briefing geral do Onboarding. A IA ajuda a montar o questionário e a resumir as respostas.",
+          "funcoes": [],
+          "instrucoes": "O que o serviço contratado precisa: objetivo, referências de que ele gosta e não gosta, prazos. Leia a memória da marca e não repita o que o Questionário da marca já perguntou. A IA ajuda a montar o questionário e a resumir as respostas. Quem responde vem do cliente: no real, o cliente; no caso fictício, a IA, como a clínica, a partir da Ficha de cliente fictício; na InovaClínicas, você.",
           "nome": "Questionário do serviço com o cliente",
           "quem": "agente",
+          "quem_vem_de": "quem_responde",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            }
+          ],
           "skills": [
             "Briefing e ficha · a criar: Montar o questionário e resumir as respostas nos campos da ficha."
           ]
@@ -5807,23 +6694,15 @@
               "grupo": "tabelas"
             }
           ],
-          "efeitos": [
-            {
-              "campo": "identidade_visual_link",
-              "faz": "gravar",
-              "tabela": "marca",
-              "valor": "identidade_visual"
-            }
-          ],
           "entrega": [
             {
-              "chave": "identidade_visual",
-              "nome": "identidade visual",
-              "tipo": "texto"
+              "chave": "mudancas_para_a_memoria",
+              "nome": "mudanças para a memória",
+              "tipo": "texto_longo"
             }
           ],
-          "instrucoes": "Identidade visual, design system e o que mais houver. O que faltar, as etapas que precisam vão pedir.",
-          "nome": "Registrar na ficha o que o cliente já tem",
+          "instrucoes": "Liste o que o cliente já tem (identidade visual, design system e o que mais houver) e mande como mudança para o Atualizar a memória da marca, sem gravar direto.",
+          "nome": "Mandar para a memória o que o cliente já tem",
           "quem": "pessoa"
         }
       ],
@@ -5835,6 +6714,12 @@
           "nome": "marca",
           "obrigatoria": false,
           "tipo": "referencia"
+        },
+        {
+          "chave": "quem_responde",
+          "nome": "quem responde",
+          "obrigatoria": false,
+          "tipo": "opcao"
         }
       ],
       "resultados": [
@@ -5842,16 +6727,20 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "sv_comum",
-    "updatedAt": "2026-12-23T03:49:15.232765Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:54:25.710519Z",
+    "version": 2
   },
   {
     "data": {
-      "anotacoes": "Mudado pelo Claude em 18/12/2026 (montagem da lista classificada): dividido em dois. Este ficou com a pesquisa e as direções (t2, t3, pA); t4 a t8 foram para 'Identidade visual: desenvolvimento e manual'. Saiu o questionário (t1), que repetia o da Preparação.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Preparação do serviço (comum a todos) [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
+      "anotacoes": "Mudado pelo Claude em 18/12/2026 (montagem da lista classificada): dividido em dois. Este ficou com a pesquisa e as direções (t2, t3, pA); t4 a t8 foram para 'Identidade visual: desenvolvimento e manual'. Saiu o questionário (t1), que repetia o da Preparação.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Preparação do serviço (comum a todos) [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): recebe o questionário do serviço da Preparação (teste 5) e lê a memória da marca.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-17T17:50:00.000Z",
       "descricao": "Referências de cor e estilo e 2 ou 3 direções, até a direção escolhida. Usa o questionário da Preparação, sem repetir.",
       "etapas": [
@@ -5867,6 +6756,12 @@
               "de": "recebe",
               "nome": "questionário do serviço",
               "valor": "questionario_do_servico"
+            },
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
             }
           ],
           "skills": [
@@ -5911,11 +6806,15 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "sv_iv",
-    "updatedAt": "2026-12-23T03:49:15.24044Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:54:25.716297Z",
+    "version": 2
   },
   {
     "data": {
@@ -6174,8 +7073,8 @@
   },
   {
     "data": {
-      "anotacoes": "Mudado pelo Claude em 18/12/2026 (montagem da lista classificada): o Social media foi dividido (decisão sua de 18/12). Este virou a Agenda mensal, que roda todo mês até o dia 25 do mês anterior (antes começava depois da Preparação do serviço). Os passos antigos (t1 Reunir referências visuais, t2 Reunir referências de conteúdo, t3 Reunir as imagens que serão usadas, t4 Definir a identidade visual dos posts, t5 Transformar as referências de conteúdo em textos, t6 Montar imagens e textos nos posts, pA Aprovação do cliente em lote, t7 Ajustes finais e exportação, t8 Calendário de publicação e entrega dos arquivos) foram para Post carrossel, Post estático e Story, na trilha do Skill Lab; a aprovação do cliente em lote ficou como ponto em cada post.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo repetia todo mês. Agora isso está em Fluxos ou em Rotinas e gatilhos.",
-      "atualizado_em": "2026-12-23T03:00:00.000Z",
+      "anotacoes": "Mudado pelo Claude em 18/12/2026 (montagem da lista classificada): o Social media foi dividido (decisão sua de 18/12). Este virou a Agenda mensal, que roda todo mês até o dia 25 do mês anterior (antes começava depois da Preparação do serviço). Os passos antigos (t1 Reunir referências visuais, t2 Reunir referências de conteúdo, t3 Reunir as imagens que serão usadas, t4 Definir a identidade visual dos posts, t5 Transformar as referências de conteúdo em textos, t6 Montar imagens e textos nos posts, pA Aprovação do cliente em lote, t7 Ajustes finais e exportação, t8 Calendário de publicação e entrega dos arquivos) foram para Post carrossel, Post estático e Story, na trilha do Skill Lab; a aprovação do cliente em lote ficou como ponto em cada post.\n\nConversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo repetia todo mês. Agora isso está em Fluxos ou em Rotinas e gatilhos.\n\nAlteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): lê a memória da marca e a estratégia de conteúdo; cada item traz data, assunto e formato; no MVP só post estático (ata 13); fecha a pendência “agenda do mês” de 23/12.\n\nFase 1 concluída em 29/12/2026.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
       "criado_em": "2026-12-17T17:50:00.000Z",
       "descricao": "Organiza o mês de uma marca: data, tipo, pilar e formato de cada entregável, e aplica o post certo para cada um. Organiza processos (nível 1); não produz peça.",
       "entrega_de": "t1",
@@ -6195,32 +7094,29 @@
           "contexto": "novo",
           "entrega": [
             {
-              "acrescentado": true,
               "chave": "agenda",
-              "nome": "agenda do mês",
+              "nome": "agenda do mês (data, assunto, pilar, objetivo e formato de cada item)",
               "tipo": "lista"
             }
           ],
-          "funcoes": [
-            {
-              "funcao": "estrategia_da_marca",
-              "momento": "antes",
-              "obrigatoria": true,
-              "parametros": [
-                {
-                  "nome": "marca",
-                  "origem": "do_processo",
-                  "valor": "{{recebe.marca}}"
-                }
-              ],
-              "quem_produz": "est_estrategia_conteudo",
-              "se_vazio": "esperar",
-              "traz": "estratégia de conteúdo"
-            }
-          ],
-          "instrucoes": "Distribui os entregáveis previstos do mês pelos dias, alternando pilares e tipos, sem repetir o que foi postado há pouco.",
+          "funcoes": [],
+          "instrucoes": "Distribui os posts do mês pelos dias, alternando os assuntos da estratégia, sem repetir o que foi postado há pouco. Para cada item, diz a data, o assunto da estratégia, o pilar, o objetivo e o formato: é daqui que o post tira a direção estratégica. No MVP só post estático (carrossel e story ficam para depois). Sem métricas no MVP.",
           "nome": "Planejar a agenda do mês",
           "quem": "agente",
+          "recebe": [
+            {
+              "chave": "memoria_da_marca",
+              "de": "context",
+              "nome": "memória da marca",
+              "valor": "memoria_da_marca"
+            },
+            {
+              "chave": "estrategia_de_conteudo",
+              "de": "context",
+              "nome": "estratégia de conteúdo",
+              "valor": "estrategia_de_conteudo"
+            }
+          ],
           "skills": [
             "Agenda de conteúdo · a criar: Distribuir os conteúdos do período por data, tipo e pilar."
           ]
@@ -6255,11 +7151,15 @@
       ],
       "setor": "Clientes",
       "situacao": "rascunhando",
+      "tags": [
+        "tg_fase1",
+        "tg_prod_jan"
+      ],
       "versao": 1
     },
     "id": "sv_social",
-    "updatedAt": "2026-12-23T03:49:15.261901Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:54:25.745142Z",
+    "version": 2
   },
   {
     "data": {

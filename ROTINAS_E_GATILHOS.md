@@ -126,31 +126,24 @@
 - **recorrencia:** dia
 - **Anotações:** Na versão anterior era o acontecimento 'Todo dia, de manhã'.
 
-## au_15
-
-- **Tipo:** rotina
-- **Ligado:** sim
-- **Começa:** processo Posts da agência em formatos fixos (`mkt_posts_agencia`)
-- **quando:** 
-- **recorrencia:** semana
-
 ## au_16
 
 - **Tipo:** rotina
-- **Ligado:** sim
+- **Ligado:** não
 - **Começa:** processo Resumo mensal de métricas (`op_metricas_mes`)
 - **quando:** 
 - **recorrencia:** mes
+- **Anotações:** Desligado em 30/12/2026: métricas fora do MVP (decisão de 29/12 21h19). Volta junto com a ligação oficial da Meta.
 
 ## au_17
 
 - **Tipo:** gatilho
 - **Ligado:** sim
-- **Começa:** fluxo fx_servicos (`fx_servicos`)
+- **Começa:** receita Contrato (`rc_contrato`)
 - **evento:** registro_alterado
 - **tabela:** recebimento
 - **filtro:** situação = recebido
-- **Anotações:** Na versão anterior: 'Pagamento confirmado'.
+- **Anotações:** Na versão anterior: 'Pagamento confirmado'. Mudado em 30/12/2026: aplica a receita “Contrato” no cliente do pagamento (Abrir o cliente no primeiro contrato e Onboarding a cada contrato), no lugar do fluxo de serviços.
 
 ## au_18
 
@@ -162,14 +155,6 @@
 - **filtro:** data prevista preenchida
 - **Anotações:** Na versão anterior: 'Entregável ganhou data'. Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): desligado, porque agora o Publicar começa pelo fluxo Conteúdo do mês, depois do “aprovado”. Ligue de novo se quiser os dois.
 
-## au_19
-
-- **Tipo:** rotina
-- **Ligado:** sim
-- **Começa:** fluxo fx_conteudo_mes (`fx_conteudo_mes`)
-- **quando:** 
-- **recorrencia:** mes
-
 ## au_20
 
 - **Tipo:** gatilho
@@ -177,5 +162,5 @@
 - **Começa:** processo Atualizar a memória da marca (`ent_registrar`)
 - **evento:** processo_concluido
 - **tabela:** 
-- **filtro:** processo = Avaliação do cliente, com mudanças propostas
-- **Anotações:** Criado em 23/12/2026. Passa: marca = a marca do trabalho avaliado; mudanças = as mudanças propostas pela etapa “Propor mudanças na memória da marca”; origem = Avaliação do cliente, com o nome da peça e a data.
+- **filtro:** processo = Avaliação do cliente, com mudanças propostas, num bloco que não termina no Atualizar a memória da marca
+- **Anotações:** Criado em 23/12/2026. Passa: marca = a marca do trabalho avaliado; mudanças = as mudanças propostas pela etapa “Propor mudanças na memória da marca”; origem = Avaliação do cliente, com o nome da peça e a data. Mudado em 30/12/2026: vale só para as avaliações de blocos que não terminam no Atualizar (ex.: Lego de post). Nos blocos de entrada, as propostas vão junto para o Atualizar do próprio bloco, para não rodar duas vezes.

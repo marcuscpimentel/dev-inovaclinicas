@@ -196,34 +196,22 @@
   {
     "data": {
       "alvo": "processo",
-      "alvo_id": "mkt_posts_agencia",
-      "ativa": true,
-      "quando": "",
-      "recorrencia": "semana",
-      "tipo": "rotina"
-    },
-    "id": "au_15",
-    "updatedAt": "2026-12-23T03:48:52.746078Z",
-    "version": 1
-  },
-  {
-    "data": {
-      "alvo": "processo",
       "alvo_id": "op_metricas_mes",
-      "ativa": true,
+      "anotacoes": "Desligado em 30/12/2026: métricas fora do MVP (decisão de 29/12 21h19). Volta junto com a ligação oficial da Meta.",
+      "ativa": false,
       "quando": "",
       "recorrencia": "mes",
       "tipo": "rotina"
     },
     "id": "au_16",
-    "updatedAt": "2026-12-23T03:48:52.755001Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:55:39.679848Z",
+    "version": 2
   },
   {
     "data": {
-      "alvo": "fluxo",
-      "alvo_id": "fx_servicos",
-      "anotacoes": "Na versão anterior: 'Pagamento confirmado'.",
+      "alvo": "receita",
+      "alvo_id": "rc_contrato",
+      "anotacoes": "Na versão anterior: 'Pagamento confirmado'. Mudado em 30/12/2026: aplica a receita “Contrato” no cliente do pagamento (Abrir o cliente no primeiro contrato e Onboarding a cada contrato), no lugar do fluxo de serviços.",
       "ativa": true,
       "evento": "registro_alterado",
       "filtro": "situação = recebido",
@@ -231,8 +219,8 @@
       "tipo": "gatilho"
     },
     "id": "au_17",
-    "updatedAt": "2026-12-23T03:48:52.760879Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:55:39.687357Z",
+    "version": 2
   },
   {
     "data": {
@@ -251,30 +239,17 @@
   },
   {
     "data": {
-      "alvo": "fluxo",
-      "alvo_id": "fx_conteudo_mes",
-      "ativa": true,
-      "quando": "",
-      "recorrencia": "mes",
-      "tipo": "rotina"
-    },
-    "id": "au_19",
-    "updatedAt": "2026-12-23T03:48:52.78081Z",
-    "version": 1
-  },
-  {
-    "data": {
       "alvo": "processo",
       "alvo_id": "ent_registrar",
-      "anotacoes": "Criado em 23/12/2026. Passa: marca = a marca do trabalho avaliado; mudanças = as mudanças propostas pela etapa “Propor mudanças na memória da marca”; origem = Avaliação do cliente, com o nome da peça e a data.",
+      "anotacoes": "Criado em 23/12/2026. Passa: marca = a marca do trabalho avaliado; mudanças = as mudanças propostas pela etapa “Propor mudanças na memória da marca”; origem = Avaliação do cliente, com o nome da peça e a data. Mudado em 30/12/2026: vale só para as avaliações de blocos que não terminam no Atualizar (ex.: Lego de post). Nos blocos de entrada, as propostas vão junto para o Atualizar do próprio bloco, para não rodar duas vezes.",
       "ativa": true,
       "evento": "processo_concluido",
-      "filtro": "processo = Avaliação do cliente, com mudanças propostas",
+      "filtro": "processo = Avaliação do cliente, com mudanças propostas, num bloco que não termina no Atualizar a memória da marca",
       "tabela": "",
       "tipo": "gatilho"
     },
     "id": "au_20",
-    "updatedAt": "2026-12-23T22:51:22.473912Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:55:39.69439Z",
+    "version": 2
   }
 ]

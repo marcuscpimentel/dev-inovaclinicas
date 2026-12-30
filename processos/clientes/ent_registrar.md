@@ -6,18 +6,20 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa)
-- **Criado em:** 2026-12-23T21:45:00.000Z · **Atualizado em:** 2026-12-23T23:45:00.000Z
+- **Criado em:** 2026-12-23T21:45:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
-**Descrição:** O único processo que muda a memória da marca. Cada marca tem só dois arquivos: a memória, sempre na versão mais atual, que todo processo lê; e o registro de alterações, um arquivo único que só cresce. A primeira entrada do registro é a memória inicial inteira; cada entrada seguinte traz o texto novo completo das partes que mudaram. As tarefas não leem o registro.
+**Descrição:** O único processo que grava a memória da marca (a fixa: nome, logo, cores, fontes, tom de voz, posicionamento e o resto do entendimento). Não grava a estratégia de conteúdo, que é da memória estratégica. Cada marca tem a memória, sempre na versão mais atual, que todo processo lê, e o registro de alterações, que só cresce. A primeira entrada do registro é a memória inicial inteira; cada entrada seguinte traz o texto novo completo das partes que mudaram.
 
 - **Recebe:**
   - marca (assunto: sim, chave: marca, obrigatoria: sim, tipo: referencia)
   - mudanças propostas (chave: mudancas, obrigatoria: sim, tipo: texto_longo)
-  - de onde vêm as mudanças (chave: origem, obrigatoria: sim, tipo: texto)
+  - de onde vêm as mudanças (Entendimento, Preparação, Identidade, Sistema digital, Extrair, Avaliação) (chave: origem, obrigatoria: sim, tipo: texto)
 - **Resultados possíveis:** pronto
 - **entrega_de:** t2
+- **Memória:** grava a parte “memória da marca”; lê a parte “memória da marca”
+- **Blocos:** Entrada com identidade, Entrada sem identidade, Identidade visual, Preparação do serviço
 
 ## Etapas (3)
 
@@ -32,6 +34,7 @@
 - **Recebe:**
   - mudanças propostas (chave: mudancas, de: recebe, valor: mudancas)
   - de onde vêm (chave: origem, de: recebe, valor: origem)
+  - memória da marca (chave: memoria_da_marca, de: context, valor: memoria_da_marca)
 - **Entrega:**
   - nova versão da memória (chave: memoria_proposta, tipo: texto_longo)
   - alterações propostas (chave: alteracoes, tipo: lista)
@@ -85,8 +88,6 @@ O que você recusa ou edita no ponto "Aprovar as mudanças na memória" vira pro
 - **Modelo de IA:** {'lista': ['claude_forte'], 'se_acabar': 'esperar'}
 - **Conexões:**
   - `{"acoes": ["ler"], "conexao": "marca", "grupo": "tabelas"}`
-- **Funções:**
-  - `{"funcao": "ficha_da_marca", "momento": "antes", "obrigatoria": false, "parametros": [{"nome": "marca", "origem": "do_processo", "valor": "{{recebe.marca}}"}], "se_vazio": "seguir", "traz": "a memória atual da marca"}`
 
 ### pA · Aprovar as mudanças na memória
 
@@ -144,8 +145,7 @@ NÃO PODE
 - **Conexões:**
   - `{"acoes": ["gravar"], "conexao": "marca", "grupo": "tabelas"}`
 - **Efeitos:**
-  - `{"campo": "memoria", "faz": "gravar", "tabela": "marca", "valor": "memoria"}`
-  - `{"campo": "registro_de_alteracoes", "faz": "gravar", "modo": "acrescentar no fim", "tabela": "marca", "valor": "alteracoes_aprovadas"}`
+  - `{"faz": "gravar_context", "parte": "memoria_da_marca", "valor": "memoria"}`
 
 ## Anotações do processo
 
@@ -154,3 +154,7 @@ Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascun
 23/12/2026: virou “Atualizar a memória da marca” (antes “Registrar o entendimento na ficha da marca”). A memória é única por marca; as mudanças ficam num controle de alterações separado, que as tarefas não leem.
 
 23/12/2026: modelo de arquivos no estilo Delta: só a memória atual (sem versões guardadas) e um registro de alterações único por marca, que só cresce. Ajuste: o registro não guarda o “antes”. A primeira entrada é a memória inicial inteira; cada entrada seguinte traz o texto novo completo das partes que mudaram.
+
+Alteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): dono da parte “memória da marca” do context; recebe mudanças de várias origens, cada uma com a origem; grava pelo context, depois do ponto “Aprovar as mudanças na memória”.
+
+Fase 1 concluída em 29/12/2026.

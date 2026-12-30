@@ -6,9 +6,9 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** etapa 1 (entrevista) em 23/12/2026
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa)
-- **Criado em:** 2026-12-23T21:45:00.000Z · **Atualizado em:** 2026-12-23T23:00:00.000Z
+- **Criado em:** 2026-12-23T21:45:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
 **Descrição:** Para quem já tem identidade: as perguntas da marca e o que o cliente gosta, não gosta e mudaria na identidade atual.
 
@@ -17,6 +17,7 @@
   - marca (chave: marca, obrigatoria: sim, tipo: referencia)
 - **Resultados possíveis:** pronto
 - **entrega_de:** t3
+- **Blocos:** Entrada com identidade
 
 ## Etapas (3)
 
@@ -72,3 +73,5 @@
 Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.
 
 Mudado em 23/12/2026: o questionário vira um site fixo, criado por você; saiu o ponto “Conferir o questionário antes de enviar”, porque a conferência acontece uma vez, quando o site for criado.
+
+Fase 1 concluída em 23/12/2026.

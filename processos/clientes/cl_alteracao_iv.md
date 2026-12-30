@@ -6,9 +6,9 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Produção janeiro
 - **Origem:** Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio)
-- **Criado em:** 2026-12-23T07:40:00.000Z · **Atualizado em:** 2026-12-23T07:40:00.000Z
+- **Criado em:** 2026-12-23T07:40:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
 **Descrição:** Faz as mudanças pedidas pelo cliente na identidade visual e no manual.
 
@@ -16,6 +16,7 @@
   - pedido de mudança (chave: pedido, obrigatoria: sim, tipo: texto_longo)
   - versão anterior (chave: versao_anterior, obrigatoria: não, tipo: arquivo)
 - **Resultados possíveis:** pronto
+- **Blocos:** Identidade visual, Serviços do cliente (antigo)
 
 ## Etapas (1)
 

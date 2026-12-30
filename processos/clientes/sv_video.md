@@ -6,7 +6,7 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** nenhuma
 - **Origem:** inovaclinicas-processos.md (rascunho v1)
 - **Criado em:** 2026-12-17T17:50:00.000Z · **Atualizado em:** 2026-12-23T07:40:00.000Z
 
@@ -14,6 +14,7 @@
 
 - **Resultados possíveis:** pronto
 - **entrega_de:** t4
+- **Blocos:** Serviços do cliente (antigo)
 
 ## Etapas (4)
 

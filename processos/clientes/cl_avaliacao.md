@@ -6,19 +6,22 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio)
-- **Criado em:** 2026-12-23T07:40:00.000Z · **Atualizado em:** 2026-12-23T23:20:00.000Z
+- **Criado em:** 2026-12-23T07:40:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
 **Descrição:** Envia um trabalho ao cliente, registra a resposta e o feedback, e propõe o que o retorno muda na memória da marca.
 
 - **Recebe:**
-  - peça (chave: peca, obrigatoria: sim, tipo: arquivo)
+  - peça (arquivo ou link) (chave: peca, obrigatoria: sim, tipo: json)
   - cliente (assunto: sim, chave: cliente, obrigatoria: não, tipo: referencia)
+  - quem aprova (chave: quem_aprova, obrigatoria: não, tipo: opcao)
 - **Resultados possíveis:** aprovado, alteracao_pontual, alteracao_maior
 - **entrega_de:** pA
 - **resultado_de:** {"etapa": "pA", "item": "resposta"}
 - **avalia:** ["aprovado"]
+- **Memória:** manda mudanças para a parte “memória da marca”; lê a parte “memória da marca”
+- **Blocos:** Entrada com identidade, Entrada sem identidade, Grade de social media, Identidade visual, Lego de post, Mockup de identidade, Peça gráfica avulsa, Serviços do cliente (antigo)
 
 ## Etapas (3)
 
@@ -28,7 +31,7 @@
 - **Quem faz:** você (pessoa)
 - **Instruções:**
 
-  > Manda a peça para aprovação. Posts do mês vão em lote, junto com os outros posts, não post a post.
+  > Manda a peça para aprovação: posts e peças como arquivo; a apresentação do entendimento e as páginas como link. Uma avaliação por post: os posts do mês vão juntos ao cliente, num envio só, e a resposta de cada um é registrada na avaliação do seu post. A aprovação do cliente é para a peça visual; a estratégia não passa por aqui.
 
 - **Recebe:**
   - peça (chave: peca, de: recebe, valor: peca)
@@ -42,6 +45,7 @@
 
 - **Tipo:** Ponto de ancoragem
 - **Quem faz:** você (pessoa)
+- **Quem faz vem do cliente:** `quem_aprova`
 - **Instruções:**
 
   > Registre a resposta do cliente em uma de três:
@@ -49,6 +53,8 @@
   > - Alteração pontual: pequena e objetiva, que não precisa voltar para o cliente ver (ex.: trocar uma palavra, um preço, uma foto por outra que ele indicou). Depois de feita, o trabalho já é finalizado.
   > - Alteração maior: muda algo que o cliente precisa conferir de novo. Depois de feita, volta para esta avaliação.
   > Na dúvida, pergunte ao cliente que tipo de alteração é.
+  >
+  > Quem aprova vem do cliente: no real, o cliente; no caso fictício e na InovaClínicas, você.
 
 - **Itens a conferir:**
   - Resposta registrada: aprovado, alteração pontual ou alteração maior
@@ -88,6 +94,7 @@
   - feedback do cliente (chave: feedback, de: etapa, valor: pA.comentario)
   - resposta (chave: resposta, de: etapa, valor: pA.resposta)
   - peça avaliada (chave: peca, de: recebe, valor: peca)
+  - memória da marca (chave: memoria_da_marca, de: context, valor: memoria_da_marca)
 - **Entrega:**
   - mudanças propostas para a memória (chave: mudancas_propostas, tipo: texto_longo)
   - o que foi confirmado (chave: confirmados, tipo: lista)
@@ -138,8 +145,6 @@ O que você recusa ou edita no ponto “Aprovar as mudanças na memória” ensi
 - **Modelo de IA:** {'lista': ['claude_forte'], 'se_acabar': 'esperar'}
 - **Conexões:**
   - `{"acoes": ["ler"], "conexao": "marca", "grupo": "tabelas"}`
-- **Funções:**
-  - `{"funcao": "ficha_da_marca", "momento": "antes", "obrigatoria": false, "parametros": [{"nome": "cliente", "origem": "do_processo", "valor": "{{recebe.cliente}}"}], "se_vazio": "seguir", "traz": "a memória atual da marca"}`
 
 ## Anotações do processo
 
@@ -148,3 +153,7 @@ Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): proce
 Mudado em 23/12/2026: acrescentados o feedback do cliente e os aprendizados, que você aprova. Eles ficam ligados à marca, para os próximos trabalhos dela.
 
 23/12/2026: saiu o ponto “Aprovar os aprendizados”. As propostas vão para “Atualizar a memória da marca”, que tem o seu ponto de aprovação (gatilho au_20).
+
+Alteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): recebe arquivo ou link (teste 3); uma avaliação por post, posts do mês enviados juntos (decisão de 29/12 23h14); no fictício e na InovaClínicas quem aprova é você (ata 50); a estratégia não passa mais por aqui (decisão de 29/12 22h07); lê a memória da marca no lugar da ficha.
+
+Fase 1 concluída em 29/12/2026.

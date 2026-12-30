@@ -1,0 +1,1871 @@
+[
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Receita “Contrato”.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "abrir",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Só no primeiro contrato: a pasta do cliente, a memória da marca em branco e a resposta “tem identidade visual?”.",
+      "ligacoes": [],
+      "nome": "Abrir o cliente",
+      "nos": [
+        {
+          "id": "abrir",
+          "processo_id": "ent_abrir"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "cliente_aberto"
+          ]
+        },
+        "observacoes": "Grava “cliente aberto” com a resposta do ponto. No segundo contrato já está atendido.",
+        "precisa_de": [],
+        "tempo_estimado_dias": 1
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_abrir",
+    "updatedAt": "2026-12-30T01:54:53.753595Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Receita “Marketing da InovaClínicas”, mensal.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "calendario",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "O calendário de marketing do mês seguinte; ao terminar, pede os casos novos, os posts da InovaClínicas e as peças de marketing dos casos.",
+      "ligacoes": [],
+      "nome": "Calendário do mês",
+      "nos": [
+        {
+          "id": "calendario",
+          "processo_id": "mkt_calendario"
+        }
+      ],
+      "recebe": [],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [],
+          "itens": [
+            {
+              "bloco": "fx_ficha_caso",
+              "para_cada": "{{de.casos_novos}}",
+              "passa": "perfil_do_caso: {{cada}}"
+            },
+            {
+              "bloco": "fx_lego_post",
+              "para_cada": "{{de.calendario}} (só dicas, bastidores e depoimentos)",
+              "passa": "item: {{cada}}",
+              "quando_todos_terminarem": "conteudo_do_mes_aprovado"
+            },
+            {
+              "bloco": "fx_grade",
+              "para_cada": "{{de.calendario}} (só grades)",
+              "passa": "caso: {{cada.caso}}",
+              "quando_todos_terminarem": "conteudo_do_mes_aprovado"
+            },
+            {
+              "bloco": "fx_mockup",
+              "para_cada": "{{de.calendario}} (só mockups)",
+              "passa": "caso: {{cada.caso}}",
+              "quando_todos_terminarem": "conteudo_do_mes_aprovado"
+            }
+          ]
+        },
+        "comeca_quando": {
+          "dias_antes_do_prazo": 3
+        },
+        "observacoes": "A identidade refeita da InovaClínicas vai no mesmo pedido, para o Calendário esperar por ela (ata 24). Regra do mHBOS 2.3: se o contrato tem Identidade visual, espera a identidade nova aprovada (o sistema visual extraído só vale quando o contrato não tem identidade nova).",
+        "precisa_de": [
+          "estrategia_da_agencia",
+          [
+            "identidade_aprovada",
+            "sistema_visual_extraido"
+          ]
+        ],
+        "tempo_estimado_dias": 3
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_calendario",
+    "updatedAt": "2026-12-30T01:54:53.835152Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Conversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, cada post começava depois do ponto 'Aprovar a agenda'. Como esse ponto é o fim da Agenda, a ligação parte do término dela, com um post para cada item da agenda.\n\nMudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): cada post vai para a Avaliação do cliente; se pedir mudança, vai para a Alteração de arte e volta para a Avaliação; aprovado, vai para Publicar e registrar.\n\nBloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Era o fluxo “Conteúdo do mês”, dividido em Agenda do mês, Lego de post e Publicação do mês. Por período (mensal) na receita “Social media”.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "agenda",
+      "compartilhado": [],
+      "criado_em": "2026-12-23T03:00:00.000Z",
+      "descricao": "A agenda mensal de conteúdos; ao terminar, põe um Lego de post para cada item.",
+      "ligacoes": [],
+      "nome": "Agenda do mês",
+      "nos": [
+        {
+          "id": "agenda",
+          "processo_id": "sv_social"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [],
+          "itens": [
+            {
+              "bloco": "fx_lego_post",
+              "para_cada": "{{de.agenda}}",
+              "passa": "item: {{cada}}",
+              "prazo_final": "antes do começo do mês",
+              "quando_todos_terminarem": "conteudo_do_mes_aprovado"
+            }
+          ]
+        },
+        "comeca_quando": {
+          "dias_antes_do_prazo": 3
+        },
+        "observacoes": "Os posts do mês vão juntos para o cliente aprovar, por isso todos têm prazo antes do mês começar. Regra do mHBOS 2.3: se o contrato tem Identidade visual, espera a identidade nova aprovada (o sistema visual extraído só vale quando o contrato não tem identidade nova).",
+        "precisa_de": [
+          "estrategia_aprovada",
+          [
+            "identidade_aprovada",
+            "sistema_visual_extraido"
+          ]
+        ],
+        "tempo_estimado_dias": 3
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_conteudo_mes",
+    "updatedAt": "2026-12-30T01:54:53.81035Z",
+    "version": 4
+  },
+  {
+    "data": {
+      "anotacoes": "Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Ainda não está ligado ao fluxo dos serviços nem ao pagamento confirmado: isso é o próximo passo. O Onboarding de cliente antigo continua lá, sem mudança, até decidirmos.\n\nBloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Era o fluxo “Entrada do cliente”, dividido em dois (decisão de 29/12 21h23–21h24).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "quest_sem",
+      "compartilhado": [
+        {
+          "chave": "entendimento_da_marca",
+          "grava": [
+            "entendimento",
+            "ajustar"
+          ],
+          "le": [
+            "registrar"
+          ],
+          "tipo": "texto_longo"
+        }
+      ],
+      "criado_em": "2026-12-23T21:45:00.000Z",
+      "descricao": "Para o cliente sem identidade visual (e sempre no caso fictício): questionário, entendimento, avaliação do cliente e a primeira memória da marca.",
+      "ligacoes": [
+        {
+          "de": "quest_sem",
+          "folga_dias": 0,
+          "para": "entendimento",
+          "passa": "respostas: {{de.respostas}}\nexemplos: {{de.exemplos}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "entendimento",
+          "folga_dias": 0,
+          "para": "validar",
+          "passa": "peca: {{de.apresentacao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "validar",
+          "folga_dias": 0,
+          "para": "ajustar",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "ajustar",
+          "folga_dias": 0,
+          "para": "validar",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "validar",
+          "folga_dias": 0,
+          "para": "ajustar_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "validar",
+          "folga_dias": 0,
+          "para": "registrar",
+          "passa": "mudancas: {{aprovada.entendimento.entendimento_da_marca}}\nmais as mudanças propostas pela Avaliação\norigem: Entendimento da marca aprovado pelo cliente",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "ajustar_pontual",
+          "folga_dias": 0,
+          "para": "registrar",
+          "passa": "mudancas: {{de.entendimento_da_marca}}\norigem: Entendimento da marca aprovado, com alteração pontual",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Entrada sem identidade",
+      "nos": [
+        {
+          "id": "quest_sem",
+          "processo_id": "ent_quest_sem"
+        },
+        {
+          "id": "entendimento",
+          "processo_id": "ent_entendimento"
+        },
+        {
+          "avalia": "entendimento",
+          "id": "validar",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "ajustar",
+          "processo_id": "ent_ajuste",
+          "versao_de": "entendimento"
+        },
+        {
+          "id": "ajustar_pontual",
+          "processo_id": "ent_ajuste",
+          "versao_de": "entendimento"
+        },
+        {
+          "id": "registrar",
+          "processo_id": "ent_registrar"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "marca_entendida"
+          ]
+        },
+        "observacoes": "Caso fictício sempre aqui. As propostas da Avaliação vão junto para o Atualizar do próprio bloco (o gatilho au_20 não roda para ele).",
+        "precisa_de": [
+          "cliente_aberto"
+        ],
+        "tempo_estimado_dias": 5
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_entrada",
+    "updatedAt": "2026-12-30T01:54:53.769772Z",
+    "version": 4
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Decisões de 29/12 21h23–21h24 e 22h00 (Extrair antes do Atualizar).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "quest_com",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Para o cliente que já tem identidade visual: questionário com identidade, entendimento, avaliação do cliente, extração do sistema visual e a primeira memória da marca, com uma aprovação só.",
+      "ligacoes": [
+        {
+          "de": "quest_com",
+          "folga_dias": 0,
+          "para": "entendimento",
+          "passa": "respostas: {{de.respostas}}\narquivos_da_identidade: {{de.arquivos_da_identidade}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "entendimento",
+          "folga_dias": 0,
+          "para": "validar",
+          "passa": "peca: {{de.apresentacao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "validar",
+          "folga_dias": 0,
+          "para": "ajustar",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "ajustar",
+          "folga_dias": 0,
+          "para": "validar",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "validar",
+          "folga_dias": 0,
+          "para": "ajustar_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "validar",
+          "folga_dias": 0,
+          "para": "extrair",
+          "passa": "arquivos_da_identidade: {{entrega.quest_com.arquivos_da_identidade}}",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "ajustar_pontual",
+          "folga_dias": 0,
+          "para": "extrair",
+          "passa": "arquivos_da_identidade: {{entrega.quest_com.arquivos_da_identidade}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "extrair",
+          "folga_dias": 0,
+          "para": "registrar",
+          "passa": "mudancas: entendimento aprovado ({{aprovada.entendimento.entendimento_da_marca}}) e sistema visual ({{de.sistema_visual}})\norigem: Entendimento da marca e Extrair o sistema visual",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Entrada com identidade",
+      "nos": [
+        {
+          "id": "quest_com",
+          "processo_id": "ent_quest_com"
+        },
+        {
+          "id": "entendimento",
+          "processo_id": "ent_entendimento"
+        },
+        {
+          "avalia": "entendimento",
+          "id": "validar",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "ajustar",
+          "processo_id": "ent_ajuste",
+          "versao_de": "entendimento"
+        },
+        {
+          "id": "ajustar_pontual",
+          "processo_id": "ent_ajuste",
+          "versao_de": "entendimento"
+        },
+        {
+          "id": "extrair",
+          "processo_id": "op_extrair_sistema"
+        },
+        {
+          "id": "registrar",
+          "processo_id": "ent_registrar"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "marca_entendida",
+            "sistema_visual_extraido"
+          ]
+        },
+        "observacoes": "Roda também quando o cliente vai contratar identidade nova; nesse caso os serviços do mesmo contrato esperam a identidade nova (mHBOS 2.3).",
+        "precisa_de": [
+          "cliente_aberto"
+        ],
+        "tempo_estimado_dias": 6
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_entrada_com",
+    "updatedAt": "2026-12-30T01:54:53.776249Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Mudado em 23/12/2026: fluxo criado. A estratégia aprovada pelo cliente é a que vai para a ficha.\n\nBloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Era o fluxo “Estratégia de conteúdo”. Saíram a Avaliação do cliente, a Alteração da estratégia e o Registrar a estratégia (decisão de 29/12 22h07).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "estrategia",
+      "compartilhado": [],
+      "criado_em": "2026-12-23T21:30:00.000Z",
+      "descricao": "A estratégia de conteúdo da marca, conferida por você e gravada na memória estratégica. O cliente não aprova a estratégia.",
+      "ligacoes": [],
+      "nome": "Estratégia de conteúdo",
+      "nos": [
+        {
+          "id": "estrategia",
+          "processo_id": "est_estrategia_conteudo"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "estrategia_aprovada"
+          ]
+        },
+        "precisa_de": [
+          "preparacao_feita"
+        ],
+        "tempo_estimado_dias": 3
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_estrategia",
+    "updatedAt": "2026-12-30T01:54:53.803993Z",
+    "version": 3
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Receita “Marketing da InovaClínicas”, a cada 3 meses.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "estrategia",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "A estratégia de marketing da InovaClínicas, aprovada por você e gravada na memória estratégica (parte “estratégia de marketing”).",
+      "ligacoes": [],
+      "nome": "Estratégia da agência",
+      "nos": [
+        {
+          "id": "estrategia",
+          "processo_id": "mkt_estrategia_agencia"
+        }
+      ],
+      "recebe": [],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "estrategia_da_agencia"
+          ]
+        },
+        "comeca_quando": {
+          "dias_antes_do_prazo": 5
+        },
+        "precisa_de": [],
+        "tempo_estimado_dias": 3
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_estrategia_agencia",
+    "updatedAt": "2026-12-30T01:54:53.828617Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "ficha",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "No assunto InovaClínicas: cria a clínica fictícia de um caso novo, a partir do perfil que o Calendário pediu, e abre o caso.",
+      "ligacoes": [],
+      "nome": "Ficha do caso",
+      "nos": [
+        {
+          "id": "ficha",
+          "processo_id": "mkt_ficticio"
+        }
+      ],
+      "recebe": [
+        {
+          "chave": "perfil_do_caso",
+          "nome": "perfil do caso",
+          "obrigatoria": true,
+          "tipo": "json"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "caso_aberto"
+          ]
+        },
+        "observacoes": "Começa quando o Calendário põe o caso na lista. Abre o caso com Abrir o cliente, Entrada sem identidade, as receitas dos serviços (sem “Publicação”) e as Peças do caso.",
+        "precisa_de": [],
+        "tempo_estimado_dias": 1
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_ficha_caso",
+    "updatedAt": "2026-12-30T01:54:53.783752Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "template",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Escolher template, criar a grade com os posts aprovados de um caso, avaliação (você) e alteração de arte, se pedir.",
+      "ligacoes": [
+        {
+          "de": "template",
+          "folga_dias": 0,
+          "para": "criar",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "criar",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.arquivo_da_peca}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Grade de social media",
+      "nos": [
+        {
+          "id": "template",
+          "processo_id": "esc_template"
+        },
+        {
+          "id": "criar",
+          "processo_id": "mkt_grade"
+        },
+        {
+          "avalia": "criar",
+          "id": "avaliar",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "criar"
+        },
+        {
+          "id": "alterar_pontual",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "criar"
+        }
+      ],
+      "recebe": [],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "grade_aprovada"
+          ]
+        },
+        "chega_de_outro_assunto": [
+          "posts_do_caso_aprovados"
+        ],
+        "observacoes": "Espera todos os posts aprovados do caso. A publicação vem pela Publicação do mês da InovaClínicas. Miolo depois (ata 55).",
+        "precisa_de": [],
+        "tempo_estimado_dias": 1
+      }
+    },
+    "id": "fx_grade",
+    "updatedAt": "2026-12-30T01:54:53.84123Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Saiu do fluxo “Onboarding e serviços”. Receita “Identidade visual”.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "pesquisa",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Pesquisa e direções, desenvolvimento e manual, avaliação do cliente, sistema visual para o digital e a identidade aprovada na memória da marca, com uma aprovação só.",
+      "ligacoes": [
+        {
+          "de": "pesquisa",
+          "folga_dias": 0,
+          "para": "dev",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "dev",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.identidade_visual}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "digital",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_pontual",
+          "folga_dias": 0,
+          "para": "digital",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "digital",
+          "folga_dias": 0,
+          "para": "registrar",
+          "passa": "mudancas: identidade aprovada ({{aprovada.dev.identidade_visual}}) e sistema digital ({{de.sistema_visual_digital}})\norigem: Identidade visual aprovada",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Identidade visual",
+      "nos": [
+        {
+          "id": "pesquisa",
+          "processo_id": "sv_iv"
+        },
+        {
+          "id": "dev",
+          "processo_id": "op_iv_desenvolvimento"
+        },
+        {
+          "avalia": "dev",
+          "id": "avaliar",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar",
+          "processo_id": "cl_alteracao_iv",
+          "versao_de": "dev"
+        },
+        {
+          "id": "alterar_pontual",
+          "processo_id": "cl_alteracao_iv",
+          "versao_de": "dev"
+        },
+        {
+          "id": "digital",
+          "processo_id": "op_sistema_digital"
+        },
+        {
+          "id": "registrar",
+          "processo_id": "ent_registrar"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "identidade_aprovada"
+          ]
+        },
+        "precisa_de": [
+          "preparacao_feita"
+        ],
+        "tempo_estimado_dias": 8
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_identidade",
+    "updatedAt": "2026-12-30T01:54:53.79623Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "template",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Escolher template, post estático, avaliação do cliente e alteração de arte, se pedir. Termina no post aprovado. O mesmo bloco para cliente real, caso fictício e InovaClínicas.",
+      "ligacoes": [
+        {
+          "de": "template",
+          "folga_dias": 0,
+          "para": "post",
+          "passa": "template: {{de.template}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "post",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.arquivos_do_post}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Lego de post",
+      "nos": [
+        {
+          "id": "template",
+          "processo_id": "esc_template"
+        },
+        {
+          "id": "post",
+          "processo_id": "op_post_estatico"
+        },
+        {
+          "avalia": "post",
+          "id": "avaliar",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "post"
+        },
+        {
+          "id": "alterar_pontual",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "post"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        },
+        {
+          "chave": "item",
+          "nome": "item da agenda ou do calendário",
+          "obrigatoria": true,
+          "tipo": "json"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "post_aprovado"
+          ]
+        },
+        "observacoes": "Não põe publicação na lista: o que vem depois do post depende da combinação (decisão de 29/12 22h02). Já preparado para trocar o miolo pelo formato do item; no MVP só Post estático.",
+        "precisa_de": [],
+        "tempo_estimado_dias": 2
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_lego_post",
+    "updatedAt": "2026-12-30T01:54:53.816483Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "template",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Escolher template, criar o mockup com a identidade aprovada de um caso, avaliação (você) e alteração de arte, se pedir.",
+      "ligacoes": [
+        {
+          "de": "template",
+          "folga_dias": 0,
+          "para": "criar",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "criar",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.arquivo_da_peca}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar",
+          "folga_dias": 0,
+          "para": "avaliar",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar",
+          "folga_dias": 0,
+          "para": "alterar_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Mockup de identidade",
+      "nos": [
+        {
+          "id": "template",
+          "processo_id": "esc_template"
+        },
+        {
+          "id": "criar",
+          "processo_id": "mkt_mockup"
+        },
+        {
+          "avalia": "criar",
+          "id": "avaliar",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "criar"
+        },
+        {
+          "id": "alterar_pontual",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "criar"
+        }
+      ],
+      "recebe": [],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "mockup_aprovado"
+          ]
+        },
+        "chega_de_outro_assunto": [
+          "identidade_do_caso_aprovada"
+        ],
+        "observacoes": "Espera a identidade aprovada do caso. A publicação vem pela Publicação do mês da InovaClínicas. Miolo depois (ata 55).",
+        "precisa_de": [],
+        "tempo_estimado_dias": 1
+      }
+    },
+    "id": "fx_mockup",
+    "updatedAt": "2026-12-30T01:54:53.847617Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Receita “Contrato”.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "onboarding",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "A cada contrato: a subpasta do contrato, a conferência dos serviços e a lista dos serviços (e, no primeiro contrato, o bloco de entrada).",
+      "ligacoes": [],
+      "nome": "Onboarding",
+      "nos": [
+        {
+          "id": "onboarding",
+          "processo_id": "op_onboarding"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        },
+        {
+          "chave": "contrato",
+          "nome": "contrato",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "contrato_conferido"
+          ]
+        },
+        "observacoes": "O Onboarding aplica as receitas dos serviços confirmados no mesmo contrato e, no primeiro contrato, põe na lista a Entrada com identidade ou a Entrada sem identidade, pela resposta do Abrir o cliente.",
+        "precisa_de": [
+          "cliente_aberto"
+        ],
+        "tempo_estimado_dias": 1
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_onboarding",
+    "updatedAt": "2026-12-30T01:54:53.762313Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): fluxo criado para ligar a peça à Avaliação do cliente.\n\nBloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Só trocou o nome de fluxo para bloco; sem regras por enquanto (paralelo).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "peca",
+      "compartilhado": [],
+      "criado_em": "2026-12-23T07:40:00.000Z",
+      "descricao": "A peça, a avaliação do cliente e as alterações até aprovar.",
+      "ligacoes": [
+        {
+          "de": "peca",
+          "folga_dias": 0,
+          "para": "avaliar_peca",
+          "passa": "peca: {{de.arquivo_da_peca}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_peca",
+          "folga_dias": 0,
+          "para": "alterar_peca",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_peca",
+          "folga_dias": 0,
+          "para": "avaliar_peca",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_peca",
+          "folga_dias": 0,
+          "para": "alterar_peca_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Peça gráfica avulsa",
+      "nos": [
+        {
+          "id": "peca",
+          "processo_id": "op_peca_avulsa"
+        },
+        {
+          "avalia": "peca",
+          "id": "avaliar_peca",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_peca",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "peca"
+        },
+        {
+          "id": "alterar_peca_pontual",
+          "processo_id": "cl_alteracao_arte",
+          "versao_de": "peca"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": false,
+          "tipo": "referencia"
+        }
+      ]
+    },
+    "id": "fx_peca_avulsa",
+    "updatedAt": "2026-12-30T01:54:53.878783Z",
+    "version": 3
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "apontar",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "No caso fictício: apontar as peças que valem virar asset e entrar no Acervo de uso.",
+      "ligacoes": [
+        {
+          "de": "apontar",
+          "folga_dias": 0,
+          "para": "entrar",
+          "para_cada": "{{de.pecas_aprovadas}}",
+          "passa": "peca: {{cada}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Peças do caso",
+      "nos": [
+        {
+          "id": "apontar",
+          "processo_id": "ac_pecas_caso"
+        },
+        {
+          "id": "entrar",
+          "processo_id": "ac_entrar_uso"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "pecas_do_caso_no_acervo"
+          ]
+        },
+        "comeca_quando": {
+          "fim_do_fluxo": true
+        },
+        "observacoes": "Começa depois de todos os outros itens do caso.",
+        "precisa_de": [],
+        "tempo_estimado_dias": 1
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_pecas_caso",
+    "updatedAt": "2026-12-30T01:54:53.866513Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Saiu do fluxo “Onboarding e serviços”.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "preparacao",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "O questionário do serviço, o escopo e o que o cliente já tem, mandado para a memória.",
+      "ligacoes": [
+        {
+          "de": "preparacao",
+          "folga_dias": 0,
+          "para": "registrar",
+          "passa": "mudancas: {{entrega.preparacao.mudancas_para_a_memoria}}\norigem: Preparação do serviço (só se houver mudança)",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Preparação do serviço",
+      "nos": [
+        {
+          "id": "preparacao",
+          "processo_id": "sv_comum"
+        },
+        {
+          "id": "registrar",
+          "processo_id": "ent_registrar"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "preparacao_feita"
+          ]
+        },
+        "observacoes": "Refeito a cada contrato (o Onboarding pede para refazer).",
+        "precisa_de": [
+          "marca_entendida"
+        ],
+        "tempo_estimado_dias": 2
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_preparacao",
+    "updatedAt": "2026-12-30T01:54:53.789617Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Decisão de 29/12 21h16–21h19 e 22h02.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "publicar",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Um Publicar e registrar para cada post aprovado do mês, cada um com a data do seu post; você posta no dia.",
+      "ligacoes": [],
+      "nome": "Publicação do mês",
+      "nos": [
+        {
+          "id": "publicar",
+          "processo_id": "op_publicar"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "mes_publicado"
+          ]
+        },
+        "observacoes": "Só na combinação do cliente real e da InovaClínicas (receita “Publicação”). Prazo no último post do mês.",
+        "precisa_de": [
+          "conteudo_do_mes_aprovado"
+        ],
+        "tempo_estimado_dias": 20
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_publicacao",
+    "updatedAt": "2026-12-30T01:54:53.82275Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "registrar",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Registrar o asset e priorizar a fila. Termina com o asset na fila, esperando a vez.",
+      "ligacoes": [
+        {
+          "de": "registrar",
+          "folga_dias": 0,
+          "para": "priorizar",
+          "passa": "ficha_de_registro: {{de.ficha_de_registro}}\ncategoria: {{de.categoria}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Registro",
+      "nos": [
+        {
+          "id": "registrar",
+          "processo_id": "ac_registrar"
+        },
+        {
+          "id": "priorizar",
+          "processo_id": "ac_priorizar"
+        }
+      ],
+      "recebe": [
+        {
+          "chave": "asset",
+          "nome": "asset",
+          "obrigatoria": true,
+          "tipo": "json"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "asset_na_fila"
+          ],
+          "itens": [
+            {
+              "bloco": "fx_reproducao",
+              "passa": "asset e ficha de registro",
+              "prioridade": "{{de.prioridade}}"
+            }
+          ]
+        },
+        "observacoes": "Você começa quando chegam assets.",
+        "precisa_de": [],
+        "tempo_estimado_dias": 1
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_registro",
+    "updatedAt": "2026-12-30T01:54:53.854053Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus).",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "reproduzir",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "Reproduzir o asset, teste de fidelidade e entrar no Acervo de uso.",
+      "ligacoes": [
+        {
+          "de": "reproduzir",
+          "folga_dias": 0,
+          "para": "fidelidade",
+          "passa": "reproducao: {{de.reproducao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "fidelidade",
+          "folga_dias": 0,
+          "para": "entrar",
+          "passa": "peca: {{entrega.reproduzir.reproducao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Reprodução",
+      "nos": [
+        {
+          "id": "reproduzir",
+          "processo_id": "ac_reproduzir"
+        },
+        {
+          "id": "fidelidade",
+          "processo_id": "ac_fidelidade"
+        },
+        {
+          "id": "entrar",
+          "processo_id": "ac_entrar_uso"
+        }
+      ],
+      "recebe": [
+        {
+          "chave": "asset",
+          "nome": "asset",
+          "obrigatoria": true,
+          "tipo": "json"
+        },
+        {
+          "chave": "ficha_de_registro",
+          "nome": "ficha de registro",
+          "obrigatoria": true,
+          "tipo": "texto_longo"
+        }
+      ],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "asset_no_acervo"
+          ]
+        },
+        "comeca_quando": {
+          "no_maximo_em_andamento": 1,
+          "por": "categoria"
+        },
+        "observacoes": "Uma reprodução por categoria de cada vez, na ordem da prioridade.",
+        "precisa_de": [],
+        "tempo_estimado_dias": 3
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_reproducao",
+    "updatedAt": "2026-12-30T01:54:53.860038Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Receita “Acervo”, a cada 3 meses.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "revisao",
+      "compartilhado": [],
+      "criado_em": "2026-12-30T02:00:00.000Z",
+      "descricao": "A cada 3 meses: propor o que aposentar e você aprova.",
+      "ligacoes": [],
+      "nome": "Revisão do acervo",
+      "nos": [
+        {
+          "id": "revisao",
+          "processo_id": "ac_revisao"
+        }
+      ],
+      "recebe": [],
+      "regras": {
+        "ao_terminar_grava": {
+          "fatos": [
+            "acervo_revisado"
+          ]
+        },
+        "comeca_quando": {
+          "dias_antes_do_prazo": 3
+        },
+        "precisa_de": [],
+        "tempo_estimado_dias": 2
+      },
+      "tags": [
+        "tg_prod_jan"
+      ]
+    },
+    "id": "fx_revisao_acervo",
+    "updatedAt": "2026-12-30T01:54:53.872487Z",
+    "version": 1
+  },
+  {
+    "data": {
+      "anotacoes": "Conversão para o formato do m-hbos 2.0 (23/12/2026): montado a partir das ligações que estavam gravadas em cada processo. Hoje, terminada a Preparação, começam todos os serviços; quem decide quais serviços entram é a etapa 'Conferir os processos de cada serviço' do Onboarding.\n\nMudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): a Identidade visual, a Landing page, o Site e o roteiro do vídeo passam pela Avaliação do cliente; mudança pedida vira a alteração de cada um e volta para a Avaliação. O que vinha depois deles agora vem depois do “aprovado”.\n\nBloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Só trocou o nome. Fica sem regras, como referência de papelaria, site, landing page e vídeo até cada um ser trabalhado. A entrada e a identidade dele foram substituídas pelos blocos novos, e o centralizador não usa este.",
+      "atualizado_em": "2026-12-30T02:00:00.000Z",
+      "comeca_em": "onboarding",
+      "compartilhado": [],
+      "criado_em": "2026-12-23T03:00:00.000Z",
+      "descricao": "Do pagamento confirmado aos serviços contratados.",
+      "ligacoes": [
+        {
+          "de": "onboarding",
+          "folga_dias": 0,
+          "para": "preparacao",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "preparacao",
+          "folga_dias": 0,
+          "para": "iv",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "iv",
+          "folga_dias": 0,
+          "para": "iv_dev",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "preparacao",
+          "folga_dias": 0,
+          "para": "landing",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "preparacao",
+          "folga_dias": 0,
+          "para": "site",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "preparacao",
+          "folga_dias": 0,
+          "para": "video",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "captacao",
+          "folga_dias": 0,
+          "para": "video_a",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "iv_dev",
+          "folga_dias": 0,
+          "para": "avaliar_iv",
+          "passa": "peca: {{de.identidade_visual}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_iv",
+          "folga_dias": 0,
+          "para": "alterar_iv",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_iv",
+          "folga_dias": 0,
+          "para": "avaliar_iv",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_iv",
+          "folga_dias": 0,
+          "para": "extrair",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_iv",
+          "folga_dias": 0,
+          "para": "papelaria",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "landing",
+          "folga_dias": 0,
+          "para": "avaliar_landing",
+          "passa": "peca: (a página pronta)",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_landing",
+          "folga_dias": 0,
+          "para": "alterar_landing",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_landing",
+          "folga_dias": 0,
+          "para": "avaliar_landing",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_landing",
+          "folga_dias": 0,
+          "para": "publicar_landing",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "site",
+          "folga_dias": 0,
+          "para": "avaliar_site",
+          "passa": "peca: (a página pronta)",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_site",
+          "folga_dias": 0,
+          "para": "alterar_site",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_site",
+          "folga_dias": 0,
+          "para": "avaliar_site",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_site",
+          "folga_dias": 0,
+          "para": "publicar_site",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "video",
+          "folga_dias": 0,
+          "para": "avaliar_roteiro",
+          "passa": "peca: (o roteiro)",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_roteiro",
+          "folga_dias": 0,
+          "para": "alterar_roteiro",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_maior",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_roteiro",
+          "folga_dias": 0,
+          "para": "avaliar_roteiro",
+          "passa": "peca: {{de.nova_versao}}",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_roteiro",
+          "folga_dias": 0,
+          "para": "captacao",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_roteiro",
+          "folga_dias": 0,
+          "para": "video_b",
+          "resultado": "aprovado",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_iv",
+          "folga_dias": 0,
+          "para": "alterar_iv_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_iv_pontual",
+          "folga_dias": 0,
+          "para": "extrair",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_iv_pontual",
+          "folga_dias": 0,
+          "para": "papelaria",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_landing",
+          "folga_dias": 0,
+          "para": "alterar_landing_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_landing_pontual",
+          "folga_dias": 0,
+          "para": "publicar_landing",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_site",
+          "folga_dias": 0,
+          "para": "alterar_site_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_site_pontual",
+          "folga_dias": 0,
+          "para": "publicar_site",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "avaliar_roteiro",
+          "folga_dias": 0,
+          "para": "alterar_roteiro_pontual",
+          "passa": "pedido: {{de.comentario}}",
+          "resultado": "alteracao_pontual",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_roteiro_pontual",
+          "folga_dias": 0,
+          "para": "captacao",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        },
+        {
+          "de": "alterar_roteiro_pontual",
+          "folga_dias": 0,
+          "para": "video_b",
+          "resultado": "pronto",
+          "tipo": "termino_inicio"
+        }
+      ],
+      "nome": "Serviços do cliente (antigo)",
+      "nos": [
+        {
+          "id": "onboarding",
+          "processo_id": "op_onboarding"
+        },
+        {
+          "id": "preparacao",
+          "processo_id": "sv_comum"
+        },
+        {
+          "id": "iv",
+          "processo_id": "sv_iv"
+        },
+        {
+          "id": "iv_dev",
+          "processo_id": "op_iv_desenvolvimento"
+        },
+        {
+          "id": "extrair",
+          "processo_id": "op_extrair_sistema"
+        },
+        {
+          "id": "papelaria",
+          "processo_id": "sv_papelaria"
+        },
+        {
+          "id": "landing",
+          "processo_id": "op_landing"
+        },
+        {
+          "id": "site",
+          "processo_id": "sv_sites"
+        },
+        {
+          "id": "video",
+          "processo_id": "sv_video"
+        },
+        {
+          "id": "captacao",
+          "processo_id": "op_captacao_video"
+        },
+        {
+          "id": "video_a",
+          "processo_id": "sv_video_a"
+        },
+        {
+          "id": "video_b",
+          "processo_id": "sv_video_b"
+        },
+        {
+          "avalia": "iv_dev",
+          "id": "avaliar_iv",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_iv",
+          "processo_id": "cl_alteracao_iv",
+          "versao_de": "iv_dev"
+        },
+        {
+          "id": "publicar_landing",
+          "processo_id": "cl_publicar_pagina"
+        },
+        {
+          "id": "publicar_site",
+          "processo_id": "cl_publicar_pagina"
+        },
+        {
+          "avalia": "landing",
+          "id": "avaliar_landing",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_landing",
+          "processo_id": "cl_alteracao_pagina",
+          "versao_de": "landing"
+        },
+        {
+          "avalia": "site",
+          "id": "avaliar_site",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_site",
+          "processo_id": "cl_alteracao_pagina",
+          "versao_de": "site"
+        },
+        {
+          "avalia": "video",
+          "id": "avaliar_roteiro",
+          "processo_id": "cl_avaliacao"
+        },
+        {
+          "id": "alterar_roteiro",
+          "processo_id": "cl_alteracao_roteiro",
+          "versao_de": "video"
+        },
+        {
+          "id": "alterar_iv_pontual",
+          "processo_id": "cl_alteracao_iv",
+          "versao_de": "iv_dev"
+        },
+        {
+          "id": "alterar_landing_pontual",
+          "processo_id": "cl_alteracao_pagina",
+          "versao_de": "landing"
+        },
+        {
+          "id": "alterar_site_pontual",
+          "processo_id": "cl_alteracao_pagina",
+          "versao_de": "site"
+        },
+        {
+          "id": "alterar_roteiro_pontual",
+          "processo_id": "cl_alteracao_roteiro",
+          "versao_de": "video"
+        }
+      ],
+      "recebe": [
+        {
+          "assunto": true,
+          "chave": "cliente",
+          "nome": "cliente",
+          "obrigatoria": true,
+          "tipo": "referencia"
+        }
+      ]
+    },
+    "id": "fx_servicos",
+    "updatedAt": "2026-12-30T01:54:53.885651Z",
+    "version": 4
+  }
+]

@@ -6,30 +6,33 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Lista classificada do InovaClínicas (18/12/2026)
-- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-23T03:00:00.000Z
+- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
-**Descrição:** Lê as peças aprovadas do cliente no Figma e registra fonte, cores, logo, grid e efeitos na ficha. Só lê o que existe; não cria. Uma vez por cliente.
+**Descrição:** Lê os arquivos da identidade que o cliente mandou no Questionário da marca (com identidade visual) e manda fonte, cores, logo, grid e efeitos para a memória da marca. Só lê o que existe; não cria.
 
 - **Recebe:**
   - marca (chave: marca, obrigatoria: não, tipo: referencia)
+  - arquivos da identidade (chave: arquivos_da_identidade, obrigatoria: não, tipo: arquivo)
 - **Resultados possíveis:** pronto
+- **Memória:** manda mudanças para a parte “memória da marca”
+- **Blocos:** Entrada com identidade, Serviços do cliente (antigo)
 
 ## Etapas (3)
 
-### t1 · Reunir as peças aprovadas do cliente
+### t1 · Reunir os arquivos da identidade
 
 - **Tipo:** Etapa
 - **Quem faz:** você (pessoa)
 - **Instruções:**
 
-  > Links do Figma ou arquivos das peças que o cliente já usa e aprovou.
+  > Parte dos arquivos que vieram no Questionário da marca (com identidade visual). Peça mais ao cliente só se faltar. Os Figmas são da agência, não do cliente.
 
+- **Recebe:**
+  - arquivos da identidade (chave: arquivos_da_identidade, de: recebe, valor: arquivos_da_identidade)
 - **Conexões:**
   - `{"acoes": ["ler"], "conexao": "marca", "grupo": "tabelas"}`
-- **Funções:**
-  - `{"funcao": "ficha_da_marca", "momento": "antes", "obrigatoria": true, "parametros": [{"nome": "marca", "origem": "do_processo", "valor": "{{recebe.marca}}"}], "quem_produz": "sv_iv", "se_vazio": "esperar", "traz": "identidade visual"}`
 
 ### t2 · Extrair o sistema visual
 
@@ -37,7 +40,7 @@
 - **Quem faz:** agente (IA)
 - **Instruções:**
 
-  > Fonte, cores, logo, grid e efeitos, a partir das peças. Grava na ficha, não só na pasta da skill.
+  > Fonte, cores, logo, grid e efeitos, a partir dos arquivos. Não grava na ficha: entrega para o Atualizar a memória da marca.
 
 - **Entrega:**
   - sistema visual (chave: sistema_visual, tipo: texto)
@@ -47,8 +50,6 @@
 - **Conexões:**
   - `{"acoes": [], "conexao": "figma", "grupo": "mcp"}`
   - `{"acoes": ["gravar"], "conexao": "sistema_visual", "grupo": "tabelas"}`
-- **Efeitos:**
-  - `{"campo": "(uso: base)", "faz": "gravar", "tabela": "sistema_visual", "valor": "sistema_visual"}`
 - **Anotações:**
 
   > — Skill desta etapa (rascunho de 19/12/2026, para criar depois) —
@@ -81,3 +82,7 @@
 Cliente que já tem identidade: aplicar à mão depois da Preparação do serviço. Quem precisa do sistema visual aponta para este processo quando ele falta.
 
 Conversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Identidade visual: desenvolvimento e manual [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.
+
+Alteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): parte dos arquivos do questionário com identidade; manda para a memória pelo Atualizar a memória da marca (decisão de 29/12 21h14 e 21h41).
+
+Fase 1 concluída em 29/12/2026.

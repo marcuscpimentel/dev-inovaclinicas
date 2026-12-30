@@ -6,13 +6,14 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** nenhuma
 - **Origem:** Lista classificada do InovaClínicas (18/12/2026)
 - **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-23T03:00:00.000Z
 
 **Descrição:** Gravação das pessoas falando, pela clínica ou por você, a partir do roteiro. Só o vídeo A precisa.
 
 - **Resultados possíveis:** pronto
+- **Blocos:** Serviços do cliente (antigo)
 
 ## Etapas (4)
 
