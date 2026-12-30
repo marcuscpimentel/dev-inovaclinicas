@@ -3,6 +3,7 @@
 > Cópia de segurança. A casa destes processos é o artefato "Processos da agência". Não edite aqui: mude no artefato e gere uma cópia nova.
 
 - **Código:** `fx_peca_avulsa`
+- **Tags:** nenhuma
 - **Começa em:** peca
 
 **Descrição:** A peça, a avaliação do cliente e as alterações até aprovar.
@@ -10,7 +11,11 @@
 - **Recebe:**
   - cliente (assunto: sim, chave: cliente, obrigatoria: não, tipo: referencia)
 
-## Processos do fluxo
+## Regras
+
+Sem regras por enquanto.
+
+## Processos do bloco
 
 - **peca:** Peça gráfica avulsa (`op_peca_avulsa`)
 - **avaliar_peca:** Avaliação do cliente (`cl_avaliacao`) — avalia: peca
@@ -27,3 +32,5 @@
 ## Anotações
 
 Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): fluxo criado para ligar a peça à Avaliação do cliente.
+
+Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Só trocou o nome de fluxo para bloco; sem regras por enquanto (paralelo).

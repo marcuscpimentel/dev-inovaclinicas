@@ -6,13 +6,14 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** nenhuma
 - **Origem:** inovaclinicas-processos.md (rascunho v1)
 - **Criado em:** 2026-12-17T17:50:00.000Z · **Atualizado em:** 2026-12-23T03:00:00.000Z
 
 **Descrição:** Fluxo de edição para vídeos organizacionais, sem fala.
 
 - **Resultados possíveis:** pronto
+- **Blocos:** Serviços do cliente (antigo)
 
 ## Etapas (5)
 

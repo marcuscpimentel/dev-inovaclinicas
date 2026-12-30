@@ -6,9 +6,9 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** etapa 1 (entrevista) em 23/12/2026
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa)
-- **Criado em:** 2026-12-23T21:45:00.000Z · **Atualizado em:** 2026-12-23T23:00:00.000Z
+- **Criado em:** 2026-12-23T21:45:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
 **Descrição:** Faz as correções que o cliente pediu na validação do entendimento.
 
@@ -17,6 +17,7 @@
   - versão anterior (chave: versao_anterior, obrigatoria: não, tipo: link)
 - **Resultados possíveis:** pronto
 - **entrega_de:** t1
+- **Blocos:** Entrada com identidade, Entrada sem identidade
 
 ## Etapas (2)
 
@@ -99,3 +100,5 @@ Erros de "mexeu no que não devia" apontados no ponto viram aprendizado da etapa
 ## Anotações do processo
 
 Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.
+
+Fase 1 concluída em 23/12/2026.

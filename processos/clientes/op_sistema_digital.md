@@ -6,15 +6,17 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Lista classificada do InovaClínicas (18/12/2026)
-- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-23T03:00:00.000Z
+- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
 **Descrição:** Completa a identidade para telas e redes: mais cores, tipos e componentes. Diferente da Extração, que só lê, e da Identidade visual, que cria a marca.
 
 - **Recebe:**
   - marca (chave: marca, obrigatoria: não, tipo: referencia)
 - **Resultados possíveis:** pronto
+- **Memória:** manda mudanças para a parte “memória da marca”; lê a parte “memória da marca”
+- **Blocos:** Identidade visual
 
 ## Etapas (5)
 
@@ -26,13 +28,13 @@
 
   > Compara o sistema visual com o que um site e as redes pedem: duas ou três cores não bastam para um site.
 
+- **Recebe:**
+  - memória da marca (chave: memoria_da_marca, de: context, valor: memoria_da_marca)
 - **Skills:**
   - Lacunas do sistema visual · a criar: Comparar o sistema visual com o que site e redes pedem.
 - **Contexto:** novo
 - **Conexões:**
   - `{"acoes": ["ler"], "conexao": "sistema_visual", "grupo": "tabelas"}`
-- **Funções:**
-  - `{"funcao": "sistema_visual_da_marca", "momento": "antes", "obrigatoria": true, "parametros": [{"nome": "marca", "origem": "do_processo", "valor": "{{recebe.marca}}"}], "quem_produz": "op_extrair_sistema", "se_vazio": "esperar", "traz": "sistema visual"}`
 - **Anotações:**
 
   > — Skill desta etapa (rascunho de 19/12/2026, para criar depois) —
@@ -97,17 +99,23 @@
   - Coerente com a identidade do cliente
   - Serve para site e para redes
 
-### t4 · Registrar na ficha
+### t4 · Mandar para a memória
 
 - **Tipo:** Etapa
 - **Quem faz:** você (pessoa)
+- **Instruções:**
+
+  > Manda o sistema visual digital aprovado para o Atualizar a memória da marca, sem gravar direto.
+
 - **Entrega:**
   - sistema visual digital (chave: sistema_visual_digital, tipo: texto)
 - **Conexões:**
   - `{"acoes": ["gravar"], "conexao": "sistema_visual", "grupo": "tabelas"}`
-- **Efeitos:**
-  - `{"campo": "(uso: digital)", "faz": "gravar", "tabela": "sistema_visual", "valor": "sistema_visual_digital"}`
 
 ## Anotações do processo
 
 Começa quando um site, landing page ou post precisa e a ficha não tem o sistema visual digital: o sistema indica este processo. Veio do artefato (Sites t3 e Social media t4).
+
+Alteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): “Registrar na ficha” virou “Mandar para a memória” (teste 7; decisão de 29/12 21h14).
+
+Fase 1 concluída em 29/12/2026.

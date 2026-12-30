@@ -6,18 +6,21 @@
 - **Setor:** Administrativo
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Lista classificada do InovaClínicas (18/12/2026)
-- **Criado em:** 2026-12-19T00:20:00.000Z · **Atualizado em:** 2026-12-23T21:30:00.000Z
+- **Criado em:** 2026-12-19T00:20:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
-**Descrição:** Define sobre o que a marca vai falar nas redes, em que formatos e como revezar ao longo do mês. Roda uma vez por marca e é revista quando precisa. Não produz posts.
+**Descrição:** Define sobre o que a marca vai falar nas redes, em que formatos e como revezar ao longo do mês. É trabalho interno: o cliente só dá informação na conversa consultiva e não aprova a estratégia. Grava a estratégia aprovada na memória estratégica. Não produz posts.
 
 - **Recebe:**
   - marca (chave: marca, obrigatoria: não, tipo: referencia)
+  - quem responde (chave: quem_responde, obrigatoria: não, tipo: opcao)
 - **Resultados possíveis:** pronto
-- **entrega_de:** t3
+- **entrega_de:** pA
+- **Memória:** grava a parte “estratégia de conteúdo (do cliente)”; lê a parte “memória da marca”
+- **Blocos:** Estratégia de conteúdo
 
-## Etapas (4)
+## Etapas (5)
 
 ### t1 · Levantar a marca e o que já foi feito
 
@@ -25,8 +28,10 @@
 - **Quem faz:** agente (IA)
 - **Instruções:**
 
-  > Posicionamento, público e tom de voz da ficha, mais as publicações recentes, se houver.
+  > Posicionamento, público e tom de voz, lidos na memória da marca, mais as publicações recentes, se houver.
 
+- **Recebe:**
+  - memória da marca (chave: memoria_da_marca, de: context, valor: memoria_da_marca)
 - **Entrega:**
   - resumo da marca (acrescentado: sim, chave: resumo_da_marca, tipo: texto)
 - **Skills:**
@@ -34,8 +39,6 @@
 - **Contexto:** novo
 - **Conexões:**
   - `{"acoes": ["ler"], "conexao": "marca", "grupo": "tabelas"}`
-- **Funções:**
-  - `{"funcao": "ficha_da_marca", "momento": "antes", "obrigatoria": true, "parametros": [{"nome": "marca", "origem": "do_processo", "valor": "{{recebe.marca}}"}], "quem_produz": "op_onboarding", "se_vazio": "esperar", "traz": "posicionamento, público"}`
 - **Anotações:**
 
   > — Skill desta etapa (rascunho de 19/12/2026, para criar depois) —
@@ -55,9 +58,10 @@
 
 - **Tipo:** Etapa
 - **Quem faz:** você (pessoa)
+- **Quem faz vem do cliente:** `quem_responde`
 - **Instruções:**
 
-  > O que a marca quer passar, objetivos nas redes, temas que quer e que não quer.
+  > O que a marca quer passar, objetivos nas redes, temas que quer e que não quer. Quem responde vem do cliente: no real, o cliente; no caso fictício, a IA, como a clínica, a partir da Ficha de cliente fictício.
 
 - **Entrega:**
   - notas da conversa (acrescentado: sim, chave: notas_da_conversa, tipo: texto)
@@ -115,16 +119,42 @@
 
 - **Tipo:** Ponto de ancoragem
 - **Quem faz:** você (pessoa)
+- **Instruções:**
+
+  > Confira a estratégia. Se reprovar, escolha de onde recomeça.
+
 - **Confere as etapas:** t3
 - **Itens a conferir:**
   - Tem a cara da marca
   - Está clara e fácil de seguir na agenda do mês
+- **Entrega:**
+  - estratégia aprovada (chave: estrategia_aprovada, tipo: texto_longo)
 - **Anotações:**
 
   > Mudado em 23/12/2026: era “Aprovar tipos e pilares” e “Aprovar as regras”. A aprovação do cliente saiu daqui: agora é a Avaliação do cliente, no fluxo Estratégia de conteúdo.
+
+### t4 · Gravar na memória estratégica
+
+- **Tipo:** Etapa
+- **Quem faz:** função automática
+- **Instruções:**
+
+  > Grava a estratégia aprovada na parte “estratégia de conteúdo” da memória estratégica, logo depois do ponto.
+
+- **Recebe:**
+  - estratégia aprovada (chave: estrategia_aprovada, de: etapa, valor: pA.estrategia_aprovada)
+- **Entrega:**
+  - estratégia gravada (chave: estrategia_de_conteudo, tipo: texto_longo)
+- **Função:** gravar
+- **Efeitos:**
+  - `{"faz": "gravar_context", "parte": "estrategia_de_conteudo", "valor": "estrategia_aprovada"}`
 
 ## Anotações do processo
 
 Antes: Preparação do serviço (cliente de social media) ou a marca da própria agência. Depois: Agenda mensal de conteúdos, que aponta para este processo quando falta a estratégia. O dono pode ser um cliente ou a agência; ficou na área Administrativo porque a página não tem área Estratégico (ok do Marcus, 19/12).
 
 Mudado em 23/12/2026: o processo termina na estratégia conferida por você. Depois vem a Avaliação do cliente; aprovada, a estratégia é registrada na ficha da marca (processo “Registrar a estratégia na ficha da marca”).
+
+Alteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): a estratégia não passa pela aprovação do cliente; termina no ponto “Conferir a estratégia” e grava na memória estratégica no próprio processo (decisão de 29/12 22h07); quem responde a conversa vem do cliente (decisão de 29/12 21h21).
+
+Fase 1 concluída em 29/12/2026.

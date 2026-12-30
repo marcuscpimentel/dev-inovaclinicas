@@ -6,16 +6,20 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Lista classificada do InovaClínicas (18/12/2026)
-- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-23T07:40:00.000Z
+- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
 **Descrição:** Post de uma imagem só: a mesma trilha do carrossel, sem roteiro; o texto vai quase todo para a legenda.
 
 - **Recebe:**
-  - marca (chave: marca, obrigatoria: não, tipo: referencia)
+  - cliente (assunto: sim, chave: cliente, obrigatoria: não, tipo: referencia)
+  - item da agenda ou do calendário (chave: item, obrigatoria: sim, tipo: json)
+  - template escolhido (chave: template, obrigatoria: não, tipo: json)
 - **Resultados possíveis:** pronto
 - **entrega_de:** t12
+- **Memória:** lê a parte “memória da marca”
+- **Blocos:** Lego de post
 
 ## Etapas (13)
 
@@ -25,14 +29,15 @@
 - **Quem faz:** agente (IA)
 - **Instruções:**
 
-  > Objetivo, público e mensagem do post de uma imagem, a partir do item da agenda e da ficha da marca.
+  > Objetivo, público e mensagem do post de uma imagem, a partir do item da agenda ou do calendário (assunto, pilar e objetivo, que já vêm da estratégia) e da memória da marca.
 
+- **Recebe:**
+  - memória da marca (chave: memoria_da_marca, de: context, valor: memoria_da_marca)
+  - item (chave: item, de: recebe, valor: item)
 - **Skills:**
   - Arte (/arte) · Skill Lab, a comprar: Transformar o item da agenda num briefing de peça claro.
 - **Conexões:**
   - `{"acoes": ["ler"], "conexao": "marca", "grupo": "tabelas"}`
-- **Funções:**
-  - `{"funcao": "ficha_da_marca", "momento": "antes", "obrigatoria": true, "parametros": [{"nome": "marca", "origem": "do_processo", "valor": "{{recebe.marca}}"}], "quem_produz": "op_onboarding", "se_vazio": "esperar", "traz": "tom de voz"}`
 - **Anotações:**
 
   > No harness, cada fase da trilha de arte é uma tarefa; o avanço automático do /arte não é usado, para a decisão ficar nos pontos.
@@ -56,15 +61,16 @@
 - **Quem faz:** agente (IA)
 - **Instruções:**
 
-  > Ficha da peça: composição, hierarquia, cores e imagens, dentro do sistema visual da marca.
+  > Ficha da peça: composição, hierarquia, cores e imagens, dentro do sistema visual da memória da marca. Parte do template escolhido, quando houver.
 
+- **Recebe:**
+  - memória da marca (chave: memoria_da_marca, de: context, valor: memoria_da_marca)
+  - template (chave: template, de: recebe, valor: template)
 - **Skills:**
   - Direção de arte · Skill Lab, a comprar: Escrever a ficha da peça: composição, hierarquia, cores e imagens.
 - **Contexto:** continua
 - **Conexões:**
   - `{"acoes": ["ler"], "conexao": "sistema_visual", "grupo": "tabelas"}`
-- **Funções:**
-  - `{"funcao": "sistema_visual_da_marca", "momento": "antes", "obrigatoria": true, "parametros": [{"nome": "marca", "origem": "do_processo", "valor": "{{recebe.marca}}"}], "quem_produz": "op_sistema_digital", "se_vazio": "esperar", "traz": "sistema visual digital"}`
 - **Anotações:**
 
   > — Skill desta etapa (rascunho de 19/12/2026, para criar depois) —
@@ -217,13 +223,13 @@
 
   > Monta a peça com o texto e as imagens, no sistema visual da marca.
 
+- **Recebe:**
+  - memória da marca (chave: memoria_da_marca, de: context, valor: memoria_da_marca)
 - **Skills:**
   - Montagem no Figma · Skill Lab, a comprar: Montar a peça no Figma com texto, imagens e sistema visual.
 - **Conexões:**
   - `{"acoes": [], "conexao": "figma", "grupo": "mcp"}`
   - `{"acoes": ["ler"], "conexao": "sistema_visual", "grupo": "tabelas"}`
-- **Funções:**
-  - `{"funcao": "sistema_visual_da_marca", "momento": "antes", "obrigatoria": true, "parametros": [{"nome": "marca", "origem": "do_processo", "valor": "{{recebe.marca}}"}], "quem_produz": "op_sistema_digital", "se_vazio": "esperar", "traz": "sistema visual digital"}`
 - **Anotações:**
 
   > Precisa do Figma Professional ou superior: no plano grátis o MCP do Figma só lê.
@@ -317,7 +323,8 @@
   > O entregável fica pronto; sem data, ele espera na reserva.
 
 - **Entrega:**
-  - arquivos do post (chave: arquivos_do_post, tipo: arquivo)
+  - arquivo do post (chave: arquivos_do_post, tipo: arquivo)
+  - legenda (chave: legenda, tipo: texto_longo)
 
 ## Anotações do processo
 
@@ -326,3 +333,7 @@ A Agenda mensal aplica um destes para cada entregável do mês nesse formato, de
 Conversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Agenda mensal de conteúdos (depois de pA) [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.
 
 Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): saíram daqui “Enviar ao cliente em lote” (Junto com os outros posts do mês, não post a post.); “Aprovação do cliente” [itens: Aprovado pelo cliente, Enviado em lote, não post a post]. O envio e a resposta do cliente agora são o processo “Avaliação do cliente”; mudança pedida vira “Alteração de arte”. O processo termina no post pronto.
+
+Alteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): recebe o item da agenda (teste 6) e o template; lê a memória da marca e tira a direção estratégica do item (decisão de 29/12 22h46); entrega o arquivo e a legenda.
+
+Fase 1 concluída em 29/12/2026.

@@ -1,8 +1,9 @@
-# Onboarding e serviços do cliente
+# Serviços do cliente (antigo)
 
 > Cópia de segurança. A casa destes processos é o artefato "Processos da agência". Não edite aqui: mude no artefato e gere uma cópia nova.
 
 - **Código:** `fx_servicos`
+- **Tags:** nenhuma
 - **Começa em:** onboarding
 
 **Descrição:** Do pagamento confirmado aos serviços contratados.
@@ -10,10 +11,13 @@
 - **Recebe:**
   - cliente (assunto: sim, chave: cliente, obrigatoria: sim, tipo: referencia)
 
-## Processos do fluxo
+## Regras
+
+Sem regras por enquanto.
+
+## Processos do bloco
 
 - **onboarding:** Onboarding de cliente (`op_onboarding`)
-- **pastas:** Preparar pastas e acessos internos (`adm_pastas_internas`)
 - **preparacao:** Preparação do serviço (comum a todos) (`sv_comum`)
 - **iv:** Identidade visual: pesquisa e direções (`sv_iv`)
 - **iv_dev:** Identidade visual: desenvolvimento e manual (`op_iv_desenvolvimento`)
@@ -42,7 +46,6 @@
 
 ## Ligações
 
-- `{"de": "onboarding", "folga_dias": 0, "para": "pastas", "resultado": "", "tipo": "inicio_inicio"}`
 - `{"de": "onboarding", "folga_dias": 0, "para": "preparacao", "resultado": "pronto", "tipo": "termino_inicio"}`
 - `{"de": "preparacao", "folga_dias": 0, "para": "iv", "resultado": "pronto", "tipo": "termino_inicio"}`
 - `{"de": "iv", "folga_dias": 0, "para": "iv_dev", "resultado": "pronto", "tipo": "termino_inicio"}`
@@ -84,3 +87,5 @@
 Conversão para o formato do m-hbos 2.0 (23/12/2026): montado a partir das ligações que estavam gravadas em cada processo. Hoje, terminada a Preparação, começam todos os serviços; quem decide quais serviços entram é a etapa 'Conferir os processos de cada serviço' do Onboarding.
 
 Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): a Identidade visual, a Landing page, o Site e o roteiro do vídeo passam pela Avaliação do cliente; mudança pedida vira a alteração de cada um e volta para a Avaliação. O que vinha depois deles agora vem depois do “aprovado”.
+
+Bloco (30/12/2026, frente 2, rascunho aprovado pelo Marcus). Só trocou o nome. Fica sem regras, como referência de papelaria, site, landing page e vídeo até cada um ser trabalhado. A entrada e a identidade dele foram substituídas pelos blocos novos, e o centralizador não usa este.

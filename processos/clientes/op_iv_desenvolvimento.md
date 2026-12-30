@@ -6,13 +6,15 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Lista classificada do InovaClínicas (18/12/2026)
-- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-23T07:40:00.000Z
+- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
 **Descrição:** Logo base, variações, templates, mini manual e entrega, a partir da direção já escolhida. Cria a marca.
 
 - **Resultados possíveis:** pronto
+- **Memória:** manda mudanças para a parte “memória da marca”
+- **Blocos:** Identidade visual, Serviços do cliente (antigo)
 
 ## Etapas (7)
 
@@ -122,12 +124,14 @@
 
 - **Tipo:** Etapa
 - **Quem faz:** você (pessoa)
+- **Instruções:**
+
+  > Entrega os arquivos da identidade (logo, variações, templates e mini manual). A identidade aprovada vai para a memória da marca pelo Atualizar a memória da marca, no fim do bloco Identidade visual.
+
 - **Entrega:**
-  - identidade visual (chave: identidade_visual, tipo: texto)
+  - identidade visual (chave: identidade_visual, tipo: arquivo)
 - **Conexões:**
   - `{"acoes": ["gravar"], "conexao": "marca", "grupo": "tabelas"}`
-- **Efeitos:**
-  - `{"campo": "identidade_visual_link", "faz": "gravar", "tabela": "marca", "valor": "identidade_visual"}`
 - **criterios:** `["Arquivos finais na pasta de entregas"]`
 - **Anotações:**
 
@@ -140,3 +144,7 @@ Parte 2 da Identidade visual, separada em 18/12. Depois: Extrair o sistema visua
 Conversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Identidade visual: pesquisa e direções [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.
 
 Mudado em 23/12/2026 (toda aprovação do cliente vira processo próprio): saíram daqui “Aprovação final” [itens: Cliente aprovou o manual e os arquivos, Arquivos finais na pasta de entregas]. A aprovação do cliente agora é a “Avaliação do cliente”; mudança pedida vira “Alteração da identidade visual”. O item “Arquivos finais na pasta de entregas” foi para a etapa “Entrega dos arquivos”.
+
+Alteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): entrega a identidade como arquivo (teste 4); não grava mais a ficha direto.
+
+Fase 1 concluída em 29/12/2026.

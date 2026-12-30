@@ -1,6 +1,19 @@
 [
   {
     "data": {
+      "campos_extra": [
+        {
+          "campo": "ficticio_ou_real",
+          "motivo": "Ficha única para real e fictício (ata 51; decisão de 29/12 21h41).",
+          "nome": "fictício ou real",
+          "opcoes": [
+            "real",
+            "fictício"
+          ],
+          "tabela": "cliente",
+          "tipo": "opcao"
+        }
+      ],
       "conexoes": [
         {
           "acoes": [],
@@ -34,6 +47,53 @@
         }
       ],
       "eventos_antigos": "Briefing respondido e Contrato assinado estavam na lista antiga de acontecimentos, sem processo usando.",
+      "memorias": [
+        {
+          "conteudo": "nome, logo, cores, fontes, tom de voz, posicionamento e o resto do entendimento",
+          "dono": "ent_registrar",
+          "mandam": [
+            "ent_entendimento",
+            "sv_comum",
+            "op_iv_desenvolvimento",
+            "op_sistema_digital",
+            "op_extrair_sistema",
+            "cl_avaliacao"
+          ],
+          "memoria": "Memória da marca (fixa)",
+          "nome": "memória da marca",
+          "parte": "memoria_da_marca",
+          "ponto": "Aprovar as mudanças na memória"
+        },
+        {
+          "anotacao": "O cliente não aprova a estratégia (decisão de 29/12 22h07).",
+          "conteudo": "sobre o que a marca fala nas redes, em que formatos e como reveza",
+          "dono": "est_estrategia_conteudo",
+          "mandam": [],
+          "memoria": "Memória estratégica (flexível)",
+          "nome": "estratégia de conteúdo (do cliente)",
+          "parte": "estrategia_de_conteudo",
+          "ponto": "Conferir a estratégia"
+        },
+        {
+          "conteudo": "o que a InovaClínicas vende, para quem, canais, padrões e mistura",
+          "dono": "mkt_estrategia_agencia",
+          "mandam": [],
+          "memoria": "Memória estratégica (flexível)",
+          "nome": "estratégia de marketing (da InovaClínicas)",
+          "parte": "estrategia_de_marketing",
+          "ponto": "Aprovar a estratégia"
+        },
+        {
+          "anotacao": "[Pendência] Sem dono no MVP; o Resumo mensal de métricas, quando as métricas voltarem (decisão de 29/12 21h19).",
+          "conteudo": "o que se aprende mês a mês com as métricas",
+          "dono": "",
+          "mandam": [],
+          "memoria": "Memória estratégica (flexível)",
+          "nome": "aprendizados do mês",
+          "parte": "aprendizados_do_mes",
+          "ponto": ""
+        }
+      ],
       "modelos": [
         "claude_leve",
         "claude_medio",
@@ -44,11 +104,24 @@
         "Clientes",
         "Marketing",
         "Comercial",
-        "Administrativo"
+        "Administrativo",
+        "Acervo"
+      ],
+      "tags": [
+        {
+          "descricao": "Passou pela entrevista e pelo levantamento de requisitos.",
+          "id": "tg_fase1",
+          "nome": "Fase 1 concluída"
+        },
+        {
+          "descricao": "Vai para a produção no próximo mês.",
+          "id": "tg_prod_jan",
+          "nome": "Produção janeiro"
+        }
       ]
     },
     "id": "geral",
-    "updatedAt": "2026-12-23T03:48:52.78724Z",
-    "version": 1
+    "updatedAt": "2026-12-30T01:55:39.67291Z",
+    "version": 2
   }
 ]

@@ -6,9 +6,9 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** etapa 1 (entrevista) em 23/12/2026
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa)
-- **Criado em:** 2026-12-23T21:45:00.000Z · **Atualizado em:** 2026-12-23T23:00:00.000Z
+- **Criado em:** 2026-12-23T21:45:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
 **Descrição:** Você com a IA transforma as respostas num entendimento claro da marca e prepara a apresentação para o cliente validar.
 
@@ -20,6 +20,8 @@
   - arquivos da identidade (chave: arquivos_da_identidade, obrigatoria: não, tipo: arquivo)
 - **Resultados possíveis:** pronto
 - **entrega_de:** t4
+- **Memória:** manda mudanças para a parte “memória da marca”
+- **Blocos:** Entrada com identidade, Entrada sem identidade
 
 ## Etapas (6)
 
@@ -354,3 +356,5 @@ O retorno dos clientes (o que entenderam mal, o que perguntaram) vira ajuste na 
 ## Anotações do processo
 
 Criado em 23/12/2026 (entrada do cliente, desenho combinado na conversa). Rascunho para você mexer e validar.
+
+Fase 1 concluída em 23/12/2026.

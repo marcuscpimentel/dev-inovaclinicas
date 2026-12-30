@@ -6,15 +6,17 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** inovaclinicas-processos.md (rascunho v1)
-- **Criado em:** 2026-12-17T17:50:00.000Z · **Atualizado em:** 2026-12-23T03:00:00.000Z
+- **Criado em:** 2026-12-17T17:50:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
 **Descrição:** Referências de cor e estilo e 2 ou 3 direções, até a direção escolhida. Usa o questionário da Preparação, sem repetir.
 
 - **Recebe:**
   - questionário do serviço (chave: questionario_do_servico, obrigatoria: sim, tipo: texto)
 - **Resultados possíveis:** pronto
+- **Memória:** lê a parte “memória da marca”
+- **Blocos:** Identidade visual, Serviços do cliente (antigo)
 
 ## Etapas (3)
 
@@ -28,6 +30,7 @@
 
 - **Recebe:**
   - questionário do serviço (chave: questionario_do_servico, de: recebe, valor: questionario_do_servico)
+  - memória da marca (chave: memoria_da_marca, de: context, valor: memoria_da_marca)
 - **Skills:**
   - Pesquisa de referências visuais · a criar: Juntar referências de cor e estilo a partir do briefing.
 - **Anotações:**
@@ -83,3 +86,7 @@
 Mudado pelo Claude em 18/12/2026 (montagem da lista classificada): dividido em dois. Este ficou com a pesquisa e as direções (t2, t3, pA); t4 a t8 foram para 'Identidade visual: desenvolvimento e manual'. Saiu o questionário (t1), que repetia o da Preparação.
 
 Conversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava ligado a: Preparação do serviço (comum a todos) [TI]. Agora isso está em Fluxos ou em Rotinas e gatilhos.
+
+Alteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): recebe o questionário do serviço da Preparação (teste 5) e lê a memória da marca.
+
+Fase 1 concluída em 29/12/2026.

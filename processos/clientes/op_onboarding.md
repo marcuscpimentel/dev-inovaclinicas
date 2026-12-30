@@ -6,105 +6,39 @@
 - **Setor:** Clientes
 - **Situação:** rascunhando
 - **Versão:** 1
-- **Revisão (caminho da frente 2):** ainda não passou pelo caminho de revisão
+- **Tags:** Fase 1 concluída, Produção janeiro
 - **Origem:** Lista classificada do InovaClínicas (18/12/2026)
-- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-23T03:00:00.000Z
+- **Criado em:** 2026-12-19T00:30:00.000Z · **Atualizado em:** 2026-12-30T02:00:00.000Z
 
-**Descrição:** Entrada de um cliente novo: pastas, briefing geral da clínica, projetos do contrato e os processos de cada serviço. Organiza outros processos (nível 1).
-
-- **Resultados possíveis:** pronto
-
-## Etapas (6)
-
-### t1 · Conferir as pastas do cliente no Drive
-
-- **Tipo:** Etapa
-- **Quem faz:** você (pessoa)
-- **Instruções:**
-
-  > O sistema cria a estrutura de pastas pelo modelo; aqui você confere e guarda o link.
-
-- **Entrega:**
-  - pasta do cliente (chave: pasta_do_cliente, tipo: link)
-- **Conexões:**
-  - `{"acoes": [], "conexao": "drive", "grupo": "arquivos"}`
-- **Anotações:**
-
-  > Ferramenta na versão anterior: Google Drive
-
-### t2 · Enviar o briefing geral e receber as respostas
-
-- **Tipo:** Etapa
-- **Quem faz:** você (pessoa)
-- **Instruções:**
-
-  > Sobre a clínica como um todo: objetivos, público, concorrentes, o que gosta e o que não gosta. O questionário de cada serviço fica na Preparação do serviço.
-
-- **Entrega:**
-  - respostas do briefing (acrescentado: sim, chave: respostas_do_briefing, tipo: texto)
-- **Skills:**
-  - Briefing e ficha · a criar: Montar o questionário e resumir as respostas nos campos da ficha.
-- **Anotações:**
-
-  > — Skill desta etapa (rascunho de 19/12/2026, para criar depois) —
-  > SKILL Briefing e ficha (a criar)
-  > Objetivo: Montar o questionário e resumir as respostas nos campos da ficha.
-  > Papel: Entrevistador: transforma respostas soltas em ficha organizada.
-  > Lê do banco: Respostas do cliente; ficha atual.
-  > Pode: Montar perguntas; resumir respostas.
-  > Não pode: Inventar dado que o cliente não disse.
-  > Roteiro: 1) Montar o questionário (só o que falta na ficha). 2) Ler as respostas. 3) Resumir em público, posicionamento, tom de voz e objetivos.
-  > Para quando: Resposta ambígua: anota a dúvida para o ponto.
-  > Pronto se: Cada campo com a resposta de onde saiu.
-  > Grava no banco: Campos da ficha.
-  > Contexto: novo
-
-### t3 · Resumir o briefing na ficha do cliente
-
-- **Tipo:** Etapa
-- **Quem faz:** agente (IA)
-- **Instruções:**
-
-  > Resume as respostas nos campos da ficha.
+**Descrição:** Roda a cada contrato, depois do pagamento. Cria a subpasta do contrato, confere o contrato e põe os serviços contratados na lista do cliente. Pastas gerais, briefing e ficha saíram: o Abrir o cliente e o bloco de entrada fazem isso.
 
 - **Recebe:**
-  - respostas do briefing (chave: respostas_do_briefing, de: etapa, valor: t2.respostas_do_briefing)
+  - cliente (assunto: sim, chave: cliente, obrigatoria: sim, tipo: referencia)
+  - contrato (chave: contrato, obrigatoria: sim, tipo: referencia)
+- **Resultados possíveis:** pronto
+- **entrega_de:** t5
+- **Blocos:** Onboarding, Serviços do cliente (antigo)
+
+## Etapas (4)
+
+### t1 · Criar a subpasta do contrato
+
+- **Tipo:** Etapa
+- **Quem faz:** função automática
+- **Instruções:**
+
+  > Cria a subpasta do contrato dentro da pasta do cliente. Ex.: “Dra. Ana / Contrato 2 - Site”.
+
+- **Recebe:**
+  - cliente (chave: cliente, de: recebe, valor: cliente)
+  - contrato (chave: contrato, de: recebe, valor: contrato)
 - **Entrega:**
-  - público (chave: publico, tipo: texto)
-  - posicionamento (chave: posicionamento, tipo: texto)
-  - tom de voz (chave: tom_de_voz, tipo: texto)
-- **Skills:**
-  - Briefing e ficha · a criar: Montar o questionário e resumir as respostas nos campos da ficha.
-- **Contexto:** novo
+  - pasta do contrato (chave: pasta_do_contrato, tipo: link)
 - **Conexões:**
-  - `{"acoes": ["gravar"], "conexao": "marca", "grupo": "tabelas"}`
-- **Efeitos:**
-  - `{"campo": "publico", "faz": "gravar", "tabela": "marca", "valor": "publico"}`
-  - `{"campo": "posicionamento", "faz": "gravar", "tabela": "marca", "valor": "posicionamento"}`
-  - `{"campo": "tom_de_voz", "faz": "gravar", "tabela": "marca", "valor": "tom_de_voz"}`
-- **Anotações:**
-
-  > — Skill desta etapa (rascunho de 19/12/2026, para criar depois) —
-  > SKILL Briefing e ficha (a criar)
-  > Objetivo: Montar o questionário e resumir as respostas nos campos da ficha.
-  > Papel: Entrevistador: transforma respostas soltas em ficha organizada.
-  > Lê do banco: Respostas do cliente; ficha atual.
-  > Pode: Montar perguntas; resumir respostas.
-  > Não pode: Inventar dado que o cliente não disse.
-  > Roteiro: 1) Montar o questionário (só o que falta na ficha). 2) Ler as respostas. 3) Resumir em público, posicionamento, tom de voz e objetivos.
-  > Para quando: Resposta ambígua: anota a dúvida para o ponto.
-  > Pronto se: Cada campo com a resposta de onde saiu.
-  > Grava no banco: Campos da ficha.
-  > Contexto: novo
-
-### pA · Ficha do cliente conferida
-
-- **Tipo:** Ponto de ancoragem
-- **Quem faz:** você (pessoa)
-- **Confere as etapas:** t3
-- **Itens a conferir:**
-  - O resumo bate com as respostas do cliente
-  - Público, posicionamento e tom de voz preenchidos
+  - `{"acoes": ["criar_pasta"], "conexao": "drive", "grupo": "arquivos"}`
+- **Função:** criar_pastas
+- **Funções:**
+  - `{"funcao": "criar_pastas", "momento": "durante", "obrigatoria": true, "parametros": [{"nome": "modelo", "origem": "fixo", "valor": "pasta do contrato"}, {"nome": "dentro_de", "origem": "do_processo", "valor": "{{recebe.cliente}}"}, {"nome": "contrato", "origem": "do_processo", "valor": "{{recebe.contrato}}"}], "se_vazio": "avisar"}`
 
 ### t4 · Conferir os projetos do contrato
 
@@ -112,20 +46,49 @@
 - **Quem faz:** você (pessoa)
 - **Instruções:**
 
-  > O sistema cria um projeto por item do contrato; aqui você confere.
+  > Confira que cada item do contrato corresponde a um serviço com receita (Identidade visual, Social media e os outros). O que não tiver receita fica anotado para você decidir.
 
+- **Entrega:**
+  - serviços do contrato (chave: servicos_do_contrato, tipo: lista)
 
-### t5 · Conferir os processos de cada serviço
+### pA · Conferir os serviços do contrato
 
-- **Tipo:** Etapa
+- **Tipo:** Ponto de ancoragem
 - **Quem faz:** você (pessoa)
 - **Instruções:**
 
-  > O sistema aplica o processo de cada serviço do contrato; aqui você confere se faltou algum.
+  > Confirme a lista de serviços que vão entrar neste contrato. No primeiro contrato, confira também qual bloco de entrada vai começar, pela resposta do Abrir o cliente.
 
+- **Confere as etapas:** t4
+- **Itens a conferir:**
+  - Subpasta do contrato criada
+  - Cada item do contrato tem o seu serviço
+  - Nada contratado ficou de fora
+- **Entrega:**
+  - serviços confirmados (chave: servicos_confirmados, tipo: lista)
+
+### t5 · Pôr os serviços na lista
+
+- **Tipo:** Etapa
+- **Quem faz:** função automática
+- **Instruções:**
+
+  > Aplica a receita de cada serviço confirmado neste contrato, com a Preparação do serviço refeita neste contrato. Com Social media, aplica também a receita “Publicação”, porque é cliente real. No primeiro contrato, põe também na lista o bloco de entrada que a resposta do Abrir o cliente escolheu.
+
+- **Recebe:**
+  - serviços confirmados (chave: servicos_confirmados, de: etapa, valor: pA.servicos_confirmados)
+- **Entrega:**
+  - itens postos na lista (chave: itens_na_lista, tipo: lista)
+- **Função:** aplicar_receita
+- **Efeitos:**
+  - `{"campo": "um por serviço confirmado", "faz": "aplicar_receita", "tabela": "receita", "valor": "servicos_confirmados"}`
 
 ## Anotações do processo
 
 Começa quando a 1ª parcela é paga (acontecimento 'Pagamento confirmado'). Antes: Revisar e ativar o contrato. O lado interno é 'Preparar pastas e acessos internos' (categoria Administrativo, início → início). Na Proposta de parceria não há pagamento: aplicar à mão.
 
 Conversão para o formato do m-hbos 2.0 (23/12/2026): na versão anterior, o processo começava quando acontecia: Pagamento confirmado. Agora isso está em Fluxos ou em Rotinas e gatilhos.
+
+Alteração de 30/12/2026 (frente 2, rascunho aprovado pelo Marcus): roda a cada contrato, depois do pagamento; NOVO “Criar a subpasta do contrato”; saíram conferir pastas, briefing, resumo na ficha e o ponto da ficha (decisão de 29/12 21h01); “Conferir os processos de cada serviço” virou o ponto “Conferir os serviços do contrato”; NOVO “Pôr os serviços na lista”.
+
+Fase 1 concluída em 29/12/2026.
